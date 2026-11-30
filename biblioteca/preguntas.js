@@ -939,5 +939,23 @@ const QUESTIONS = {
       "Acerina",
       "Doramas"
     ]
-  ]
+  ],
+"mi-torso-mis-manos-mis-pies": [["¿Con qué puedo tomar algo?","Con las manos","Con los pies","Con el pelo"],["¿Qué me permite andar?","Mis pies","Mis manos","Mis ojos"]],
+"personas-distintas-todos-importan": [["¿Qué dice el libro sobre las personas?","Son distintas","Son todas altas","Son todas iguales"],["¿Qué dice el libro sobre el pelo?","Es distinto","Es siempre corto","Es siempre rubio"]],
+"la-piel-nota": [["¿Qué parte del cuerpo nota lo liso?","La piel","El pelo","Los dientes"],["¿Qué puede notar la piel?","Lo áspero","Los sonidos","Los aromas"]],
+"los-sentidos": [["¿Qué miramos en el libro?","Una planta","Un perro","Una mesa"],["¿Qué oímos?","Sonidos","Aromas","Sabores"]],
+"animales-2-4-6-8-patas": [["¿Cuántas patas tiene el perro?","Cuatro","Dos","Ocho"],["¿Qué animal tiene seis patas?","La mantis","El pato","El opilión"]],
+"animales-del-mar": [["¿Dónde nadan estos animales?","En el mar","En el patio","En el aula"],["¿Qué animal aparece en el libro?","El pulpo","La mantis","El perro"]],
+"plantas-del-patio": [["¿Dónde tenemos plantas?","En el patio","En el mar","En el plato"],["¿De qué puede salir una planta?","De una semilla","De una piedra","De una mesa"]],
+"alimentos-para-estar-sano": [["¿Qué fruta aparece en el libro?","La pera","La manzana","La naranja"],["¿Qué es importante según el libro?","Tomar alimentos distintos","Tomar solo tomates","Tomar solo atún"]],
+"dormir-para-estar-sano": [["¿Para qué dormimos?","Para descansar","Para repartir","Para peinarnos"],["¿Cómo nos ayuda dormir en el aula?","Nos permite estar atentos","Nos permite nadar","Nos permite ordenar los lápices"]],
+"mi-aseo-diario": [["¿Qué me peino?","El pelo","Los dientes","Las manos"],["¿Qué dice el libro del aseo diario?","Nos permite estar sanos","Solo se hace en el aula","Solo se hace al nadar"]],
+"personas-distintas-mismo-trato": [["¿Qué usa una de las personas?","Lentes","Un casco","Un delantal"],["¿Qué trato dice el libro que merecen todas?","El mismo trato","Un trato según su altura","Un trato según su pelo"]],
+"risa-pena-miedo": [["¿Qué nos anima?","La risa","El miedo","La pena"],["¿Qué hago si siento miedo, según el libro?","Me paro y respiro","Me pongo a repartir","Salgo corriendo"]],
+"nos-damos-la-mano": [["¿Qué hace la otra persona para ayudar?","Le da la mano","Se va del aula","Le quita la mesa"],["¿Qué podemos ordenar?","La mesa","El pelo","Las plantas"]],
+"nos-respetamos": [["¿Qué espero?","Mi turno","El recreo","La guagua"],["¿Qué tono uso?","Un tono sereno","Un grito","Un tono enfadado"]],
+"mi-turno-tu-turno": [["¿Quién participa después de la primera persona?","Otra persona","Nadie","Todo el grupo a la vez"],["¿Qué dice el libro que hacen los turnos?","Nos ordenan","Nos dan sueño","Nos dan miedo"]],
+"las-normas-del-aula": [["¿Cómo entramos?","En orden","Corriendo","A saltos"],["¿Qué hacemos con la mesa?","La ordenamos","La escondemos","La pintamos"]],
+"todos-tenemos-tareas": [["¿Qué ordena una de las personas?","La mesa","El patio","El pelo"],["¿Qué prepara otra persona?","Los materiales","La comida","La mochila"]],
+"la-paloma": [["¿Cuántas patas tiene la paloma?","Dos","Cuatro","Seis"],["¿Qué dice el libro que debemos dejar tranquilo?","Su nido","Su sombra","Su vuelo"]]
 };

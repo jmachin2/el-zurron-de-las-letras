@@ -16,5 +16,9 @@ const SEQUENCE_CARDS = {"ruyman-vuela-a-tenerife":[[1,"Ruymán vive en La Gomera
 "mi-turno-tu-turno": [[2,"Primero, una persona.",0.667,0.74],[3,"Después, otra persona.",0.667,0.74],[4,"Espero mi turno.",0.667,0.74],[5,"No interrumpo.",0.667,0.74]],
 "las-normas-del-aula": [[2,"Entramos en orden.",0.667,0.74],[3,"Usamos los materiales.",0.667,0.74],[4,"Ordenamos la mesa.",0.667,0.74],[5,"Esperamos el turno.",0.667,0.74]],
 "todos-tenemos-tareas": [[2,"Una persona ordena la mesa.",0.667,0.74],[3,"Otra reparte.",0.667,0.74],[4,"Otra prepara los materiales.",0.667,0.74],[5,"Otra ordena los materiales.",0.667,0.74]],
-"la-paloma": [[2,"Tiene plumas.",0.667,0.74],[3,"Tiene alas.",0.667,0.74],[4,"Tiene dos patas.",0.667,0.74],[5,"La paloma toma alimento.",0.667,0.74]]
+"la-paloma": [[2,"Tiene plumas.",0.667,0.74],[3,"Tiene alas.",0.667,0.74],[4,"Tiene dos patas.",0.667,0.74],[5,"La paloma toma alimento.",0.667,0.74]],
+"el-arrorro-de-rita": [[1,"Rita está al lado de mamá.",0.664,0.72],[2,"Mamá tararea el arrorró.",0.664,0.72],[4,"Rita se serena.",0.664,0.72],[6,"Mamá la arropa.",0.664,0.72]],
+"la-parranda-del-patio": [[1,"Rita trae el timple.",0.664,0.72],[2,"El timple suena.",0.664,0.72],[3,"Todos dan palmas.",0.664,0.72],[6,"La parranda termina.",0.664,0.72]],
+"serrin-para-un-timple": [[1,"El artesano mira la madera.",0.664,0.72],[2,"El artesano sierra la madera.",0.664,0.72],[4,"El artesano lima la madera.",0.664,0.72],[6,"Termina el timple.",0.664,0.72]],
+"larri-entierra-un-palo": [[1,"Larri anda por la ladera.",0.664,0.72],[3,"Larri toma el palo.",0.664,0.72],[4,"Larri raspa la tierra.",0.664,0.72],[5,"Larri entierra el palo.",0.664,0.72]]
 };

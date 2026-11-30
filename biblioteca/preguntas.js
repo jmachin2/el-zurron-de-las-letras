@@ -957,5 +957,9 @@ const QUESTIONS = {
 "mi-turno-tu-turno": [["¿Quién participa después de la primera persona?","Otra persona","Nadie","Todo el grupo a la vez"],["¿Qué dice el libro que hacen los turnos?","Nos ordenan","Nos dan sueño","Nos dan miedo"]],
 "las-normas-del-aula": [["¿Cómo entramos?","En orden","Corriendo","A saltos"],["¿Qué hacemos con la mesa?","La ordenamos","La escondemos","La pintamos"]],
 "todos-tenemos-tareas": [["¿Qué ordena una de las personas?","La mesa","El patio","El pelo"],["¿Qué prepara otra persona?","Los materiales","La comida","La mochila"]],
-"la-paloma": [["¿Cuántas patas tiene la paloma?","Dos","Cuatro","Seis"],["¿Qué dice el libro que debemos dejar tranquilo?","Su nido","Su sombra","Su vuelo"]]
+"la-paloma": [["¿Cuántas patas tiene la paloma?","Dos","Cuatro","Seis"],["¿Qué dice el libro que debemos dejar tranquilo?","Su nido","Su sombra","Su vuelo"]],
+"el-arrorro-de-rita": [["¿Quién tararea el arrorró?","Mamá","Rita","Larri"],["¿Qué hace mamá al final?","Arropa a Rita","Trae un timple","Da palmas"]],
+"la-parranda-del-patio": [["¿Qué trae Rita?","El timple","Un tambor","Un palo"],["¿Qué hacen todos cuando suena el timple?","Dan palmas","Se duermen","Sierran madera"]],
+"serrin-para-un-timple": [["¿Qué sierra el artesano?","La madera","La tela","El papel"],["¿Qué instrumento termina el artesano?","Un timple","Un tambor","Una flauta"]],
+"larri-entierra-un-palo": [["¿Por dónde anda Larri?","Por la ladera","Por el patio","Por el mar"],["¿Qué entierra Larri?","Un palo","Una piedra","Un timple"]]
 };

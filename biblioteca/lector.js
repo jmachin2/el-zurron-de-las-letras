@@ -24,7 +24,7 @@ const lengthOf = item => sequenceIndex(item) + Number(hasSequence(item));
 function renderShelf() {
   const query = normalize(get("search").value.trim());
   const matches = decodificables.filter(item => (!selectedLetter || item.letter === selectedLetter) &&
-    (/^[a-z]$/u.test(query) ? normalize(item.letter) === query : normalize(item.title + " " + item.letter).includes(query)));
+    ((/^[a-z]$/u.test(query) || query === "rr") ? normalize(item.letter) === query : normalize(item.title + " " + item.letter).includes(query)));
   get("count").textContent = matches.length ? matches.length + (matches.length === 1 ? " lectura" : " lecturas") : "No hay lecturas con esa búsqueda.";
   const sections = new Map();
   for (const item of matches) {
@@ -84,7 +84,7 @@ function showPage() {
   sequenceButton.hidden = !hasSequence(book) || ordering;
   get("jump-activity").hidden = !hasQuiz && !ordering;
   const sections = get("r-sections");
-  sections.hidden = book.letter !== "R" || !hasQuiz || !hasSequence(book);
+  sections.hidden = !["R", "RR"].includes(book.letter) || !hasQuiz || !hasSequence(book);
   if (!sections.hidden) {
     get("jump-activity").hidden = true;
     sequenceButton.hidden = true;

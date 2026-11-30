@@ -2,6 +2,10 @@
 const get = id => document.getElementById(id);
 const shelf = get("shelf"), page = get("page"), stage = get("stage");
 const decodificables = BOOKS.filter(book => book.type === "Decodificables");
+const filters = get("filters");
+const availableLetters = [...new Set(decodificables.map(item => item.letter))]
+  .sort((a, b) => a.localeCompare(b, "es"));
+let selectedLetter = "";
 const booksById = new Map(decodificables.map(book => [book.id, book]));
 let book, index = 0, touchX, touchY;
 let progress = {};
@@ -18,7 +22,7 @@ const sequenceIndex = item => item.pages.length + Number(Boolean(QUESTIONS[item.
 const lengthOf = item => sequenceIndex(item) + Number(hasSequence(item));
 function renderShelf() {
   const query = normalize(get("search").value.trim());
-  const matches = decodificables.filter(item =>
+  const matches = decodificables.filter(item => (!selectedLetter || item.letter === selectedLetter) &&
     (/^[a-z]$/u.test(query) ? normalize(item.letter) === query : normalize(item.title + " " + item.letter).includes(query)));
   get("count").textContent = matches.length ? matches.length + (matches.length === 1 ? " lectura" : " lecturas") : "No hay lecturas con esa búsqueda.";
   const sections = new Map();
@@ -147,6 +151,35 @@ function route() {
 function move(value) {
   if (book && value >= 0 && value < lengthOf(book)) location.hash = path(book.id, value);
 }
+function selectLetter(letter) {
+  selectedLetter = letter;
+  get("search").value = "";
+  for (const button of filters.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.letter === letter));
+  }
+  renderShelf();
+}
+
+for (const letter of ["", ...availableLetters]) {
+  const button = element("button", "", letter || "Todas");
+  button.type = "button";
+  button.dataset.letter = letter;
+  button.setAttribute("aria-pressed", String(!letter));
+  if (letter) button.setAttribute("aria-label", "Letra " + letter);
+  button.addEventListener("click", () => selectLetter(letter));
+  filters.append(button);
+}
+filters.hidden = false;
+
+function browse(letter) {
+  selectLetter(letter);
+  const heading = get("shelf-title");
+  heading.focus({preventScroll: true});
+  heading.scrollIntoView({block:"start"});
+}
+
+get("choose-book").onclick = () => browse("");
+get("books-r").onclick = () => browse("R");
 get("search").addEventListener("input", renderShelf);
 get("r-sections").addEventListener("click", event => {
   if (!book || !event.target.matches("button[data-section]")) return;
@@ -180,5 +213,4 @@ stage.addEventListener("touchend", event => {
   const dy = event.changedTouches[0].clientY - touchY;
   if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) move(index + (dx < 0 ? 1 : -1));
 }, {passive:true});
-get("hero-img").src = "libros/portada.webp";
 route();

@@ -2,6 +2,7 @@
 const get = id => document.getElementById(id);
 const shelf = get("shelf"), page = get("page"), stage = get("stage");
 const decodificables = BOOKS.filter(book => book.type === "Decodificables");
+const reader = get("reader"), fullscreen = get("fullscreen");
 const filters = get("filters");
 const availableLetters = [...new Set(decodificables.map(item => item.letter))]
   .sort((a, b) => a.localeCompare(b, "es"));
@@ -118,8 +119,9 @@ function route() {
   const changed = book !== nextBook;
   book = nextBook;
   get("library").hidden = !!book;
-  get("reader").hidden = !book;
+  reader.hidden = !book;
   if (!book) {
+    if (reader.classList.contains("fullscreen-reader")) exitFullscreen();
     sequencePanel.hidden = true;
     quiz.hidden = true;
     const preview = get("sequence-preview");
@@ -192,6 +194,38 @@ get("jump-activity").onclick = event => move(Number(event.target.dataset.target)
 get("prev").onclick = () => move(index - 1);
 get("next").onclick = () => move(index + 1);
 get("number").onchange = event => move(Number(event.target.value));
+function setFullscreen(active) {
+  reader.classList.toggle("fullscreen-reader", active);
+  fullscreen.setAttribute("aria-pressed", String(active));
+  fullscreen.textContent = active ? "Salir de pantalla completa" : "Pantalla completa";
+}
+
+function exitFullscreen() {
+  setFullscreen(false);
+  if (document.fullscreenElement === reader) document.exitFullscreen().catch(() => {});
+}
+
+fullscreen.onclick = async () => {
+  if (reader.classList.contains("fullscreen-reader")) {
+    exitFullscreen();
+    return;
+  }
+  setFullscreen(true);
+  if (document.fullscreenEnabled && reader.requestFullscreen) {
+    try { await reader.requestFullscreen(); }
+    catch { /* Keep the viewport-sized reader in embedded browsers. */ }
+    if (!reader.classList.contains("fullscreen-reader") && document.fullscreenElement === reader) {
+      exitFullscreen();
+    }
+  }
+};
+
+document.addEventListener("fullscreenchange", () => {
+  if (document.fullscreenElement === reader) return;
+  setFullscreen(false);
+  if (!reader.hidden) fullscreen.focus({preventScroll:true});
+});
+
 get("zoom").onclick = event => {
   const active = stage.classList.toggle("zoomed");
   event.target.textContent = active ? "Ajustar" : "Ampliar";
@@ -201,6 +235,12 @@ page.onerror = () => { page.hidden = true; get("page-error").hidden = false; };
 get("retry").onclick = showPage;
 window.addEventListener("hashchange", route);
 document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && reader.classList.contains("fullscreen-reader") &&
+      !document.fullscreenElement && !get("sequence-preview").open) {
+    exitFullscreen();
+    fullscreen.focus({preventScroll:true});
+    return;
+  }
   if (!book || index >= book.pages.length || event.altKey || event.ctrlKey || event.metaKey || event.target.matches("select,input,textarea")) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();

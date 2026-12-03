@@ -56,10 +56,6 @@ function renderShelf() {
   const themes = rendered.find(section => section.getAttribute("aria-labelledby") === "tematicos");
   if (themes) groups.push(themes);
   shelf.replaceChildren(...groups);
-  const latest = decodificables.filter(item => progress[item.id] && !progress[item.id].finished)
-    .sort((a,b) => progress[b.id].time - progress[a.id].time)[0];
-  get("resume").hidden = !latest;
-  if (latest) get("resume").onclick = () => { location.hash = path(latest.id, progress[latest.id].index); };
 }
 function renderCard(item) {
   const saved = progress[item.id];
@@ -193,16 +189,7 @@ for (const letter of ["", ...availableLetters]) {
 }
 filters.hidden = false;
 
-function browse(letter) {
-  selectLetter(letter);
-  const heading = get("shelf-title");
-  heading.focus({preventScroll: true});
-  heading.scrollIntoView({block:"start"});
-}
 
-get("choose-book").onclick = () => browse("");
-get("books-topics").onclick = () => browse(thematicCollection);
-get("books-r").onclick = () => browse("R");
 get("search").addEventListener("input", renderShelf);
 get("r-sections").addEventListener("click", event => {
   if (!book || !event.target.matches("button[data-section]")) return;

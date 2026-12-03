@@ -13,6 +13,16 @@
   const pages = BOOKS.find(item => item.id === "el-arrorro-de-rita").alts;
   const wordsOf = text => text.toLocaleLowerCase("es").normalize("NFC").match(/[\p{L}]+/gu) || [];
   let guided = false;
+  let paused = false;
+  let resumeTimer;
+  let generation = 0;
+  function continueListening() {
+    clearTimeout(resumeTimer);
+    const token = generation;
+    resumeTimer = setTimeout(() => {
+      if (token === generation && guided && !paused && location.hash === routePrefix + currentPage) listen();
+    }, 850);
+  }
   let currentPage;
   let active;
   let timer;
@@ -62,21 +72,29 @@
     const page = pageNumber();
     if (!open.hidden && page === currentPage) return;
     clearTimeout(advanceTimer);
+    clearTimeout(resumeTimer);
+    generation++;
     synth?.cancel();
     retry.disabled = false;
-    if (active) stop.click();
+    if (active) {
+      const previous = active;
+      active = undefined;
+      clearTimeout(timer);
+      previous.abort();
+    }
     if (open.hidden || !Number.isInteger(page) || page < 1 || page > pages.length) guided = false;
     currentPage = page;
     reading.hidden = !guided;
     mistakes = 0;
     finished = false;
-    stop.hidden = true;
+    stop.hidden = !guided || paused || page === 1;
     next.hidden = true;
-    retry.hidden = !guided || page === 1;
+    retry.hidden = !guided || !paused || page === 1;
     retry.textContent = "Leer esta página";
     if (guided) readingStatus.textContent = page === 1 ?
       "Esta es la portada. Pasa a una página para leer conmigo." :
-      "Pulsa Leer esta página. Cuando te escuche, lee la frase y haz una pausa.";
+      "Mira la página. En un momento te escucho.";
+    if (guided && page > 1 && !paused) continueListening();
   }
   update();
   window.addEventListener("hashchange", update);
@@ -129,14 +147,21 @@
     status.textContent = "";
   });
   stop.onclick = () => {
-    if (!active) return;
+    paused = true;
+    generation++;
+    clearTimeout(timer);
+    clearTimeout(resumeTimer);
+    clearTimeout(advanceTimer);
     const session = active;
     active = undefined;
-    clearTimeout(timer);
-    session.abort();
+    session?.abort();
+    synth?.cancel();
     stop.hidden = true;
     retry.hidden = finished;
-    readingStatus.textContent = "Micrófono detenido. Puedes volver a pulsar Lee en voz alta.";
+    next.hidden = !finished;
+    retry.disabled = false;
+    retry.textContent = "Reanudar escucha";
+    readingStatus.textContent = "Escucha en pausa.";
   };
   start.onclick = () => {
     if (!supported || start.disabled || !dialog.open || active) return;
@@ -146,14 +171,15 @@
     synth?.cancel();
     dialog.close();
     guided = true;
+    paused = false;
     const page = pageNumber();
     currentPage = Number.isInteger(page) && page >= 2 && page <= pages.length ? page : 3;
     location.hash = routePrefix + currentPage;
     listen();
   };
-  retry.onclick = listen;
+  retry.onclick = () => { paused = false; listen(); };
   function listen() {
-    if (!guided || active || finished || currentPage < 2 || !pages[currentPage - 1]) return;
+    if (!guided || paused || active || finished || currentPage < 2 || !pages[currentPage - 1]) return;
     synth?.cancel();
     const phrase = pages[currentPage - 1];
     const expected = wordsOf(phrase);
@@ -185,7 +211,7 @@
         if (active !== session) return;
         stop.click();
         readingStatus.textContent = "No recibí una lectura. Comprueba el micrófono y vuelve a intentarlo.";
-      }, 18000);
+      }, 30000);
       session.onresult = event => {
         if (active !== session) return;
         const readings = Array.from(event.results[0], item =>
@@ -224,8 +250,12 @@
         retry.hidden = finished;
         if (finished && mistakes > 3) modelReading(phrase);
         if (readingStatus.textContent.startsWith("Ayuda ")) {
-          retry.disabled = true;
-          speak(readingStatus.textContent, instructionRate, () => { retry.disabled = false; });
+          retry.hidden = true;
+          stop.hidden = false;
+          const token = generation;
+          speak(readingStatus.textContent, instructionRate, () => {
+            if (token === generation && guided && !paused) continueListening();
+          });
         }
         if (/^(Te escucho|Activando)/.test(readingStatus.textContent)) readingStatus.textContent = "No te oí bien. ¿Lo intentas otra vez?";
       };

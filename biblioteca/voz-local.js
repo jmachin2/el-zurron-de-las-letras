@@ -40,11 +40,13 @@
   const instructionRate = 0.30;
   const readingRate = 0.30;
   const synth = window.speechSynthesis;
+  let speechVersion = 0;
   function speak(text, role, done = () => {}) {
+    const version = ++speechVersion;
     const voices = (synth?.getVoices() || []).filter(v => v.localService && /^es(?:-|$)/i.test(v.lang));
     const readingVoice = voices.find(v => /^es-ES$/i.test(v.lang)) || voices[0];
     const voice = role === "reading" ? readingVoice :
-      voices.find(v => v.voiceURI !== readingVoice?.voiceURI);
+      (voices.find(v => v.voiceURI !== readingVoice?.voiceURI) || readingVoice);
     if (!voice || typeof SpeechSynthesisUtterance !== "function") {
       done();
       return;
@@ -53,9 +55,22 @@
     message.voice = voice;
     message.lang = voice.lang;
     message.rate = role === "reading" ? readingRate : instructionRate;
-    message.onend = done;
-    message.onerror = done;
-    synth.speak(message);
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      done();
+    };
+    const timeout = setTimeout(() => {
+      settled = true;
+      if (version === speechVersion && (synth.speaking || synth.pending)) synth.cancel();
+      done();
+    }, Math.max(12000, text.length * 320));
+    message.onend = finish;
+    message.onerror = finish;
+    try { synth.speak(message); }
+    catch { finish(); }
   }
   function modelReading(phrase) {
     readingStatus.textContent = "Lee conmigo: «" + phrase + "» Después, pulsa Página siguiente.";

@@ -25,7 +25,7 @@ document.getElementById("find-clue").onclick = () => {
   get("clue-words").replaceChildren(...buttons);
   check.onclick = () => {
     const correct = buttons.every((button,i) => (button.getAttribute("aria-pressed") === "true") === (i >= start && i < start + target.length));
-    feedback.textContent = correct ? "¡Encontraste la pista! Ahora responde en voz alta con una oración completa." : "Vuelve a leer y marca solo las palabras que responden.";
+    feedback.textContent = correct ? "¡Encontraste la pista! Ahora responde en voz alta con una oración completa." : "Vuelve a leer y marca solo las palabras que demuestran tu respuesta.";
     if (correct) {
       check.disabled = true;
       buttons.forEach(button => { button.disabled = true; });

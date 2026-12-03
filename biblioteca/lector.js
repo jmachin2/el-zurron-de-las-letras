@@ -86,6 +86,9 @@ function showPage() {
   get("jump-activity").hidden = !hasQuiz && !ordering;
   const sections = get("r-sections");
   sections.hidden = !["R", "RR", thematicCollection].includes(book.letter) || !hasQuiz || !hasSequence(book);
+  const clueButton = get("find-clue");
+  const nextActivity = sections.hidden ? sequenceButton : sections.querySelector('[data-section="order"]');
+  if (clueButton.nextElementSibling !== nextActivity) nextActivity.before(clueButton);
   if (!sections.hidden) {
     get("jump-activity").hidden = true;
     sequenceButton.hidden = true;

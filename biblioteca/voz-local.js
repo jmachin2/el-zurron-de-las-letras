@@ -37,11 +37,14 @@
     if (guided && location.hash === routePrefix + currentPage) location.hash = routePrefix + (currentPage + 1);
   };
   next.onclick = advance;
-  const instructionRate = 0.65;
-  const readingRate = 0.55;
+  const instructionRate = 0.30;
+  const readingRate = 0.30;
   const synth = window.speechSynthesis;
-  function speak(text, rate, done = () => {}) {
-    const voice = synth?.getVoices().find(v => v.localService && /^es(?:-|$)/i.test(v.lang));
+  function speak(text, role, done = () => {}) {
+    const voices = (synth?.getVoices() || []).filter(v => v.localService && /^es(?:-|$)/i.test(v.lang));
+    const readingVoice = voices.find(v => /^es-ES$/i.test(v.lang)) || voices[0];
+    const voice = role === "reading" ? readingVoice :
+      voices.find(v => v.voiceURI !== readingVoice?.voiceURI);
     if (!voice || typeof SpeechSynthesisUtterance !== "function") {
       done();
       return;
@@ -49,7 +52,7 @@
     const message = new SpeechSynthesisUtterance(text);
     message.voice = voice;
     message.lang = voice.lang;
-    message.rate = rate;
+    message.rate = role === "reading" ? readingRate : instructionRate;
     message.onend = done;
     message.onerror = done;
     synth.speak(message);
@@ -58,9 +61,9 @@
     readingStatus.textContent = "Lee conmigo: «" + phrase + "» Después, pulsa Página siguiente.";
     next.hidden = false;
     const page = currentPage;
-    speak(phrase, readingRate, () => {
+    speak(phrase, "reading", () => {
       if (guided && currentPage === page && location.hash === routePrefix + page) {
-        speak("Ahora, pasa a la página siguiente.", instructionRate);
+        speak("Ahora, pasa a la página siguiente.", "instructions");
       }
     });
   }
@@ -122,7 +125,7 @@
     checkLocal();
     if (!active) {
       synth?.cancel();
-      speak("Pulsa Empezar a leer. Cuando veas Te escucho, lee la frase en voz alta. Al terminar, haz una pausa.", instructionRate);
+      speak("Pulsa Empezar a leer. Cuando veas Te escucho, lee la frase en voz alta. Al terminar, haz una pausa.", "instructions");
     }
   };
   install.onclick = async () => {
@@ -173,7 +176,7 @@
     guided = true;
     paused = false;
     const page = pageNumber();
-    currentPage = Number.isInteger(page) && page >= 2 && page <= pages.length ? page : 3;
+    currentPage = Number.isInteger(page) && page >= 2 && page <= pages.length ? page : 2;
     location.hash = routePrefix + currentPage;
     listen();
   };
@@ -212,14 +215,20 @@
         stop.click();
         readingStatus.textContent = "No recibí una lectura. Comprueba el micrófono y vuelve a intentarlo.";
       }, 30000);
+      const listeningPage = currentPage;
+      let receivedResult = false;
       session.onresult = event => {
-        if (active !== session) return;
+        if (active !== session || receivedResult || location.hash !== routePrefix + listeningPage) return;
+        receivedResult = true;
         const readings = Array.from(event.results[0], item =>
           item.transcript.toLocaleLowerCase("es").normalize("NFC").match(/[\p{L}]+/gu) || []);
         if (readings.some(words => words.join(" ") === expected.join(" "))) {
           finished = true;
           readingStatus.textContent = "¡Muy bien! Vamos a la página siguiente.";
-          advanceTimer = setTimeout(advance, 1500);
+          clearTimeout(advanceTimer);
+          advanceTimer = setTimeout(() => {
+            if (currentPage === listeningPage && location.hash === routePrefix + listeningPage) advance();
+          }, 1500);
           return;
         }
         mistakes++;
@@ -253,7 +262,7 @@
           retry.hidden = true;
           stop.hidden = false;
           const token = generation;
-          speak(readingStatus.textContent, instructionRate, () => {
+          speak(readingStatus.textContent, "instructions", () => {
             if (token === generation && guided && !paused) continueListening();
           });
         }

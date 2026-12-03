@@ -121,6 +121,7 @@ function route() {
   book = nextBook;
   get("library").hidden = !!book;
   reader.hidden = !book;
+  get("print-book").hidden = book?.pages.length !== 8;
   if (!book) {
     if (reader.classList.contains("fullscreen-reader")) exitFullscreen();
     sequencePanel.hidden = true;
@@ -255,3 +256,34 @@ stage.addEventListener("touchend", event => {
   if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) move(index + (dx < 0 ? 1 : -1));
 }, {passive:true});
 route();
+
+get("print-book").onclick = async () => {
+  const selected = book;
+  if (selected?.pages.length !== 8) return;
+  const button = get("print-book");
+  const sheet = get("print-minilibro");
+  button.disabled = true;
+  try {
+    // The top row is upside down. Cut along the middle two panels.
+    const pages = await Promise.all([0, 7, 6, 5, 1, 2, 3, 4].map(async (i, panel) => {
+      const image = new Image();
+      image.alt = "";
+      image.src = selected.pages[i];
+      await image.decode();
+      if (panel < 4) image.classList.add("print-turned");
+      return image;
+    }));
+    if (book !== selected) return;
+    sheet.replaceChildren(...pages);
+    document.body.classList.add("printing-minilibro");
+    window.print();
+  } catch {
+    window.alert("No se pudo preparar el minilibro. Vuelve a intentarlo.");
+  } finally {
+    button.disabled = false;
+  }
+};
+window.addEventListener("afterprint", () => {
+  document.body.classList.remove("printing-minilibro");
+  get("print-minilibro").replaceChildren();
+});

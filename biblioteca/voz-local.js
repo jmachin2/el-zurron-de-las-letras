@@ -4,6 +4,9 @@
   const start = document.getElementById("voice-start");
   const install = document.getElementById("voice-install");
   let checkVersion = 0;
+  const reading = document.getElementById("voice-reading");
+  const readingStatus = document.getElementById("voice-reading-status");
+  const stop = document.getElementById("voice-stop");
   const status = document.getElementById("voice-status");
   const Recognition = window.SpeechRecognition;
   const localOptions = {langs: ["es-ES"], processLocally: true};
@@ -13,7 +16,11 @@
     "processLocally" in Recognition.prototype);
   function update() {
     open.hidden = !/^#el-arrorro-de-rita(?:\/|$)/.test(location.hash);
-    if (open.hidden && dialog.open) dialog.close();
+    if (open.hidden) {
+      if (dialog.open) dialog.close();
+      if (active) stop.click();
+      reading.hidden = true;
+    }
   }
   update();
   window.addEventListener("hashchange", update);
@@ -59,13 +66,16 @@
   };
   dialog.addEventListener("close", () => {
     checkVersion++;
-    if (active) {
-      const session = active;
-      active = undefined;
-      session.abort();
-    }
     status.textContent = "";
   });
+  stop.onclick = () => {
+    if (!active) return;
+    const session = active;
+    active = undefined;
+    session.abort();
+    stop.hidden = true;
+    readingStatus.textContent = "Micrófono detenido. Puedes volver a pulsar Lee en voz alta.";
+  };
   start.onclick = () => {
     if (!supported || start.disabled || !dialog.open || active) return;
     const session = new Recognition();
@@ -78,38 +88,42 @@
     session.maxAlternatives = 3;
     session.interimResults = false;
     session.continuous = false;
+    dialog.close();
+    location.hash = "#el-arrorro-de-rita/3";
+    reading.hidden = false;
+    stop.hidden = false;
     active = session;
     start.disabled = true;
-    status.textContent = "Te escucho…";
+    readingStatus.textContent = "Te escucho…";
     session.onresult = event => {
-      if (active !== session || !dialog.open) return;
+      if (active !== session) return;
       const readings = Array.from(event.results[0], item =>
         item.transcript.toLocaleLowerCase("es").normalize("NFC").match(/[\p{L}]+/gu) || []);
       if (readings.some(words => words.join(" ") === expected.join(" "))) {
-        status.textContent = "¡Has leído la frase completa!";
+        readingStatus.textContent = "¡Has leído la frase completa!";
         return;
       }
       const [words] = readings;
       const differences = words?.length === expected.length ?
         expected.filter((word, i) => word !== words[i]) : [];
-      status.textContent = differences.length === 1 ?
+      readingStatus.textContent = differences.length === 1 ?
         "Revisa esta palabra: " + differences[0] + ". Lee la frase otra vez." :
         "No te oí con claridad. ¿Lees la frase otra vez?";
     };
     session.onerror = () => {
-      if (active === session) status.textContent = "No pude escucharte. Revisa el permiso del micrófono o inténtalo otra vez.";
+      if (active === session) readingStatus.textContent = "No pude escucharte. Revisa el permiso del micrófono o inténtalo otra vez.";
     };
     session.onend = () => {
       if (active !== session) return;
       active = undefined;
-      start.disabled = false;
-      if (status.textContent === "Te escucho…") status.textContent = "No te oí bien. ¿Lo intentas otra vez?";
+      stop.hidden = true;
+      if (readingStatus.textContent === "Te escucho…") readingStatus.textContent = "No te oí bien. ¿Lo intentas otra vez?";
     };
     try { session.start(); }
     catch {
       active = undefined;
-      start.disabled = false;
-      status.textContent = "No se pudo iniciar el micrófono en modo local.";
+      stop.hidden = true;
+      readingStatus.textContent = "No se pudo iniciar el micrófono en modo local.";
     }
   };
 })();

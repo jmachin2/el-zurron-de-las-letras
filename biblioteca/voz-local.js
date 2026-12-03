@@ -10,7 +10,10 @@
   const status = document.getElementById("voice-status");
   const Recognition = window.SpeechRecognition;
   const localOptions = {langs: ["es-ES"], processLocally: true};
-  const expected = ["mamá", "tararea", "el", "arrorró"];
+  const pages = BOOKS.find(item => item.id === "el-arrorro-de-rita").alts;
+  const wordsOf = text => text.toLocaleLowerCase("es").normalize("NFC").match(/[\p{L}]+/gu) || [];
+  let guided = false;
+  let currentPage;
   let active;
   let timer;
   let advanceTimer;
@@ -18,12 +21,13 @@
   let finished = false;
   const retry = document.getElementById("voice-retry");
   const next = document.getElementById("voice-next");
-  const practicePage = "#el-arrorro-de-rita/3";
-  const nextPage = "#el-arrorro-de-rita/4";
-  const phrase = "Mamá tararea el arrorró.";
-  const advance = () => { if (location.hash === practicePage) location.hash = nextPage; };
+  const routePrefix = "#el-arrorro-de-rita/";
+  const pageNumber = () => Number(location.hash.slice(routePrefix.length));
+  const advance = () => {
+    if (guided && location.hash === routePrefix + currentPage) location.hash = routePrefix + (currentPage + 1);
+  };
   next.onclick = advance;
-  function modelReading() {
+  function modelReading(phrase) {
     readingStatus.textContent = "Lee conmigo: «" + phrase + "» Después, pulsa Página siguiente.";
     next.hidden = false;
     const synth = window.speechSynthesis;
@@ -41,13 +45,22 @@
   function update() {
     open.hidden = !/^#el-arrorro-de-rita(?:\/|$)/.test(location.hash);
     if (open.hidden && dialog.open) dialog.close();
-    if (location.hash !== practicePage) {
-      clearTimeout(advanceTimer);
-      if (active) stop.click();
-      reading.hidden = true;
-      mistakes = 0;
-      finished = false;
-    }
+    const page = pageNumber();
+    if (!open.hidden && page === currentPage) return;
+    clearTimeout(advanceTimer);
+    if (active) stop.click();
+    if (open.hidden || !Number.isInteger(page) || page < 1 || page > pages.length) guided = false;
+    currentPage = page;
+    reading.hidden = !guided;
+    mistakes = 0;
+    finished = false;
+    stop.hidden = true;
+    next.hidden = true;
+    retry.hidden = !guided || page === 1;
+    retry.textContent = "Leer esta página";
+    if (guided) readingStatus.textContent = page === 1 ?
+      "Esta es la portada. Pasa a una página para leer conmigo." :
+      "Pulsa Leer esta página. Cuando te escuche, lee la frase y haz una pausa.";
   }
   update();
   window.addEventListener("hashchange", update);
@@ -111,12 +124,18 @@
     finished = false;
     clearTimeout(advanceTimer);
     dialog.close();
-    location.hash = practicePage;
+    guided = true;
+    const page = pageNumber();
+    currentPage = Number.isInteger(page) && page >= 2 && page <= pages.length ? page : 3;
+    location.hash = routePrefix + currentPage;
     listen();
   };
   retry.onclick = listen;
   function listen() {
-    if (active || finished) return;
+    if (!guided || active || finished || currentPage < 2 || !pages[currentPage - 1]) return;
+    const phrase = pages[currentPage - 1];
+    const expected = wordsOf(phrase);
+    retry.textContent = "Volver a leer";
     retry.hidden = true;
     next.hidden = true;
     reading.hidden = false;
@@ -164,7 +183,10 @@
         } else if (mistakes === 2) {
           readingStatus.textContent = "Ayuda 2. Practica esta palabra: «" + focus + "». Luego lee la frase entera.";
         } else if (mistakes === 3) {
-          readingStatus.textContent = "Ayuda 3. Lee en dos partes: «Mamá tararea» / «el arrorró». Luego júntalas.";
+          const parts = phrase.split(/\s+/u);
+          const middle = Math.ceil(parts.length / 2);
+          readingStatus.textContent = "Ayuda 3. Lee en dos partes: «" + parts.slice(0,middle).join(" ") +
+            "» / «" + parts.slice(middle).join(" ") + "». Luego júntalas.";
         } else {
           finished = true;
         }
@@ -178,7 +200,7 @@
         clearTimeout(timer);
         stop.hidden = true;
         retry.hidden = finished;
-        if (finished && mistakes > 3) modelReading();
+        if (finished && mistakes > 3) modelReading(phrase);
         if (/^(Te escucho|Activando)/.test(readingStatus.textContent)) readingStatus.textContent = "No te oí bien. ¿Lo intentas otra vez?";
       };
       session.start();

@@ -27,18 +27,32 @@
     if (guided && location.hash === routePrefix + currentPage) location.hash = routePrefix + (currentPage + 1);
   };
   next.onclick = advance;
+  const instructionRate = 0.65;
+  const readingRate = 0.55;
+  const synth = window.speechSynthesis;
+  function speak(text, rate, done = () => {}) {
+    const voice = synth?.getVoices().find(v => v.localService && /^es(?:-|$)/i.test(v.lang));
+    if (!voice || typeof SpeechSynthesisUtterance !== "function") {
+      done();
+      return;
+    }
+    const message = new SpeechSynthesisUtterance(text);
+    message.voice = voice;
+    message.lang = voice.lang;
+    message.rate = rate;
+    message.onend = done;
+    message.onerror = done;
+    synth.speak(message);
+  }
   function modelReading(phrase) {
     readingStatus.textContent = "Lee conmigo: «" + phrase + "» Después, pulsa Página siguiente.";
     next.hidden = false;
-    const synth = window.speechSynthesis;
-    const voice = synth?.getVoices().find(v => v.localService && /^es(?:-|$)/i.test(v.lang));
-    if (voice && typeof SpeechSynthesisUtterance === "function") {
-      const message = new SpeechSynthesisUtterance(phrase);
-      message.voice = voice;
-      message.lang = voice.lang;
-      message.rate = 0.8;
-      synth.speak(message);
-    }
+    const page = currentPage;
+    speak(phrase, readingRate, () => {
+      if (guided && currentPage === page && location.hash === routePrefix + page) {
+        speak("Ahora, pasa a la página siguiente.", instructionRate);
+      }
+    });
   }
   const supported = Boolean(Recognition && typeof Recognition.available === "function" &&
     "processLocally" in Recognition.prototype);
@@ -48,6 +62,8 @@
     const page = pageNumber();
     if (!open.hidden && page === currentPage) return;
     clearTimeout(advanceTimer);
+    synth?.cancel();
+    retry.disabled = false;
     if (active) stop.click();
     if (open.hidden || !Number.isInteger(page) || page < 1 || page > pages.length) guided = false;
     currentPage = page;
@@ -86,6 +102,10 @@
   open.onclick = () => {
     dialog.showModal();
     checkLocal();
+    if (!active) {
+      synth?.cancel();
+      speak("Pulsa Empezar a leer. Cuando veas Te escucho, lee la frase en voz alta. Al terminar, haz una pausa.", instructionRate);
+    }
   };
   install.onclick = async () => {
     const version = checkVersion;
@@ -123,6 +143,7 @@
     mistakes = 0;
     finished = false;
     clearTimeout(advanceTimer);
+    synth?.cancel();
     dialog.close();
     guided = true;
     const page = pageNumber();
@@ -133,6 +154,7 @@
   retry.onclick = listen;
   function listen() {
     if (!guided || active || finished || currentPage < 2 || !pages[currentPage - 1]) return;
+    synth?.cancel();
     const phrase = pages[currentPage - 1];
     const expected = wordsOf(phrase);
     retry.textContent = "Volver a leer";
@@ -201,6 +223,10 @@
         stop.hidden = true;
         retry.hidden = finished;
         if (finished && mistakes > 3) modelReading(phrase);
+        if (readingStatus.textContent.startsWith("Ayuda ")) {
+          retry.disabled = true;
+          speak(readingStatus.textContent, instructionRate, () => { retry.disabled = false; });
+        }
         if (/^(Te escucho|Activando)/.test(readingStatus.textContent)) readingStatus.textContent = "No te oí bien. ¿Lo intentas otra vez?";
       };
       session.start();

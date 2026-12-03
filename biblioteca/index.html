@@ -3,10 +3,15 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Biblioteca de lectura de Primero de Primaria del CEIP Camino Largo.">
 <title>El Zurrón de las Letras · Biblioteca</title><link rel="stylesheet" href="estilo.css?v=pantalla"><link rel="stylesheet" href="juego.css?v=12">
-<script defer src="catalogo.js?v=leo-intereses"></script><script defer src="preguntas.js?v=leo-intereses"></script><script defer src="juego.js"></script><script defer src="tarjetas.js?v=leo-intereses"></script><script defer src="secuencia.js?v=7"></script><script defer src="pistas.js?v=entre-actividades"></script><script defer src="lector.js?v=dos-categorias"></script><link rel="stylesheet" href="imprimir.css"><link rel="stylesheet" href="pistas.css"><style>
+<script defer src="catalogo.js?v=leo-intereses"></script><script defer src="preguntas.js?v=leo-intereses"></script><script defer src="juego.js"></script><script defer src="tarjetas.js?v=leo-intereses"></script><script defer src="secuencia.js?v=7"></script><script defer src="pistas.js?v=entre-actividades"></script><script defer src="lector.js?v=entradas-pantalla"></script><link rel="stylesheet" href="imprimir.css"><link rel="stylesheet" href="pistas.css"><style>
 .hero .hero-art.hero-scene{min-height:0;padding:0;background:#d7e3d1}
 .hero .hero-art.hero-scene img{display:block;width:100%;max-width:none;height:100%;min-width:0;object-fit:contain;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;transform:none}
 @media(max-width:600px){.hero .hero-art.hero-scene img{height:auto}}
+</style><style>
+.category-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.category-entries button{min-height:72px;padding:12px;font-size:clamp(1rem,3vw,1.45rem)}
+.category-entries button[aria-pressed=true]{background:#f8d478;color:#153d36}
+@media(max-width:460px){.category-entries{grid-template-columns:1fr;gap:8px}.category-entries button{min-height:52px}}
 </style></head>
 <body>
 <header class="mast"><div class="wrap bar"><a class="brand" href="#" aria-label="Inicio de la biblioteca"><span aria-hidden="true">Z</span> Camino Largo</a><span>1.º de Primaria</span></div></header>
@@ -21,9 +26,14 @@
     <img src="zurronin-lectores.webp" width="1152" height="768" alt="Olegario, Zurronin y una niña leen sorprendidos. A su lado, un niño dobla una hoja para hacer su minilibro.">
   </div>
 </section>
-<section class="collection" aria-labelledby="shelf-title"><div class="tools"><div><h2 id="shelf-title" tabindex="-1">Elige tu lectura</h2><p id="count" aria-live="polite"></p></div><label class="search">Buscar <input id="search" type="search" placeholder="Título o letra"></label></div>
+<section class="collection" aria-label="Catálogo">
+<div class="category-entries" role="group" aria-label="Categorías de la biblioteca">
+<button type="button" id="category-letters" aria-pressed="false">Las letras del Zurrón</button>
+<button type="button" id="category-topics" aria-pressed="false">Mis temas de interés</button>
+</div>
+<div id="category-books" hidden><div class="tools"><div><h2 id="shelf-title" tabindex="-1">Elige tu lectura</h2><p id="count" aria-live="polite"></p></div><label class="search">Buscar <input id="search" type="search" placeholder="Título o letra"></label></div>
 <div id="filters" role="group" aria-label="Filtrar libros por letra o colección" hidden></div>
-<div id="shelf"></div></section>
+<div id="shelf"></div></div></section>
 </div>
 <section id="reader" hidden aria-label="Lector de libros">
 <div class="reader-top"><a class="button secondary" href="#">Biblioteca</a><h1 id="book-title" tabindex="-1"></h1><div class="reader-actions"><button type="button" id="print-book" class="secondary" hidden>Imprimir minilibro</button><button id="zoom" class="secondary" aria-pressed="false">Ampliar</button><button type="button" id="fullscreen" aria-pressed="false">Pantalla completa</button></div></div>

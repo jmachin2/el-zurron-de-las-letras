@@ -11,6 +11,7 @@ const availableLetters = [...new Set([...BOOKS.filter(item => item.type === "Car
   .filter(label => label !== thematicCollection && labels.includes(label));
 availableLetters.push(thematicCollection);
 let selectedLetter = "";
+let selectedCategory = "";
 const booksById = new Map(decodificables.map(book => [book.id, book]));
 let book, index = 0, touchX, touchY;
 let progress = {};
@@ -26,8 +27,9 @@ function element(tag, className, value) {
 const sequenceIndex = item => item.pages.length + Number(Boolean(QUESTIONS[item.id]));
 const lengthOf = item => sequenceIndex(item) + Number(hasSequence(item));
 function renderShelf() {
+  if (!selectedCategory) return;
   const query = normalize(get("search").value.trim());
-  const matches = decodificables.filter(item => (!selectedLetter || item.letter === selectedLetter) &&
+  const matches = decodificables.filter(item => (item.letter === thematicCollection) === (selectedCategory === "topics") && (!selectedLetter || item.letter === selectedLetter) &&
     ((/^[a-z]$/u.test(query) || query === "rr") ? normalize(item.letter) === query : normalize(item.title + " " + item.letter + (item.letter === thematicCollection ? " " + thematicLabel : "")).includes(query)));
   get("count").textContent = matches.length ? matches.length + (matches.length === 1 ? " lectura" : " lecturas") : "No hay lecturas con esa búsqueda.";
   const sections = new Map();
@@ -178,7 +180,7 @@ function selectLetter(letter) {
   renderShelf();
 }
 
-for (const letter of ["", ...availableLetters]) {
+for (const letter of ["", ...availableLetters.filter(letter => letter !== thematicCollection)]) {
   const button = element("button", "", letter === thematicCollection ? thematicLabel : (letter || "Todas"));
   button.type = "button";
   button.dataset.letter = letter;
@@ -187,7 +189,25 @@ for (const letter of ["", ...availableLetters]) {
   button.addEventListener("click", () => selectLetter(letter));
   filters.append(button);
 }
-filters.hidden = false;
+function selectCategory(category) {
+  selectedCategory = category;
+  get("category-letters").setAttribute("aria-pressed", String(category === "letters"));
+  get("category-topics").setAttribute("aria-pressed", String(category === "topics"));
+  get("category-books").hidden = false;
+  filters.hidden = category !== "letters";
+  selectLetter("");
+}
+get("category-letters").onclick = () => selectCategory("letters");
+get("category-topics").onclick = () => selectCategory("topics");
+shelf.addEventListener("click", event => {
+  const card = event.target.closest("a.card");
+  if (!card || event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  location.hash = card.hash;
+  route();
+  if (book && !reader.classList.contains("fullscreen-reader")) fullscreen.click();
+});
 
 
 get("search").addEventListener("input", renderShelf);

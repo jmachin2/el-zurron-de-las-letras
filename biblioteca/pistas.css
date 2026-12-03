@@ -1,0 +1,10 @@
+#clue-dialog{width:min(92vw,650px);max-height:90dvh;overflow:auto;border:1px solid #9dbbb0;border-radius:18px;padding:clamp(12px,4vw,24px);color:var(--ink);text-align:center}
+#clue-dialog::backdrop{background:#153d3680}
+#clue-dialog form{text-align:right}
+#clue-dialog h2{margin:4px 0}
+#clue-question{font-size:1.25rem;font-weight:700}
+#clue-page{display:block;max-width:100%;max-height:34dvh;margin:auto}
+#clue-words{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:12px}
+#clue-words button[aria-pressed=true]{background:#f8d478;text-decoration:underline;opacity:1}
+#clue-feedback{min-height:1.4em}
+@media print{#clue-dialog{display:none!important}}

@@ -121,6 +121,8 @@ function route() {
   book = nextBook;
   get("library").hidden = !!book;
   reader.hidden = !book;
+  get("find-clue").hidden = !book || !Object.hasOwn(CLUES, book.id);
+  if (changed && get("clue-dialog").open) get("clue-dialog").close();
   get("print-book").hidden = book?.pages.length !== 8;
   if (!book) {
     if (reader.classList.contains("fullscreen-reader")) exitFullscreen();
@@ -238,7 +240,7 @@ get("retry").onclick = showPage;
 window.addEventListener("hashchange", route);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && reader.classList.contains("fullscreen-reader") &&
-      !document.fullscreenElement && !get("sequence-preview").open) {
+      !document.fullscreenElement && !get("sequence-preview").open && !get("clue-dialog").open) {
     exitFullscreen();
     fullscreen.focus({preventScroll:true});
     return;

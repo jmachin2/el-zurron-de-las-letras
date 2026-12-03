@@ -4,6 +4,7 @@ const shelf = get("shelf"), page = get("page"), stage = get("stage");
 const decodificables = BOOKS.filter(book => book.type === "Decodificables");
 const reader = get("reader"), fullscreen = get("fullscreen");
 const filters = get("filters");
+const thematicCollection = "Leo lo que me interesa";
 const availableLetters = [...new Set(decodificables.map(item => item.letter))]
   .sort((a, b) => a.localeCompare(b, "es"));
 let selectedLetter = "";
@@ -34,8 +35,8 @@ function renderShelf() {
   const letters = [...sections.keys()].sort((a, b) => a.localeCompare(b, "es"));
   shelf.replaceChildren(...letters.map(letter => {
     const section = element("section", "shelf-letter");
-    const heading = element("h3", "", "Letra " + letter);
-    heading.id = "letra-" + letter.toLowerCase();
+    const heading = element("h3", "", letter === thematicCollection ? letter : "Letra " + letter);
+    heading.id = letter === thematicCollection ? "tematicos" : "letra-" + letter.toLowerCase();
     section.setAttribute("aria-labelledby", heading.id);
     const row = element("div", "shelf-books");
     row.append(...sections.get(letter).map(renderCard));
@@ -57,7 +58,7 @@ function renderCard(item) {
   img.alt = "";
   img.loading = "lazy";
   cover.append(img);
-  if (item.letter) cover.append(element("b", "", item.letter));
+  if (item.letter && item.letter !== thematicCollection) cover.append(element("b", "", item.letter));
   const info = element("div", "info");
   info.append(element("h4", "", item.title),
     element("small", "", saved?.finished ? "Lectura terminada" : saved?.index >= item.pages.length ? "Continuar el juego" : saved?.index ? "Continuar · pág. " + (saved.index + 1) : item.pages.length + (item.pages.length === 1 ? " página" : " páginas")));
@@ -84,7 +85,7 @@ function showPage() {
   sequenceButton.hidden = !hasSequence(book) || ordering;
   get("jump-activity").hidden = !hasQuiz && !ordering;
   const sections = get("r-sections");
-  sections.hidden = !["R", "RR"].includes(book.letter) || !hasQuiz || !hasSequence(book);
+  sections.hidden = !["R", "RR", thematicCollection].includes(book.letter) || !hasQuiz || !hasSequence(book);
   if (!sections.hidden) {
     get("jump-activity").hidden = true;
     sequenceButton.hidden = true;
@@ -167,7 +168,7 @@ for (const letter of ["", ...availableLetters]) {
   button.type = "button";
   button.dataset.letter = letter;
   button.setAttribute("aria-pressed", String(!letter));
-  if (letter) button.setAttribute("aria-label", "Letra " + letter);
+  if (letter && letter !== thematicCollection) button.setAttribute("aria-label", "Letra " + letter);
   button.addEventListener("click", () => selectLetter(letter));
   filters.append(button);
 }

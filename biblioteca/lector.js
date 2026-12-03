@@ -139,6 +139,7 @@ function route() {
   if (changed && get("clue-dialog").open) get("clue-dialog").close();
   get("print-book").hidden = book?.pages.length !== 8;
   if (!book) {
+    updateAudio();
     if (reader.classList.contains("fullscreen-reader")) exitFullscreen();
     sequencePanel.hidden = true;
     quiz.hidden = true;
@@ -167,6 +168,7 @@ function route() {
     window.scrollTo(0, 0);
   }
   showPage();
+  updateAudio();
 }
 function move(value) {
   if (book && value >= 0 && value < lengthOf(book)) location.hash = path(book.id, value);
@@ -281,6 +283,90 @@ stage.addEventListener("touchend", event => {
   const dy = event.changedTouches[0].clientY - touchY;
   if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) move(index + (dx < 0 ? 1 : -1));
 }, {passive:true});
+const audioBooks = new Set(["el-arrorro-de-rita", "tematico-un-volcan-despierta"]);
+const speech = window.speechSynthesis;
+let audioPlaying = false;
+let audioPaused = false;
+let audioPage;
+let audioTimer;
+let audioVersion = 0;
+
+function cancelAudio() {
+  audioVersion++;
+  clearTimeout(audioTimer);
+  if (audioPlaying) speech?.cancel();
+  audioPlaying = false;
+}
+function currentAudioPage() {
+  return audioBooks.has(book?.id) && book.alts?.[index] ? path(book.id, index) : null;
+}
+function updateAudio() {
+  const next = currentAudioPage();
+  get("audio-reading").hidden = !next;
+  if (audioPage === next) return;
+  const continueReading = audioPlaying && next && audioPage?.split("/")[0] === next.split("/")[0];
+  cancelAudio();
+  audioPaused = false;
+  audioPage = next;
+  get("audio-status").textContent = "";
+  get("audio-toggle").textContent = "Escuchar el libro";
+  if (continueReading) readAudioPage();
+}
+function readAudioPage() {
+  const pagePath = currentAudioPage();
+  if (!pagePath || pagePath !== location.hash) return;
+  cancelAudio();
+  const voice = speech?.getVoices().find(item => item.localService && /^es(?:-|$)/i.test(item.lang));
+  const status = get("audio-status");
+  const toggle = get("audio-toggle");
+  if (!voice || typeof SpeechSynthesisUtterance !== "function") {
+    status.textContent = "No hay una voz local en español disponible.";
+    toggle.textContent = "Escuchar el libro";
+    return;
+  }
+  const message = new SpeechSynthesisUtterance(book.alts[index]);
+  message.voice = voice;
+  message.lang = voice.lang;
+  message.rate = Number(get("audio-rate").value);
+  audioPlaying = true;
+  audioPaused = false;
+  toggle.textContent = "Pausar";
+  status.textContent = "Escuchando…";
+  const version = audioVersion;
+  message.onend = () => {
+    if (version !== audioVersion || location.hash !== pagePath) return;
+    if (index + 1 >= book.pages.length) {
+      cancelAudio();
+      toggle.textContent = "Escuchar el libro";
+      status.textContent = "Fin del libro.";
+      return;
+    }
+    status.textContent = "Mira la ilustración.";
+    audioTimer = setTimeout(() => {
+      if (version === audioVersion && location.hash === pagePath) move(index + 1);
+    }, 3000);
+  };
+  message.onerror = () => {
+    if (version !== audioVersion) return;
+    cancelAudio();
+    toggle.textContent = "Escuchar el libro";
+    status.textContent = "No se pudo reproducir esta página. Puedes repetirla.";
+  };
+  speech.speak(message);
+}
+get("audio-toggle").onclick = () => {
+  if (!audioPlaying) {
+    readAudioPage();
+    return;
+  }
+  cancelAudio();
+  audioPaused = true;
+  get("audio-toggle").textContent = "Continuar";
+  get("audio-status").textContent = "En pausa. Al continuar se repite esta página.";
+};
+get("audio-repeat").onclick = readAudioPage;
+get("audio-rate").onchange = () => { if (audioPlaying && !audioPaused) readAudioPage(); };
+window.addEventListener("pagehide", cancelAudio);
 route();
 
 get("print-book").onclick = async () => {

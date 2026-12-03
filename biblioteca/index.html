@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Biblioteca de lectura de Primero de Primaria del CEIP Camino Largo.">
 <title>El Zurrón de las Letras · Biblioteca</title><link rel="stylesheet" href="estilo.css?v=pantalla"><link rel="stylesheet" href="juego.css?v=12">
-<script defer src="catalogo.js?v=leo-intereses"></script><script defer src="preguntas.js?v=leo-intereses"></script><script defer src="juego.js"></script><script defer src="tarjetas.js?v=leo-intereses"></script><script defer src="secuencia.js?v=7"></script><script defer src="pistas.js?v=entre-actividades"></script><script defer src="lector.js?v=entre-actividades"></script><link rel="stylesheet" href="imprimir.css"><link rel="stylesheet" href="pistas.css"></head>
+<script defer src="catalogo.js?v=leo-intereses"></script><script defer src="preguntas.js?v=leo-intereses"></script><script defer src="juego.js"></script><script defer src="tarjetas.js?v=leo-intereses"></script><script defer src="secuencia.js?v=7"></script><script defer src="pistas.js?v=entre-actividades"></script><script defer src="lector.js?v=entre-actividades"></script><link rel="stylesheet" href="imprimir.css"><link rel="stylesheet" href="pistas.css"><script defer src="voz-local.js"></script></head>
 <body>
 <header class="mast"><div class="wrap bar"><a class="brand" href="#" aria-label="Inicio de la biblioteca"><span aria-hidden="true">Z</span> Camino Largo</a><span>1.º de Primaria</span></div></header>
 <main class="wrap">
@@ -29,7 +29,7 @@
 <div id="shelf"></div></section>
 </div>
 <section id="reader" hidden aria-label="Lector de libros">
-<div class="reader-top"><a class="button secondary" href="#">Biblioteca</a><h1 id="book-title" tabindex="-1"></h1><div class="reader-actions"><button type="button" id="print-book" class="secondary" hidden>Imprimir minilibro</button><button id="zoom" class="secondary" aria-pressed="false">Ampliar</button><button type="button" id="fullscreen" aria-pressed="false">Pantalla completa</button></div></div>
+<div class="reader-top"><a class="button secondary" href="#">Biblioteca</a><h1 id="book-title" tabindex="-1"></h1><div class="reader-actions"><button type="button" id="voice-practice" class="secondary" hidden>Lee en voz alta</button><button type="button" id="print-book" class="secondary" hidden>Imprimir minilibro</button><button id="zoom" class="secondary" aria-pressed="false">Ampliar</button><button type="button" id="fullscreen" aria-pressed="false">Pantalla completa</button></div></div>
 <dialog id="clue-dialog" aria-labelledby="clue-title">
 <form method="dialog"><button class="secondary">Cerrar</button></form>
 <h2 id="clue-title">Busca la pista</h2>
@@ -38,6 +38,14 @@
 <div id="clue-words" role="group" aria-label="Palabras de la frase"></div>
 <button type="button" id="clue-check">Comprobar</button>
 <p id="clue-feedback" role="status"></p>
+</dialog>
+<dialog id="voice-dialog" aria-labelledby="voice-title">
+<form method="dialog"><button class="secondary">Cerrar</button></form>
+<h2 id="voice-title">Lee en voz alta</h2>
+<p><strong>Mamá tararea el arrorró.</strong></p>
+<p>El reconocimiento se hace en este dispositivo. La biblioteca no guarda tu voz ni tu lectura.</p>
+<button type="button" id="voice-start" disabled>Empezar a leer</button>
+<p id="voice-status" role="status"></p>
 </dialog>
 <div class="reading-tools"><nav id="r-sections" aria-label="Actividades del libro" hidden><button class="secondary" data-section="read">Leer</button><button class="secondary" data-section="quiz">Preguntas</button><button type="button" id="find-clue" class="secondary" hidden>Busca la pista</button><button class="secondary" data-section="order">Ordenar</button></nav><button id="jump-activity" class="secondary" hidden>Preguntas de comprensión</button><button id="jump-sequence" class="secondary" hidden>Ordenar la lectura</button><p id="activity-title" aria-live="polite" hidden></p></div>
 <figure id="stage"><img id="page" alt="" draggable="false"><figcaption id="page-error" hidden>No se pudo cargar esta página. <button id="retry">Reintentar</button></figcaption></figure>

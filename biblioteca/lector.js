@@ -5,7 +5,7 @@ const decodificables = BOOKS.filter(book => book.type === "Decodificables");
 const reader = get("reader"), fullscreen = get("fullscreen");
 const filters = get("filters");
 const thematicCollection = "Leo lo que me interesa";
-const thematicLabel = "Mis temas";
+const thematicLabel = "Mis temas de interés";
 const labels = decodificables.map(item => item.letter);
 const availableLetters = [...new Set([...BOOKS.filter(item => item.type === "Cartilla").map(item => item.letter), ...labels])]
   .filter(label => label !== thematicCollection && labels.includes(label));
@@ -50,7 +50,7 @@ function renderShelf() {
   const letterGroups = rendered.filter(section => section.getAttribute("aria-labelledby") !== "tematicos");
   if (letterGroups.length) {
     const group = element("section", "shelf-letter");
-    group.append(element("h2", "", "Letras del Zurrón"), ...letterGroups);
+    group.append(element("h2", "", "Las letras del Zurrón"), ...letterGroups);
     groups.push(group);
   }
   const themes = rendered.find(section => section.getAttribute("aria-labelledby") === "tematicos");

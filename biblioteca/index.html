@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Biblioteca de lectura de Primero de Primaria del CEIP Camino Largo.">
 <title>El Zurrón de las Letras · Biblioteca</title><link rel="stylesheet" href="estilo.css?v=pantalla"><link rel="stylesheet" href="juego.css?v=12">
-<script defer src="catalogo.js?v=leo-intereses"></script><script defer src="preguntas.js?v=leo-intereses"></script><script defer src="juego.js"></script><script defer src="tarjetas.js?v=leo-intereses"></script><script defer src="secuencia.js?v=7"></script><script defer src="pistas.js?v=entre-actividades"></script><script defer src="lector.js?v=entre-actividades"></script><link rel="stylesheet" href="imprimir.css"><link rel="stylesheet" href="pistas.css"><style>
+<script defer src="catalogo.js?v=leo-intereses"></script><script defer src="preguntas.js?v=leo-intereses"></script><script defer src="juego.js"></script><script defer src="tarjetas.js?v=leo-intereses"></script><script defer src="secuencia.js?v=7"></script><script defer src="pistas.js?v=entre-actividades"></script><script defer src="lector.js?v=mis-temas"></script><link rel="stylesheet" href="imprimir.css"><link rel="stylesheet" href="pistas.css"><style>
 .hero-art .hero-zurronin{width:40%;max-width:190px;min-width:0;aspect-ratio:1;object-fit:contain;border:0;border-radius:0;box-shadow:none;transform:none;position:relative;z-index:2}
 .hero-art:has(.hero-zurronin) img:not(.hero-zurronin){width:21%}
 @media(max-width:600px){.hero-art .hero-zurronin{width:31%;max-width:98px}}
@@ -18,7 +18,7 @@
     <p>Biblioteca de 1.º de Primaria · CEIP Camino Largo</p>
     <div class="hero-actions">
       <button type="button" id="choose-book">Elegir un libro</button>
-      <button type="button" id="books-r" class="secondary">Libros de la R</button>
+      <button type="button" id="books-r" class="secondary">Libros de la R</button><button type="button" id="books-topics" class="secondary">Mis temas</button>
       <button type="button" id="resume" class="secondary" hidden>Continuar mi lectura</button>
     </div>
   </div>
@@ -29,7 +29,7 @@
     <img class="hero-zurronin" src="zurrin.webp" alt="">
   </div>
 </section>
-<section class="collection" aria-labelledby="shelf-title"><div class="tools"><div><h2 id="shelf-title" tabindex="-1">Libros decodificables</h2><p id="count" aria-live="polite"></p></div><label class="search">Buscar <input id="search" type="search" placeholder="Título o letra"></label></div>
+<section class="collection" aria-labelledby="shelf-title"><div class="tools"><div><h2 id="shelf-title" tabindex="-1">Elige tu lectura</h2><p id="count" aria-live="polite"></p></div><label class="search">Buscar <input id="search" type="search" placeholder="Título o letra"></label></div>
 <div id="filters" role="group" aria-label="Filtrar libros por letra o colección" hidden></div>
 <div id="shelf"></div></section>
 </div>

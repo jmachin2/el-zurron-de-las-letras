@@ -5,8 +5,11 @@ const decodificables = BOOKS.filter(book => book.type === "Decodificables");
 const reader = get("reader"), fullscreen = get("fullscreen");
 const filters = get("filters");
 const thematicCollection = "Leo lo que me interesa";
-const availableLetters = [...new Set(decodificables.map(item => item.letter))]
-  .sort((a, b) => a.localeCompare(b, "es"));
+const thematicLabel = "Mis temas";
+const labels = decodificables.map(item => item.letter);
+const availableLetters = [...new Set([...BOOKS.filter(item => item.type === "Cartilla").map(item => item.letter), ...labels])]
+  .filter(label => label !== thematicCollection && labels.includes(label));
+availableLetters.push(thematicCollection);
 let selectedLetter = "";
 const booksById = new Map(decodificables.map(book => [book.id, book]));
 let book, index = 0, touchX, touchY;
@@ -25,24 +28,34 @@ const lengthOf = item => sequenceIndex(item) + Number(hasSequence(item));
 function renderShelf() {
   const query = normalize(get("search").value.trim());
   const matches = decodificables.filter(item => (!selectedLetter || item.letter === selectedLetter) &&
-    ((/^[a-z]$/u.test(query) || query === "rr") ? normalize(item.letter) === query : normalize(item.title + " " + item.letter).includes(query)));
+    ((/^[a-z]$/u.test(query) || query === "rr") ? normalize(item.letter) === query : normalize(item.title + " " + item.letter + (item.letter === thematicCollection ? " " + thematicLabel : "")).includes(query)));
   get("count").textContent = matches.length ? matches.length + (matches.length === 1 ? " lectura" : " lecturas") : "No hay lecturas con esa búsqueda.";
   const sections = new Map();
   for (const item of matches) {
     if (!sections.has(item.letter)) sections.set(item.letter, []);
     sections.get(item.letter).push(item);
   }
-  const letters = [...sections.keys()].sort((a, b) => a.localeCompare(b, "es"));
-  shelf.replaceChildren(...letters.map(letter => {
+  const letters = availableLetters.filter(letter => sections.has(letter));
+  const rendered = letters.map(letter => {
     const section = element("section", "shelf-letter");
-    const heading = element("h3", "", letter === thematicCollection ? letter : "Letra " + letter);
+    const heading = element(letter === thematicCollection ? "h2" : "h3", "", letter === thematicCollection ? thematicLabel : "Letra " + letter);
     heading.id = letter === thematicCollection ? "tematicos" : "letra-" + letter.toLowerCase();
     section.setAttribute("aria-labelledby", heading.id);
     const row = element("div", "shelf-books");
     row.append(...sections.get(letter).map(renderCard));
     section.append(heading, row);
     return section;
-  }));
+  });
+  const groups = [];
+  const letterGroups = rendered.filter(section => section.getAttribute("aria-labelledby") !== "tematicos");
+  if (letterGroups.length) {
+    const group = element("section", "shelf-letter");
+    group.append(element("h2", "", "Letras del Zurrón"), ...letterGroups);
+    groups.push(group);
+  }
+  const themes = rendered.find(section => section.getAttribute("aria-labelledby") === "tematicos");
+  if (themes) groups.push(themes);
+  shelf.replaceChildren(...groups);
   const latest = decodificables.filter(item => progress[item.id] && !progress[item.id].finished)
     .sort((a,b) => progress[b.id].time - progress[a.id].time)[0];
   get("resume").hidden = !latest;
@@ -170,7 +183,7 @@ function selectLetter(letter) {
 }
 
 for (const letter of ["", ...availableLetters]) {
-  const button = element("button", "", letter || "Todas");
+  const button = element("button", "", letter === thematicCollection ? thematicLabel : (letter || "Todas"));
   button.type = "button";
   button.dataset.letter = letter;
   button.setAttribute("aria-pressed", String(!letter));
@@ -188,6 +201,7 @@ function browse(letter) {
 }
 
 get("choose-book").onclick = () => browse("");
+get("books-topics").onclick = () => browse(thematicCollection);
 get("books-r").onclick = () => browse("R");
 get("search").addEventListener("input", renderShelf);
 get("r-sections").addEventListener("click", event => {

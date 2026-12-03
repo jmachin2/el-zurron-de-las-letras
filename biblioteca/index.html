@@ -4,9 +4,9 @@
 <meta name="description" content="Biblioteca de lectura de Primero de Primaria del CEIP Camino Largo.">
 <title>El Zurrón de las Letras · Biblioteca</title><link rel="stylesheet" href="estilo.css?v=pantalla"><link rel="stylesheet" href="juego.css?v=12">
 <script defer src="catalogo.js?v=leo-intereses"></script><script defer src="preguntas.js?v=leo-intereses"></script><script defer src="juego.js"></script><script defer src="tarjetas.js?v=leo-intereses"></script><script defer src="secuencia.js?v=7"></script><script defer src="pistas.js?v=entre-actividades"></script><script defer src="lector.js?v=mis-temas"></script><link rel="stylesheet" href="imprimir.css"><link rel="stylesheet" href="pistas.css"><style>
-.hero-art .hero-zurronin{width:40%;max-width:190px;min-width:0;aspect-ratio:1;object-fit:contain;border:0;border-radius:0;box-shadow:none;transform:none;position:relative;z-index:2}
-.hero-art:has(.hero-zurronin) img:not(.hero-zurronin){width:21%}
-@media(max-width:600px){.hero-art .hero-zurronin{width:31%;max-width:98px}}
+.hero .hero-art.hero-scene{min-height:0;padding:0;background:#d7e3d1}
+.hero .hero-art.hero-scene img{display:block;width:100%;max-width:none;height:100%;min-width:0;object-fit:contain;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;transform:none}
+@media(max-width:600px){.hero .hero-art.hero-scene img{height:auto}}
 </style></head>
 <body>
 <header class="mast"><div class="wrap bar"><a class="brand" href="#" aria-label="Inicio de la biblioteca"><span aria-hidden="true">Z</span> Camino Largo</a><span>1.º de Primaria</span></div></header>
@@ -22,11 +22,8 @@
       <button type="button" id="resume" class="secondary" hidden>Continuar mi lectura</button>
     </div>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <img src="libros/ruyman-vuela-a-tenerife-portada.webp" alt="">
-    <img src="libros/mi-torso-mis-manos-mis-pies-1.webp" alt="">
-    <img src="libros/la-paloma-1.webp" alt="">
-    <img class="hero-zurronin" src="zurrin.webp" alt="">
+  <div class="hero-art hero-scene">
+    <img src="zurronin-lectores.webp" width="1152" height="768" alt="Olegario, Zurronin y una niña leen sorprendidos. A su lado, un niño dobla una hoja para hacer su minilibro.">
   </div>
 </section>
 <section class="collection" aria-labelledby="shelf-title"><div class="tools"><div><h2 id="shelf-title" tabindex="-1">Elige tu lectura</h2><p id="count" aria-live="polite"></p></div><label class="search">Buscar <input id="search" type="search" placeholder="Título o letra"></label></div>

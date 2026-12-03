@@ -2,6 +2,8 @@
   const open = document.getElementById("voice-practice");
   const dialog = document.getElementById("voice-dialog");
   const start = document.getElementById("voice-start");
+  const install = document.getElementById("voice-install");
+  let checkVersion = 0;
   const status = document.getElementById("voice-status");
   const Recognition = window.SpeechRecognition;
   const localOptions = {langs: ["es-ES"], processLocally: true};
@@ -15,20 +17,48 @@
   }
   update();
   window.addEventListener("hashchange", update);
-  open.onclick = async () => {
+  async function checkLocal() {
+    const version = ++checkVersion;
     start.disabled = true;
-    status.textContent = "Comprobando si este dispositivo puede escuchar en español.";
-    dialog.showModal();
+    install.hidden = true;
+    status.textContent = "Comprobando el reconocimiento local en español…";
     try {
-      const ready = supported && await Recognition.available(localOptions) === "available";
-      start.disabled = !ready;
-      status.textContent = ready ? "Pulsa Empezar a leer y lee la frase." :
-        "Este navegador necesita tener disponible el reconocimiento local en español para escuchar.";
+      const state = supported ? await Recognition.available(localOptions) : "unavailable";
+      if (version !== checkVersion || !dialog.open) return;
+      start.disabled = state !== "available";
+      install.hidden = !["downloadable", "downloading"].includes(state) ||
+        typeof Recognition.install !== "function";
+      status.textContent = state === "available" ? "Pulsa Empezar a leer y lee la frase." :
+        !install.hidden ? "El paquete de español se puede instalar en este dispositivo." :
+        "El reconocimiento local en español no está disponible aquí. Consulta los pasos de ayuda.";
     } catch {
-      status.textContent = "La lectura en voz alta no está disponible en este dispositivo.";
+      if (version === checkVersion && dialog.open) status.textContent =
+        "No se pudo comprobar el reconocimiento local. Abre el libro directamente en el navegador.";
+    }
+  }
+  open.onclick = () => {
+    dialog.showModal();
+    checkLocal();
+  };
+  install.onclick = async () => {
+    const version = checkVersion;
+    install.disabled = true;
+    status.textContent = "Instalando español en este dispositivo…";
+    try {
+      if (await Recognition.install(localOptions)) {
+        if (dialog.open && version === checkVersion) await checkLocal();
+        return;
+      }
+      throw new Error("Installation incomplete");
+    } catch {
+      if (dialog.open && version === checkVersion) status.textContent =
+        "No se pudo instalar español. Comprueba tu conexión y vuelve a intentarlo.";
+    } finally {
+      install.disabled = false;
     }
   };
   dialog.addEventListener("close", () => {
+    checkVersion++;
     if (active) {
       const session = active;
       active = undefined;

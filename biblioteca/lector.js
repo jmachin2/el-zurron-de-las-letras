@@ -324,16 +324,14 @@ function readAudioPage() {
     toggle.textContent = "Escuchar el libro";
     return;
   }
-  const message = new SpeechSynthesisUtterance(book.alts[index]);
-  message.voice = voice;
-  message.lang = voice.lang;
-  message.rate = Number(get("audio-rate").value);
+  const chunks = book.alts[index].match(/[¿¡][^?!]*[?!]|\S+/gu) || [];
+  const rate = Number(get("audio-rate").value);
   audioPlaying = true;
   audioPaused = false;
   toggle.textContent = "Pausar";
   status.textContent = "Escuchando…";
   const version = audioVersion;
-  message.onend = () => {
+  function finishPage() {
     if (version !== audioVersion || location.hash !== pagePath) return;
     if (index + 1 >= book.pages.length) {
       cancelAudio();
@@ -345,14 +343,30 @@ function readAudioPage() {
     audioTimer = setTimeout(() => {
       if (version === audioVersion && location.hash === pagePath) move(index + 1);
     }, 3000);
-  };
-  message.onerror = () => {
+  }
+  function audioError() {
     if (version !== audioVersion) return;
     cancelAudio();
     toggle.textContent = "Escuchar el libro";
     status.textContent = "No se pudo reproducir esta página. Puedes repetirla.";
-  };
-  speech.speak(message);
+  }
+  function speakChunk(position) {
+    if (version !== audioVersion || location.hash !== pagePath) return;
+    const chunk = chunks[position];
+    if (!chunk) { finishPage(); return; }
+    const message = new SpeechSynthesisUtterance(chunk);
+    message.voice = voice;
+    message.lang = voice.lang;
+    message.rate = rate;
+    message.onend = () => {
+      if (version !== audioVersion || location.hash !== pagePath) return;
+      const pause = /[.!?…]$/u.test(chunk) ? 800 : /[,;:]$/u.test(chunk) ? 400 : 200;
+      audioTimer = setTimeout(() => speakChunk(position + 1), pause);
+    };
+    message.onerror = audioError;
+    try { speech.speak(message); } catch { audioError(); }
+  }
+  speakChunk(0);
 }
 get("audio-toggle").onclick = () => {
   if (!audioPlaying) {

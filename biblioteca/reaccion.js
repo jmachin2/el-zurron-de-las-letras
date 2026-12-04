@@ -6,7 +6,7 @@ function showReaction(correct, message) {
   const reaction = document.getElementById("book-reaction");
   surface.append(reaction);
   reaction.classList.toggle("reaction-success", correct);
-  reaction.querySelector("img").src = correct ? "zurrin.webp" : "zurronin-triste.webp";
+  reaction.querySelector("img").src = correct ? "zurrin.webp?v=canarias" : "zurronin-triste.webp?v=canarias";
   reaction.querySelector("p").textContent = message;
   reaction.hidden = false;
   clearTimeout(reactionTimer);

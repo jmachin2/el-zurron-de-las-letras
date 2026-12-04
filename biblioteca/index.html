@@ -12,7 +12,7 @@
 .category-entries button{min-height:72px;padding:12px;font-size:clamp(1rem,3vw,1.45rem)}
 .category-entries button[aria-pressed=true]{background:#f8d478;color:#153d36}
 @media(max-width:460px){.category-entries{grid-template-columns:1fr;gap:8px}.category-entries button{min-height:52px}}
-</style><link rel="stylesheet" href="reaccion.css"><script defer src="reaccion.js"></script></head>
+</style><link rel="stylesheet" href="reaccion.css"><script defer src="reaccion.js?v=canarias"></script></head>
 <body>
 <header class="mast"><div class="wrap bar"><a class="brand" href="#" aria-label="Inicio de la biblioteca"><span aria-hidden="true">Z</span> Camino Largo</a><span>1.º de Primaria</span></div></header>
 <main class="wrap">
@@ -23,7 +23,7 @@
     <p>Biblioteca de 1.º de Primaria · CEIP Camino Largo</p>
   </div>
   <div class="hero-art hero-scene">
-    <img src="zurronin-lectores.webp" width="1152" height="768" alt="Olegario, Zurronin y una niña leen sorprendidos. A su lado, un niño dobla una hoja para hacer su minilibro.">
+    <img src="zurronin-lectores.webp?v=canarias" width="1152" height="768" alt="Olegario, Zurronin y una niña leen sorprendidos. A su lado, un niño dobla una hoja para hacer su minilibro.">
   </div>
 </section>
 <section class="collection" aria-label="Catálogo">
@@ -84,7 +84,7 @@
   <button type="button" id="audio-toggle">Escuchar el libro</button>
   <button type="button" id="audio-repeat" class="secondary">Repetir página</button>
   <label>Velocidad <select id="audio-rate">
-    <option value="0.3">0,3×</option><option value="0.4">0,4×</option><option value="0.5">0,5×</option>
+    <option value="0.3">0,3×</option><option value="0.4">0,4×</option><option value="0.5" selected>0,5×</option>
     <option value="0.6">0,6×</option><option value="0.7">0,7×</option><option value="0.8">0,8×</option><option value="0.9">0,9×</option>
   </select></label>
   <span id="audio-status" role="status"></span>

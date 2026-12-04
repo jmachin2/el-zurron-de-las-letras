@@ -12,7 +12,12 @@
 .category-entries button{min-height:72px;padding:12px;font-size:clamp(1rem,3vw,1.45rem)}
 .category-entries button[aria-pressed=true]{background:#f8d478;color:#153d36}
 @media(max-width:460px){.category-entries{grid-template-columns:1fr;gap:8px}.category-entries button{min-height:52px}}
-</style><link rel="stylesheet" href="reaccion.css"><script defer src="reaccion.js?v=canarias"></script></head>
+</style><link rel="stylesheet" href="reaccion.css"><script defer src="reaccion.js?v=canarias"></script><style>
+#zurron-songs summary{cursor:pointer;font-weight:800}
+.song-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;padding:0;list-style:none}
+.song-list li{display:grid;gap:8px;padding:12px;border:1px solid #b7c9c0;border-radius:12px;background:#fff}
+.song-list audio{width:100%}
+</style><script defer src="canciones.js"></script></head>
 <body>
 <header class="mast"><div class="wrap bar"><a class="brand" href="#" aria-label="Inicio de la biblioteca"><span aria-hidden="true">Z</span> Camino Largo</a><span>1.º de Primaria</span></div></header>
 <main class="wrap">
@@ -26,6 +31,15 @@
     <img src="zurronin-lectores.webp?v=canarias" width="1152" height="768" alt="Olegario, Zurronin y una niña leen sorprendidos. A su lado, un niño dobla una hoja para hacer su minilibro.">
   </div>
 </section>
+<details class="collection" id="zurron-songs">
+  <summary class="button">Canciones del Zurrón</summary>
+  <ul class="song-list">
+    <li><strong>El Zurrón misterioso</strong><audio controls preload="none" aria-label="El Zurrón misterioso" src="../assets/el_zurron_misterioso.mp3"></audio></li>
+    <li><strong>S · El sirinoque</strong><audio controls preload="none" aria-label="El sirinoque" src="../app-content/s/cuento/assets/elsirinoque_version_2.mp3"></audio></li>
+    <li><strong>D · Canción de Doramas</strong><audio controls preload="none" aria-label="Canción de Doramas" src="../app-content/d/cuento/assets/cancion_doramas.mp3"></audio></li>
+    <li><strong>P · Rima de la pandorga</strong><audio controls preload="none" aria-label="Rima de la pandorga" src="../p/cuento/assets/audio/rima-pandorga.mp3"></audio></li>
+  </ul>
+</details>
 <section class="collection" aria-label="Catálogo">
 <div class="category-entries" role="group" aria-label="Categorías de la biblioteca">
 <button type="button" id="category-letters" aria-pressed="false">Las letras del Zurrón</button>

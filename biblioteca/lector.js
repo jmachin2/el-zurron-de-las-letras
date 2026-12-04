@@ -360,7 +360,9 @@ function readAudioPage() {
     message.rate = rate;
     message.onend = () => {
       if (version !== audioVersion || location.hash !== pagePath) return;
-      const pause = /[.!?…]$/u.test(chunk) ? 800 : /[,;:]$/u.test(chunk) ? 400 : 200;
+      const wordPause = Number(get("audio-pause").value);
+      const pause = /[.!?…]$/u.test(chunk) ? wordPause + 600 :
+        /[,;:]$/u.test(chunk) ? wordPause + 200 : wordPause;
       audioTimer = setTimeout(() => speakChunk(position + 1), pause);
     };
     message.onerror = audioError;

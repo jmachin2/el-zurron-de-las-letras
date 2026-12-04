@@ -283,7 +283,6 @@ stage.addEventListener("touchend", event => {
   const dy = event.changedTouches[0].clientY - touchY;
   if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) move(index + (dx < 0 ? 1 : -1));
 }, {passive:true});
-const audioBooks = new Set(["el-arrorro-de-rita", "tematico-un-volcan-despierta"]);
 const speech = window.speechSynthesis;
 let audioPlaying = false;
 let audioPaused = false;
@@ -298,7 +297,7 @@ function cancelAudio() {
   audioPlaying = false;
 }
 function currentAudioPage() {
-  return audioBooks.has(book?.id) && book.alts?.[index] ? path(book.id, index) : null;
+  return book && index < book.pages.length && book.alts?.some(Boolean) ? path(book.id, index) : null;
 }
 function updateAudio() {
   const next = currentAudioPage();
@@ -349,7 +348,12 @@ function readAudioPage() {
     toggle.textContent = "Escuchar el libro";
     status.textContent = "No se pudo reproducir esta página. Puedes repetirla.";
   }
-  const message = new SpeechSynthesisUtterance(book.alts[index]);
+  const text = book.alts[index]?.trim();
+  if (!text) {
+    finishPage();
+    return;
+  }
+  const message = new SpeechSynthesisUtterance(text);
   message.voice = voice;
   message.lang = voice.lang;
   message.rate = rate;

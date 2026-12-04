@@ -324,7 +324,6 @@ function readAudioPage() {
     toggle.textContent = "Escuchar el libro";
     return;
   }
-  const chunks = book.alts[index].match(/[¿¡][^?!]*[?!]|\S+/gu) || [];
   const rate = Number(get("audio-rate").value);
   audioPlaying = true;
   audioPaused = false;
@@ -350,25 +349,13 @@ function readAudioPage() {
     toggle.textContent = "Escuchar el libro";
     status.textContent = "No se pudo reproducir esta página. Puedes repetirla.";
   }
-  function speakChunk(position) {
-    if (version !== audioVersion || location.hash !== pagePath) return;
-    const chunk = chunks[position];
-    if (!chunk) { finishPage(); return; }
-    const message = new SpeechSynthesisUtterance(chunk);
-    message.voice = voice;
-    message.lang = voice.lang;
-    message.rate = rate;
-    message.onend = () => {
-      if (version !== audioVersion || location.hash !== pagePath) return;
-      const wordPause = Number(get("audio-pause").value);
-      const pause = /[.!?…]$/u.test(chunk) ? wordPause + 600 :
-        /[,;:]$/u.test(chunk) ? wordPause + 200 : wordPause;
-      audioTimer = setTimeout(() => speakChunk(position + 1), pause);
-    };
-    message.onerror = audioError;
-    try { speech.speak(message); } catch { audioError(); }
-  }
-  speakChunk(0);
+  const message = new SpeechSynthesisUtterance(book.alts[index]);
+  message.voice = voice;
+  message.lang = voice.lang;
+  message.rate = rate;
+  message.onend = finishPage;
+  message.onerror = audioError;
+  try { speech.speak(message); } catch { audioError(); }
 }
 get("audio-toggle").onclick = () => {
   if (!audioPlaying) {

@@ -65,6 +65,7 @@ function showQuiz(item, reference, moveFocus) {
       answers.append(...buttons);
       if (answer !== undefined) {
         feedback.hidden = false;
+        showReaction(answer === 0, answer === 0 ? "¡Muy bien! Acertaste." : "Esta vez no. Fíjate en la respuesta.");
         feedback.dataset.result = answer === 0 ? "ok" : "retry";
         feedback.textContent = answer === 0 ? "¡Correcto!" : "La respuesta es: " + options[0] + ".";
         stepButton(state.step + 1 === questions.length ? "Ver resultado" : "Siguiente pregunta");

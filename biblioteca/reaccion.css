@@ -1,0 +1,9 @@
+#book-reaction { position:fixed; inset:0; z-index:200; pointer-events:none; overflow:hidden; }
+.reaction-character { position:absolute; right:clamp(10px,4vw,42px); bottom:clamp(54px,12vh,115px); display:flex; align-items:center; gap:8px; }
+.reaction-character img { width:clamp(68px,17vw,175px); height:auto; }
+.reaction-character p { max-width:min(48vw,310px); margin:0; padding:.65rem 1rem; border:2px solid #326759; border-radius:18px; background:#fff7dc; color:#153d36; font-weight:800; }
+.reaction-star { display:none; position:absolute; color:#ffcf43; text-shadow:0 0 4px #714500; font-size:clamp(20px,5vw,54px); }
+.reaction-success .reaction-star { display:block; animation:reaction-spark 1.8s ease-out both; }
+@keyframes reaction-spark { 0% { opacity:0; transform:scale(.5) translateY(25px); } 25%,65% { opacity:1; } 100% { opacity:0; transform:scale(1.15) translateY(-26px); } }
+@media(prefers-reduced-motion:reduce) { .reaction-success .reaction-star { animation:none; } }
+@media print { #book-reaction { display:none!important; } }

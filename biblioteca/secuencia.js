@@ -124,7 +124,12 @@ function showSequence(item, focusHeading = true) {
   });
   scenes.replaceChildren(...cards.map(entry => entry.card));
   targets.replaceChildren(...spaces);
-  check.onclick = () => { game.checked = true; refresh(); };
+  check.onclick = () => {
+    game.checked = true;
+    refresh();
+    const correct = game.matches.every((scene, i) => scene === i);
+    showReaction(correct, correct ? "¡Ordenaste la lectura!" : "Revisa el orden y prueba otra vez.");
+  };
   document.getElementById("sequence-reset").onclick = () => {
     const next = newSequence();
     if (next.order.every((v, i) => v === game.order[i])) next.order.push(next.order.shift());

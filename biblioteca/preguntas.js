@@ -1006,5 +1006,8 @@ const QUESTIONS = {
 "tematico-me-da-verguenza": [["¿Qué va a enseñar Ana a la clase?","Un dibujo","Un libro","Un juguete"],["¿Qué siente al tener que hablar?","Vergüenza","Enfado","Sorpresa"],["¿Quién la anima?","Su maestra","Su papá","Su vecina"]],
 "tematico-estoy-orgulloso": [["¿Qué empieza Leo?","Una tarea","Un partido","Un baile"],["¿Qué pide cuando le cuesta?","Un consejo","Un premio","Un juguete"],["¿Qué muestra cuando termina?","Su trabajo","Su mochila","Su estuche"]],
 "tematico-no-me-sale": [["¿Qué hace Nora?","Un puzle","Un dibujo","Una torre"],["¿Qué le pasa a una pieza?","No encaja","Se rompe","Se pierde"],["¿Qué hace Nora antes de colocar la pieza?","La gira","La pinta","La corta"]],
-"tematico-como-te-sientes": [["¿Quién sonríe?","Leo","Lola","Rita"],["¿Cómo dice Lola que se siente?","Triste","Alegre","Enfadada"],["¿Qué hace Rita al final?","Escucha a los dos","Se va a jugar","Les lee un cuento"]]
+"tematico-como-te-sientes": [["¿Quién sonríe?","Leo","Lola","Rita"],["¿Cómo dice Lola que se siente?","Triste","Alegre","Enfadada"],["¿Qué hace Rita al final?","Escucha a los dos","Se va a jugar","Les lee un cuento"]],
+"tematico-la-cinta-de-rita": [["¿Qué estira Rita?","La cinta","La cuerda","La tela"],["¿Qué ve Rita?","Un nudo","Un lazo","Un aro"],["¿Con qué lo afloja?","Con los dedos","Con un palo","Con los pies"]],
+"tematico-mi-primera-voltereta": [["¿Qué miro?","La colchoneta","La pelota","La cinta"],["¿Qué apoyo?","Las manos","Las rodillas","Los codos"],["¿Qué me sale?","La voltereta","El salto","El giro"]],
+"tematico-la-sorpresa-de-kuromi": [["¿Qué abre Kuromi?","Una caja","Una bolsa","Una carta"],["¿Qué mete dentro?","Una estrella","Una flor","Una luna"],["¿A quién le da la caja?","A My Melody","A Rita","A Leo"]]
 };

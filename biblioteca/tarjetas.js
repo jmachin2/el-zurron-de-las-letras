@@ -65,5 +65,8 @@ const SEQUENCE_CARDS = {"ruyman-vuela-a-tenerife":[[1,"Ruymán vive en La Gomera
 "tematico-me-da-verguenza": [[1,"Ana tiene un dibujo.",0.66,0.67],[3,"Le da vergüenza hablar.",0.66,0.67],[5,"Ana dice una frase.",0.66,0.67],[7,"Ana termina su presentación.",0.66,0.67]],
 "tematico-estoy-orgulloso": [[1,"Leo empieza una tarea.",0.66,0.67],[3,"Lo intenta otra vez.",0.66,0.67],[4,"Pide un consejo.",0.66,0.67],[6,"Muestra su trabajo.",0.66,0.67]],
 "tematico-no-me-sale": [[1,"Nora hace un puzle.",0.66,0.67],[3,"Nora se frustra.",0.66,0.67],[4,"Para un momento.",0.66,0.67],[6,"Gira la pieza y la coloca.",0.66,0.67]],
-"tematico-como-te-sientes": [[1,"Rita mira a sus amigos.",0.66,0.67],[3,"Lola está callada.",0.66,0.67],[5,"Leo dice que está alegre.",0.66,0.67],[7,"Rita escucha a los dos.",0.66,0.67]]
+"tematico-como-te-sientes": [[1,"Rita mira a sus amigos.",0.66,0.67],[3,"Lola está callada.",0.66,0.67],[5,"Leo dice que está alegre.",0.66,0.67],[7,"Rita escucha a los dos.",0.66,0.67]],
+"tematico-la-cinta-de-rita": [[1,"Rita estira la cinta.",0.66,0.67],[3,"Rita ve un nudo.",0.66,0.67],[4,"Lo afloja con los dedos.",0.66,0.67],[7,"¡Y un arco enorme!",0.66,0.67]],
+"tematico-mi-primera-voltereta": [[1,"Miro la colchoneta.",0.66,0.67],[3,"Apoyo las manos.",0.66,0.67],[5,"¡Ruedo, ruedo!",0.66,0.67],[7,"¡Me sale la voltereta!",0.66,0.67]],
+"tematico-la-sorpresa-de-kuromi": [[1,"Kuromi abre una caja.",0.66,0.67],[3,"La mete en la caja.",0.66,0.67],[5,"Ata un lazo.",0.66,0.67],[7,"—¡Una estrella!",0.66,0.67]]
 };

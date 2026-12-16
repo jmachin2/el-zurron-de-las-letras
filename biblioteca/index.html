@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Biblioteca de lectura de Primero de Primaria del CEIP Camino Largo.">
 <title>El Zurrón de las Letras · Biblioteca</title><link rel="stylesheet" href="estilo.css?v=pantalla"><link rel="stylesheet" href="juego.css?v=12">
-<script defer src="catalogo.js?v=navidad-35"></script><script defer src="preguntas.js?v=navidad-35"></script><script defer src="juego.js?v=zurronin-reacciona"></script><script defer src="tarjetas.js?v=navidad-35"></script><script defer src="secuencia.js?v=zurronin-reacciona"></script><script defer src="pistas.js?v=zurronin-reacciona"></script><script defer src="lector.js?v=navidad-35"></script><link rel="stylesheet" href="imprimir.css"><link rel="stylesheet" href="pistas.css"><style>
+<script defer src="catalogo.js?v=navidad-35"></script><script defer src="preguntas.js?v=navidad-35"></script><script defer src="actividades-data.js?v=7"></script><script defer src="juego.js?v=7-actividades"></script><script defer src="tarjetas.js?v=navidad-35"></script><script defer src="secuencia.js?v=7-actividades"></script><script defer src="pistas.js?v=7-actividades"></script><script defer src="actividades.js?v=7"></script><script defer src="lector.js?v=7-actividades"></script><link rel="stylesheet" href="actividades.css?v=7"><link rel="stylesheet" href="imprimir.css"><link rel="stylesheet" href="pistas.css"><style>
 .hero .hero-art.hero-scene{min-height:0;padding:0;background:#d7e3d1}
 .hero .hero-art.hero-scene img{display:block;width:100%;max-width:none;height:100%;min-width:0;object-fit:contain;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;transform:none}
 @media(max-width:600px){.hero .hero-art.hero-scene img{height:auto}}
@@ -60,10 +60,10 @@
 <p id="clue-question"></p><img id="clue-page" alt="">
 <p>Señala las palabras que demuestran tu respuesta.</p>
 <div id="clue-words" role="group" aria-label="Palabras de la frase"></div>
-<button type="button" id="clue-check">Comprobar</button>
+<div class="extra-actions"><button type="button" id="clue-check">Comprobar</button><button type="button" class="secondary" id="clue-listen">🔊 Escuchar pregunta</button><button type="button" id="clue-next" hidden>Continuar a ordenar</button></div>
 <p id="clue-feedback" role="status"></p>
 </dialog>
-<div class="reading-tools"><nav id="r-sections" aria-label="Actividades del libro" hidden><button class="secondary" data-section="read">Leer</button><button class="secondary" data-section="quiz">Preguntas</button><button type="button" id="find-clue" class="secondary" hidden>Busca la pista</button><button class="secondary" data-section="order">Ordenar</button></nav><button id="jump-activity" class="secondary" hidden>Preguntas de comprensión</button><button id="jump-sequence" class="secondary" hidden>Ordenar la lectura</button><p id="activity-title" aria-live="polite" hidden></p></div>
+<div class="reading-tools"><nav id="r-sections" aria-label="Actividades del libro" hidden><button class="secondary" data-section="read">Leer</button><button class="secondary" data-section="quiz">Preguntas</button><button type="button" id="find-clue" class="secondary" data-section="clue" hidden>Busca la pista</button><button class="secondary" data-section="order">Ordenar</button><button class="secondary" data-section="phonology">Sonidos</button><button class="secondary" data-section="dictation">Dictado</button><button class="secondary" data-section="vocabulary">Vocabulario</button></nav><p id="activity-checks" role="status" hidden></p><button id="jump-activity" class="secondary" hidden>Preguntas de comprensión</button><button id="jump-sequence" class="secondary" hidden>Ordenar la lectura</button><p id="activity-title" aria-live="polite" hidden></p></div>
 <figure id="stage"><img id="page" alt="" draggable="false"><figcaption id="page-error" hidden>No se pudo cargar esta página. <button id="retry">Reintentar</button></figcaption></figure>
 <section id="quiz" class="quiz" aria-label="Juego de comprensión" hidden>
   <div class="quiz-status"><span id="quiz-position"></span><progress id="quiz-progress" aria-label="Progreso del juego"></progress></div>
@@ -97,7 +97,7 @@
     </div>
   </div>
 </section>
-<div id="audio-reading" class="reading-tools" hidden>
+<section id="extra-activity" class="quiz extra-activity" aria-label="Actividad del libro" hidden></section><div id="audio-reading" class="reading-tools" hidden>
   <button type="button" id="audio-toggle">Escuchar el libro</button>
   <button type="button" id="audio-repeat" class="secondary">Repetir página</button>
   <label>Velocidad <select id="audio-rate">

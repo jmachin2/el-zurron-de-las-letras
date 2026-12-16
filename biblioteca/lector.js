@@ -26,8 +26,30 @@ function element(tag, className, value) {
   if (value) node.textContent = value;
   return node;
 }
-const sequenceIndex = item => item.pages.length + Number(Boolean(QUESTIONS[item.id]));
-const lengthOf = item => sequenceIndex(item) + Number(hasSequence(item));
+for(const [id,data] of Object.entries(ACTIVIDADES)) QUESTIONS[id]=data.questions;
+const sequenceIndex = item => item.pages.length+1;
+const sectionIndex=(item,section)=>({read:0,quiz:item.pages.length,order:sequenceIndex(item),phonology:sequenceIndex(item)+1,dictation:sequenceIndex(item)+2,vocabulary:sequenceIndex(item)+3})[section];
+const lengthOf=item=>sectionIndex(item,"vocabulary")+1;
+const sectionAt=(item,i)=>i<item.pages.length?"read":i===item.pages.length?"quiz":i===sequenceIndex(item)?"order":i===sectionIndex(item,"phonology")?"phonology":i===sectionIndex(item,"dictation")?"dictation":"vocabulary";
+function saveProgress(){try{localStorage.setItem("zurron-lecturas-v1",JSON.stringify(progress));}catch{}}
+function markActivity(item,kind){
+ const saved=progress[item.id]||{};
+ progress[item.id]={...saved,checks:{...saved.checks,[kind]:true},time:Date.now()};
+ saveProgress();if(book===item)updateChecks(item);
+}
+function updateChecks(item){
+ const saved=progress[item.id]||{},checks=saved.checks||{};
+ const done=activitySteps.filter(k=>checks[k]).length;
+ get("activity-checks").hidden=false;
+ get("activity-checks").textContent=done+" de 6 actividades completadas";
+ for(const button of get("r-sections").querySelectorAll("button[data-section]")){
+  const k=button.dataset.section;
+  const complete=k==="read"?saved.readFinished:checks[k];
+  button.textContent=activityNames[k]+(complete?" ✓":"");
+  button.classList.toggle("activity-completed",Boolean(complete));
+ }
+}
+
 function renderShelf() {
   if (!selectedCategory) return;
   const query = normalize(get("search").value.trim());
@@ -83,61 +105,36 @@ function renderCard(item) {
   if (item.letter && categoryFor(item.letter) === "letters") cover.append(element("b", "", item.letter));
   const info = element("div", "info");
   info.append(element("h4", "", item.title),
-    element("small", "", saved?.finished ? "Lectura terminada" : saved?.index >= item.pages.length ? "Continuar el juego" : saved?.index ? "Continuar · pág. " + (saved.index + 1) : item.pages.length + (item.pages.length === 1 ? " página" : " páginas")));
+    element("small", "", (saved?.checks && activitySteps.every(k=>saved.checks[k])) ? "6 de 6 actividades" : saved?.checks && Object.values(saved.checks).some(Boolean) ? activitySteps.filter(k=>saved.checks[k]).length+" de 6 actividades" : saved?.finished ? "Lectura terminada · nuevas actividades" : saved?.index >= item.pages.length ? "Continuar el juego" : saved?.index ? "Continuar · pág. " + (saved.index + 1) : item.pages.length + (item.pages.length === 1 ? " página" : " páginas")));
   card.append(cover, info);
   return card;
 }
 function showPage() {
-  get("page-error").hidden = true;
-  page.hidden = false;
-  const hasQuiz = Boolean(QUESTIONS[book.id]);
-  const ordering = hasSequence(book) && index === sequenceIndex(book);
-  const answering = hasQuiz && index === book.pages.length;
-  const playing = ordering || answering;
-  stage.hidden = playing;
-  get("page-controls").hidden = playing;
-  get("zoom").hidden = playing;
-  get("progress").hidden = playing;
-  get("activity-title").hidden = playing || book.type !== "Comprensión";
-  get("activity-title").textContent = "Lee el texto y juega";
-  get("jump-activity").hidden = !hasQuiz;
-  get("jump-activity").textContent = playing ? "Volver al texto" : "Jugar a las preguntas";
-  get("jump-activity").dataset.target = playing ? String(book.pages.length - 1) : String(book.pages.length);
-  const sequenceButton = get("jump-sequence");
-  sequenceButton.hidden = !hasSequence(book) || ordering;
-  get("jump-activity").hidden = !hasQuiz && !ordering;
-  const sections = get("r-sections");
-  sections.hidden = !["R", "RR", thematicCollection, christmasCollection].includes(book.letter) || !hasQuiz || !hasSequence(book);
-  const clueButton = get("find-clue");
-  const nextActivity = sections.hidden ? sequenceButton : sections.querySelector('[data-section="order"]');
-  if (clueButton.nextElementSibling !== nextActivity) nextActivity.before(clueButton);
-  if (!sections.hidden) {
-    get("jump-activity").hidden = true;
-    sequenceButton.hidden = true;
-    const current = ordering ? "order" : answering ? "quiz" : "read";
-    for (const button of sections.querySelectorAll("button")) {
-      if (button.dataset.section === current) button.setAttribute("aria-current", "step");
-      else button.removeAttribute("aria-current");
-    }
+  get("page-error").hidden=true;page.hidden=false;
+  const current=sectionAt(book,index),reading=current==="read",answering=current==="quiz",ordering=current==="order";
+  stopActivityAudio();
+  stage.hidden=!reading;get("page-controls").hidden=!reading;get("zoom").hidden=!reading;get("progress").hidden=!reading;
+  get("activity-title").hidden=true;get("jump-activity").hidden=true;get("jump-sequence").hidden=true;
+  const sections=get("r-sections");sections.hidden=false;get("find-clue").hidden=false;
+  for(const button of sections.querySelectorAll("button")) {
+   if(button.dataset.section===current)button.setAttribute("aria-current","step");
+   else button.removeAttribute("aria-current");
   }
-  quiz.hidden = !answering;
-  sequencePanel.hidden = !ordering;
-  if (ordering) showSequence(book);
-  else if (answering) showQuiz(book, book.activities?.[0]?.src || (book.type === "Comprensión" ? book.pages[0] : ""), true);
-  else {
-    page.src = book.pages[index];
-    page.alt = book.alts?.[index] || book.title + " · Página " + (index + 1);
-  }
-  get("number").value = String(index);
-  get("prev").disabled = index === 0;
-  get("next").disabled = index === lengthOf(book) - 1;
-  get("end").hidden = playing || !get("next").disabled;
-  get("next").textContent = index === book.pages.length - 1 ? (hasQuiz ? "Jugar a las preguntas" : hasSequence(book) ? "Ordenar la lectura" : "Siguiente") : "Siguiente";
-  get("progress").max = lengthOf(book);
-  get("progress").value = index + 1;
-  progress[book.id] = {index, time:Date.now(), finished:!playing && get("next").disabled};
-  try { localStorage.setItem("zurron-lecturas-v1", JSON.stringify(progress)); } catch {}
-  if (book.pages[index + 1]) new Image().src = book.pages[index + 1];
+  quiz.hidden=!answering;sequencePanel.hidden=!ordering;get("extra-activity").hidden=reading||answering||ordering;
+  if(ordering)showSequence(book);
+  else if(answering)showQuiz(book,book.activities?.[0]?.src||"",true);
+  else if(reading){page.src=book.pages[index];page.alt=book.alts?.[index]||book.title+" · Página "+(index+1);}
+  else showMoreActivity(book,current);
+  get("number").value=String(index);
+  get("prev").disabled=index===0;get("next").disabled=false;
+  get("end").hidden=true;
+  get("next").textContent=index===book.pages.length-1?"Preguntas de comprensión":"Siguiente";
+  get("progress").max=book.pages.length;get("progress").value=Math.min(index+1,book.pages.length);
+  const old=progress[book.id]||{},visited=new Set(old.visitedPages||[]);
+  if(reading)visited.add(index);
+  progress[book.id]={...old,index,time:Date.now(),visitedPages:[...visited],readFinished:Boolean(old.readFinished||old.finished||visited.size>=book.pages.length)};
+  updateChecks(book);saveProgress();
+  if(book.pages[index+1])new Image().src=book.pages[index+1];
 }
 function route() {
   const [id, position] = location.hash.slice(1).split("/");
@@ -149,10 +146,11 @@ function route() {
   book = nextBook;
   get("library").hidden = !!book;
   reader.hidden = !book;
-  get("find-clue").hidden = !book || !Object.hasOwn(CLUES, book.id);
+  get("find-clue").hidden = !book;
   if (changed && get("clue-dialog").open) get("clue-dialog").close();
   get("print-book").hidden = book?.pages.length !== 8;
   if (!book) {
+    stopActivityAudio();get("extra-activity").hidden=true;get("activity-checks").hidden=true;
     updateAudio();
     if (reader.classList.contains("fullscreen-reader")) exitFullscreen();
     sequencePanel.hidden = true;
@@ -172,7 +170,7 @@ function route() {
     get("book-title").textContent = book.title;
     get("number").replaceChildren(...Array.from({length: lengthOf(book)}, (_, i) => {
       const option = element("option", "", i >= book.pages.length ?
-        (i === sequenceIndex(book) ? "Ordenar la lectura" : "Juego de comprensión") : (i + 1) + " de " + book.pages.length);
+        activityNames[sectionAt(book,i)] : (i + 1) + " de " + book.pages.length);
       option.value = i;
       return option;
     }));
@@ -239,8 +237,9 @@ get("search").addEventListener("input", renderShelf);
 get("r-sections").addEventListener("click", event => {
   if (!book || !event.target.matches("button[data-section]")) return;
   const section = event.target.dataset.section;
-  if (section === "read" && index < book.pages.length) return;
-  move(section === "quiz" ? book.pages.length : section === "order" ? sequenceIndex(book) : 0);
+  if(section==="clue")return;
+  if(section==="read"&&index<book.pages.length)return;
+  move(sectionIndex(book,section));
 });
 get("jump-sequence").onclick = () => move(sequenceIndex(book));
 get("jump-activity").onclick = event => move(Number(event.target.dataset.target));

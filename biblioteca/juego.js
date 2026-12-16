@@ -26,12 +26,14 @@ function showQuiz(item, reference, moveFocus) {
   next.hidden = true;
   delete feedback.dataset.result;
   if (finish) {
+    markActivity(item,"quiz");
     title.textContent = "¡Reto terminado!";
     feedback.textContent = state.total ? "Aciertos al primer intento: " + state.score + " de " + state.total + "." : "Has completado todas las preguntas.";
     feedback.hidden = false;
     next.hidden = false;
     next.textContent = "Volver a jugar";
     next.onclick = () => { attempts.set(item.id, newAttempt()); showQuiz(item, reference, true); };
+    const go=document.createElement("button");go.type="button";go.className="secondary";go.textContent="Ahora busca la pista";go.onclick=()=>get("find-clue").click();answers.append(go);
   } else {
     const [prompt, ...options] = questions[state.step];
     title.textContent = prompt;

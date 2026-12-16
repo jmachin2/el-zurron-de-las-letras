@@ -12,6 +12,7 @@ function hasSequence(item) {
 }
 
 function showSequence(item, focusHeading = true) {
+  document.getElementById("sequence-next")?.remove();
   const entries = SEQUENCE_CARDS[item.id];
   if (!sequenceGames.has(item.id)) sequenceGames.set(item.id, newSequence());
   const game = sequenceGames.get(item.id);
@@ -128,6 +129,7 @@ function showSequence(item, focusHeading = true) {
     game.checked = true;
     refresh();
     const correct = game.matches.every((scene, i) => scene === i);
+    if(correct){markActivity(item,"order");const f=document.querySelector(".sequence-actions");if(!f.querySelector("#sequence-next")){const b=document.createElement("button");b.type="button";b.id="sequence-next";b.textContent="Siguiente: sonidos";b.onclick=()=>move(sectionIndex(item,"phonology"));f.append(b);}}
     showReaction(correct, correct ? "¡Ordenaste la lectura!" : "Revisa el orden y prueba otra vez.");
   };
   document.getElementById("sequence-reset").onclick = () => {

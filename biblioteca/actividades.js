@@ -8,8 +8,8 @@ const labelsForMode={
  firstsy:"Sílaba inicial",lastsy:"Sílaba final",order:"Ordena las sílabas"
 };
 let activityUtterance;
-function stopActivityAudio(){if(activityUtterance){window.speechSynthesis?.cancel();activityUtterance=null;}}
-function pronounce(value,status){
+function stopActivityAudio(){if(activityUtterance){activityUtterance=null;window.speechSynthesis?.cancel();}}
+function pronounce(value,status,onComplete){
  const synth=window.speechSynthesis;
  if(!synth||typeof SpeechSynthesisUtterance!=="function"){if(status)status.textContent="No hay audio disponible. Pide ayuda a un adulto.";return false;}
  try{
@@ -17,7 +17,7 @@ function pronounce(value,status){
   const voice=synth.getVoices().find(v=>v.localService&&/^es[-_]/i.test(v.lang))||synth.getVoices().find(v=>/^es(?:[-_]|$)/i.test(v.lang));
   const utterance=new SpeechSynthesisUtterance(value);utterance.lang=voice?.lang||"es-ES";if(voice)utterance.voice=voice;utterance.rate=.75;
   activityUtterance=utterance;
-  utterance.onend=()=>{if(activityUtterance===utterance){activityUtterance=null;if(status)status.textContent="";}};
+  utterance.onend=()=>{if(activityUtterance===utterance){activityUtterance=null;if(status)status.textContent="";if(onComplete)onComplete();}};
   utterance.onerror=()=>{if(activityUtterance===utterance){activityUtterance=null;if(status)status.textContent="No se pudo reproducir. Prueba otra vez o pide ayuda a un adulto.";}};
   if(status) status.textContent="Escuchando…";synth.speak(utterance);return true;
  }catch{if(status)status.textContent="No se pudo reproducir. Pide ayuda a un adulto.";return false;}
@@ -92,7 +92,7 @@ function showMoreActivity(item,kind){
   actions.replaceChildren(activityButton(state.step+1===list.length?"Terminar actividad":"Siguiente reto",()=>{state.step++;state.correct=false;state.selected=[];state.order=null;showMoreActivity(item,kind);},"primary"));
  }
  function retry(message){feedbackText(feedback,false,message);}
- function selectOptions(opts,answer,display,verify){
+ function selectOptions(opts,answer,display,verify,gate){
   const grid=make("div","extra-choices");if(!state.order)state.order=shuffled(opts.length);
   for(const i of state.order){
    const b=activityButton(display?display(opts[i],i):String(opts[i]),()=>{
@@ -100,36 +100,67 @@ function showMoreActivity(item,kind){
     if(verify?verify(opts[i],answer):opts[i]===answer){b.dataset.result="ok";solved();}
     else{b.dataset.result="retry";retry("Prueba otra vez.");}
    },"choice");
-   grid.append(b);
+   if(gate)gate(b);grid.append(b);
   }body.append(grid);
  }
  if(kind==="phonology"){
   const {mode,word,options,correct}=itemData;
   title.textContent=labelsForMode[mode];
-  const instructions={count:"Escucha la palabra y da una palmada por cada sílaba.",order:"Escucha la palabra y ordena sus sílabas.",initial:"Escucha la palabra. Elige otra que empiece por el mismo sonido.",final:"Escucha la palabra. Elige otra que termine con el mismo sonido.",firstsy:"Escucha la palabra. Elige otra que empiece por la misma sílaba.",lastsy:"Escucha la palabra. Elige otra que termine con la misma sílaba."};
-  body.append(make("p","",instructions[mode]),listen(word,"🔊 Escuchar palabra"));
+  const instructions={
+   count:"Escucha la palabra. Da una palmada por cada sílaba y elige cuántas sílabas tiene.",
+   order:"Escucha la palabra. Después toca sus sílabas en el orden en que suenan y pulsa Comprobar.",
+   initial:"Escucha la palabra y las tres opciones. Busca la que empiece por el mismo sonido.",
+   final:"Escucha la palabra y las tres opciones. Busca la que termine con el mismo sonido.",
+   firstsy:"Escucha la palabra y las tres opciones. Busca la que empiece por la misma sílaba.",
+   lastsy:"Escucha la palabra y las tres opciones. Busca la que termine con la misma sílaba."
+  };
+  if(state.heardStep!==state.step){state.heardStep=state.step;state.heard=new Set();}
+  const heard=state.heard;
+  const needsOptions=mode!=="count"&&mode!=="order";
+  const required=["instructions","word",...(needsOptions?options.map((_,i)=>"option-"+i):[])];
+  const audioProgress=make("p","audio-gate-status","");audioProgress.setAttribute("role","status");
+  const ready=()=>required.every(key=>heard.has(key));
+  const refreshGate=()=>{
+   const total=required.filter(key=>heard.has(key)).length;
+   audioProgress.textContent=ready()?"✓ Ya has escuchado todo. ¡Ahora responde!":"Escucha todos los audios antes de responder · "+total+" de "+required.length;
+   audioProgress.dataset.ready=String(ready());
+   body.querySelectorAll("[data-audio-gated]").forEach(b=>b.disabled=state.correct||!ready());
+   body.querySelectorAll("[data-audio-key]").forEach(b=>{
+    const done=heard.has(b.dataset.audioKey);b.dataset.heard=String(done);
+    b.textContent=b.dataset.audioLabel+(done?" ✓":"");
+   });
+  };
+  const gate=b=>{b.dataset.audioGated="true";b.disabled=state.correct||!ready();return b;};
+  const audioHelp=(key,text,buttonLabel)=>{
+   const b=activityButton(buttonLabel,()=>pronounce(text,status,()=>{heard.add(key);refreshGate();}));
+   b.dataset.audioKey=key;b.dataset.audioLabel=buttonLabel;return b;
+  };
+  const instructionAudio=audioHelp("instructions",instructions[mode],"🔊 Escuchar instrucciones");
+  body.append(make("p","",instructions[mode]),instructionAudio,audioHelp("word",word,"🔊 Escuchar palabra"),audioProgress);
   if(mode==="count"){
-   selectOptions(options,correct);
+   selectOptions(options,correct,null,null,gate);
   }else if(mode==="order"){
    if(!state.order)state.order=shuffled(correct.length);
    const answer=make("div","syllable-answer"),bank=make("div","syllable-bank");
    const redraw=()=>{
-    answer.replaceChildren(...state.selected.map(i=>activityButton(options[i],()=>{state.selected=state.selected.filter(x=>x!==i);redraw();},"syllable")));
+    answer.replaceChildren(...state.selected.map(i=>gate(activityButton(options[i],()=>{state.selected=state.selected.filter(x=>x!==i);redraw();},"syllable"))));
     if(!state.selected.length)answer.append(make("span","placeholder","Toca las sílabas en orden"));
-    bank.replaceChildren(...state.order.filter(i=>!state.selected.includes(i)).map(i=>activityButton(options[i],()=>{state.selected.push(i);redraw();},"syllable")));
-   };redraw();body.append(answer,bank,activityButton("Comprobar",()=>{
+    bank.replaceChildren(...state.order.filter(i=>!state.selected.includes(i)).map(i=>gate(activityButton(options[i],()=>{state.selected.push(i);redraw();},"syllable"))));
+   };redraw();body.append(answer,bank,gate(activityButton("Comprobar",()=>{
     if(state.selected.map(i=>options[i]).join("|")===correct.join("|"))solved();
     else retry("Escucha la palabra y cambia el orden.");
-   },"primary"));
+   },"primary")));
   }else{
    if(!state.order)state.order=shuffled(options.length);
    const grid=make("div","sound-options");
    for(const [k,i] of state.order.entries()){
     const tile=make("div","sound-option");
-    tile.append(listen(options[i],"🔊 Oír "+(k+1)),activityButton("Elegir "+(k+1),()=>{if(options[i]===correct)solved();else retry("Escucha las opciones otra vez.");},"primary"));grid.append(tile);
+    tile.append(audioHelp("option-"+i,options[i],"🔊 Oír "+(k+1)),gate(activityButton("Elegir "+(k+1),()=>{if(options[i]===correct)solved();else retry("Escucha las opciones otra vez.");},"primary")));grid.append(tile);
    }body.append(grid);
   }
-  const teacher=make("details","paper-mode"),sum=make("summary","","Ayuda de un adulto si no hay sonido");teacher.append(sum,make("p","","Lee estas palabras en voz alta sin enseñárselas al niño."),make("p","",word+(["count","order"].includes(mode)?"":" · "+state.order.map(i=>options[i]).join(" · "))));body.append(teacher);
+  refreshGate();
+  if(!state.correct&&!heard.has("instructions"))instructionAudio.click();
+
  }else{
   const {word,meaning,options,wordOptions,page:pageIndex}=itemData;
   if(state.step%2===0){

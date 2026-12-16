@@ -3,15 +3,17 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Biblioteca de lectura de Primero de Primaria del CEIP Camino Largo.">
 <title>El Zurrón de las Letras · Biblioteca</title><link rel="stylesheet" href="estilo.css?v=pantalla"><link rel="stylesheet" href="juego.css?v=12">
-<script defer src="catalogo.js?v=intereses-48"></script><script defer src="preguntas.js?v=intereses-48"></script><script defer src="juego.js?v=zurronin-reacciona"></script><script defer src="tarjetas.js?v=intereses-48"></script><script defer src="secuencia.js?v=zurronin-reacciona"></script><script defer src="pistas.js?v=zurronin-reacciona"></script><script defer src="lector.js?v=autolectura-completa"></script><link rel="stylesheet" href="imprimir.css"><link rel="stylesheet" href="pistas.css"><style>
+<script defer src="catalogo.js?v=navidad-35"></script><script defer src="preguntas.js?v=navidad-35"></script><script defer src="juego.js?v=zurronin-reacciona"></script><script defer src="tarjetas.js?v=navidad-35"></script><script defer src="secuencia.js?v=zurronin-reacciona"></script><script defer src="pistas.js?v=zurronin-reacciona"></script><script defer src="lector.js?v=navidad-35"></script><link rel="stylesheet" href="imprimir.css"><link rel="stylesheet" href="pistas.css"><style>
 .hero .hero-art.hero-scene{min-height:0;padding:0;background:#d7e3d1}
 .hero .hero-art.hero-scene img{display:block;width:100%;max-width:none;height:100%;min-width:0;object-fit:contain;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;transform:none}
 @media(max-width:600px){.hero .hero-art.hero-scene img{height:auto}}
 </style><style>
-.category-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.category-entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
 .category-entries button{min-height:72px;padding:12px;font-size:clamp(1rem,3vw,1.45rem)}
 .category-entries button[aria-pressed=true]{background:#f8d478;color:#153d36}
-@media(max-width:460px){.category-entries{grid-template-columns:1fr;gap:8px}.category-entries button{min-height:52px}}
+#category-navidad[aria-pressed=false]{background:#92233d;color:white}
+#category-navidad[aria-pressed=false]:hover{background:#721e34}
+@media(max-width:700px){.category-entries{grid-template-columns:1fr;gap:8px}.category-entries button{min-height:52px}}
 </style><link rel="stylesheet" href="reaccion.css"><script defer src="reaccion.js?v=canarias"></script><style>
 #zurron-songs summary{cursor:pointer;font-weight:800}
 .song-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;padding:0;list-style:none}
@@ -42,6 +44,7 @@
 </details>
 <section class="collection" aria-label="Catálogo">
 <div class="category-entries" role="group" aria-label="Categorías de la biblioteca">
+<button type="button" id="category-navidad" aria-pressed="false"><span aria-hidden="true">🎄</span> El Zurrón en Navidad</button>
 <button type="button" id="category-letters" aria-pressed="false">Las letras del Zurrón</button>
 <button type="button" id="category-topics" aria-pressed="false">Mis temas de interés</button>
 </div>

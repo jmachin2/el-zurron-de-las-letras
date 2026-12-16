@@ -1,18 +1,20 @@
 "use strict";
 const get = id => document.getElementById(id);
 const shelf = get("shelf"), page = get("page"), stage = get("stage");
-const decodificables = BOOKS.filter(book => book.type === "Decodificables");
+const christmasCollection = "El Zurrón en Navidad";
+const readableBooks = BOOKS.filter(book => book.type === "Decodificables" || book.letter === christmasCollection);
+const categoryFor = label => label === christmasCollection ? "navidad" : label === thematicCollection ? "topics" : "letters";
 const reader = get("reader"), fullscreen = get("fullscreen");
 const filters = get("filters");
 const thematicCollection = "Leo lo que me interesa";
 const thematicLabel = "Mis temas de interés";
-const labels = decodificables.map(item => item.letter);
+const labels = readableBooks.map(item => item.letter);
 const availableLetters = [...new Set([...BOOKS.filter(item => item.type === "Cartilla").map(item => item.letter), ...labels])]
   .filter(label => label !== thematicCollection && labels.includes(label));
 availableLetters.push(thematicCollection);
 let selectedLetter = "";
 let selectedCategory = "";
-const booksById = new Map(decodificables.map(book => [book.id, book]));
+const booksById = new Map(readableBooks.map(book => [book.id, book]));
 let book, index = 0, touchX, touchY;
 let progress = {};
 try { progress = JSON.parse(localStorage.getItem("zurron-lecturas-v1")) || {}; } catch {}
@@ -29,8 +31,8 @@ const lengthOf = item => sequenceIndex(item) + Number(hasSequence(item));
 function renderShelf() {
   if (!selectedCategory) return;
   const query = normalize(get("search").value.trim());
-  const matches = decodificables.filter(item => (item.letter === thematicCollection) === (selectedCategory === "topics") && (!selectedLetter || item.letter === selectedLetter) &&
-    ((/^[a-z]$/u.test(query) || query === "rr") ? normalize(item.letter) === query : normalize(item.title + " " + item.letter + (item.letter === thematicCollection ? " " + thematicLabel : "")).includes(query)));
+  const matches = readableBooks.filter(item => categoryFor(item.letter) === selectedCategory && (!selectedLetter || item.letter === selectedLetter) &&
+    (selectedCategory === "letters" && (/^[a-z]$/u.test(query) || query === "rr") ? normalize(item.letter) === query : normalize(item.title + " " + item.letter + (item.letter === thematicCollection ? " " + thematicLabel : "")).includes(query)));
   get("count").textContent = matches.length ? matches.length + (matches.length === 1 ? " lectura" : " lecturas") : "No hay lecturas con esa búsqueda.";
   const sections = new Map();
   for (const item of matches) {
@@ -40,14 +42,23 @@ function renderShelf() {
   const letters = availableLetters.filter(letter => sections.has(letter));
   const rendered = letters.map(letter => {
     const section = element("section", "shelf-letter");
-    const heading = element(letter === thematicCollection ? "h2" : "h3", "", letter === thematicCollection ? thematicLabel : "Letra " + letter);
-    heading.id = letter === thematicCollection ? "tematicos" : "letra-" + letter.toLowerCase();
+    const heading = element(categoryFor(letter) === "letters" ? "h3" : "h2", "", letter === christmasCollection ? christmasCollection : letter === thematicCollection ? thematicLabel : "Letra " + letter);
+    heading.id = letter === christmasCollection ? "navidad-titulo" : letter === thematicCollection ? "tematicos" : "letra-" + letter.toLowerCase();
     section.setAttribute("aria-labelledby", heading.id);
     const row = element("div", "shelf-books");
     row.append(...sections.get(letter).map(renderCard));
-    section.append(heading, row);
+    section.append(heading);
+    if (letter === christmasCollection) {
+      const credit = element("p", "christmas-credit", "Lectura compartida · Cuentos inspirados en los personajes de ");
+      const source = element("a", "", "El Zurrón de las Letras");
+      source.href = "https://www3.gobiernodecanarias.org/medusa/ecoescuela/elzurrondelasletras/";
+      credit.append(source, " · Gobierno de Canarias");
+      section.append(credit);
+    }
+    section.append(row);
     return section;
   });
+  if (selectedCategory === "navidad") { shelf.replaceChildren(...rendered); return; }
   const groups = [];
   const letterGroups = rendered.filter(section => section.getAttribute("aria-labelledby") !== "tematicos");
   if (letterGroups.length) {
@@ -69,7 +80,7 @@ function renderCard(item) {
   img.alt = "";
   img.loading = "lazy";
   cover.append(img);
-  if (item.letter && item.letter !== thematicCollection) cover.append(element("b", "", item.letter));
+  if (item.letter && categoryFor(item.letter) === "letters") cover.append(element("b", "", item.letter));
   const info = element("div", "info");
   info.append(element("h4", "", item.title),
     element("small", "", saved?.finished ? "Lectura terminada" : saved?.index >= item.pages.length ? "Continuar el juego" : saved?.index ? "Continuar · pág. " + (saved.index + 1) : item.pages.length + (item.pages.length === 1 ? " página" : " páginas")));
@@ -96,7 +107,7 @@ function showPage() {
   sequenceButton.hidden = !hasSequence(book) || ordering;
   get("jump-activity").hidden = !hasQuiz && !ordering;
   const sections = get("r-sections");
-  sections.hidden = !["R", "RR", thematicCollection].includes(book.letter) || !hasQuiz || !hasSequence(book);
+  sections.hidden = !["R", "RR", thematicCollection, christmasCollection].includes(book.letter) || !hasQuiz || !hasSequence(book);
   const clueButton = get("find-clue");
   const nextActivity = sections.hidden ? sequenceButton : sections.querySelector('[data-section="order"]');
   if (clueButton.nextElementSibling !== nextActivity) nextActivity.before(clueButton);
@@ -131,6 +142,9 @@ function showPage() {
 function route() {
   const [id, position] = location.hash.slice(1).split("/");
   const nextBook = booksById.get(id);
+  const target = nextBook ? categoryFor(nextBook.letter) : id === "navidad" ? "navidad" : "";
+  if (target && selectedCategory !== target) selectCategory(target);
+  for (const link of reader.querySelectorAll('.reader-top > a, #end a')) link.href = target === "navidad" ? "#navidad" : "#";
   const changed = book !== nextBook;
   book = nextBook;
   get("library").hidden = !!book;
@@ -150,6 +164,7 @@ function route() {
       get("shelf-title").focus({preventScroll: true});
       window.scrollTo(0, 0);
     }
+    if (id === "navidad") get("category-navidad").scrollIntoView({block:"start"});
     return;
   }
   index = Math.max(0, Math.min((Number.parseInt(position, 10) || 1) - 1, lengthOf(book) - 1));
@@ -182,7 +197,7 @@ function selectLetter(letter) {
   renderShelf();
 }
 
-for (const letter of ["", ...availableLetters.filter(letter => letter !== thematicCollection)]) {
+for (const letter of ["", ...availableLetters.filter(letter => categoryFor(letter) === "letters")]) {
   const button = element("button", "", letter === thematicCollection ? thematicLabel : (letter || "Todas"));
   button.type = "button";
   button.dataset.letter = letter;
@@ -195,10 +210,18 @@ function selectCategory(category) {
   selectedCategory = category;
   get("category-letters").setAttribute("aria-pressed", String(category === "letters"));
   get("category-topics").setAttribute("aria-pressed", String(category === "topics"));
+  get("category-navidad").setAttribute("aria-pressed", String(category === "navidad"));
   get("category-books").hidden = false;
   filters.hidden = category !== "letters";
   selectLetter("");
 }
+get("category-navidad").onclick = () => {
+  selectCategory("navidad");
+  if (location.hash !== "#navidad") history.replaceState(null, "", "#navidad");
+};
+for (const id of ["letters","topics"]) get("category-"+id).addEventListener("click", () => {
+  if (location.hash === "#navidad") history.replaceState(null, "", location.pathname + location.search);
+});
 get("category-letters").onclick = () => selectCategory("letters");
 get("category-topics").onclick = () => selectCategory("topics");
 shelf.addEventListener("click", event => {

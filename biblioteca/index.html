@@ -8,12 +8,12 @@
 .hero .hero-art.hero-scene img{display:block;width:100%;max-width:none;height:100%;min-width:0;object-fit:contain;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;transform:none}
 @media(max-width:600px){.hero .hero-art.hero-scene img{height:auto}}
 </style><style>
-.category-entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
-.category-entries button{min-height:72px;padding:12px;font-size:clamp(1rem,3vw,1.45rem)}
+.category-entries{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.category-entries button,.category-entries .super-entry{min-height:72px;padding:12px;font-size:clamp(1rem,3vw,1.45rem)}
 .category-entries button[aria-pressed=true]{background:#f8d478;color:#153d36}
 #category-navidad[aria-pressed=false]{background:#92233d;color:white}
 #category-navidad[aria-pressed=false]:hover{background:#721e34}
-@media(max-width:700px){.category-entries{grid-template-columns:1fr;gap:8px}.category-entries button{min-height:52px}}
+.category-entries .super-entry{display:flex;align-items:center;justify-content:center;text-align:center;background:#e8bc5c;color:#163d34;font-weight:800;border-radius:12px;text-decoration:none}.category-entries .super-entry:hover{background:#f8d478}@media(max-width:700px){.category-entries{grid-template-columns:1fr;gap:8px}.category-entries button,.category-entries .super-entry{min-height:52px}}
 </style><link rel="stylesheet" href="reaccion.css"><script defer src="reaccion.js?v=canarias"></script><style>
 #zurron-songs summary{cursor:pointer;font-weight:800}
 .song-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;padding:0;list-style:none}
@@ -47,6 +47,7 @@
 <button type="button" id="category-navidad" aria-pressed="false"><span aria-hidden="true">🎄</span> El Zurrón en Navidad</button>
 <button type="button" id="category-letters" aria-pressed="false">Las letras del Zurrón</button>
 <button type="button" id="category-topics" aria-pressed="false">Mis temas de interés</button>
+<a class="button super-entry" href="superretos.html">🔑 Superretos del Zurrón</a>
 </div>
 <div id="category-books" hidden><div class="tools"><div><h2 id="shelf-title" tabindex="-1">Elige tu lectura</h2><p id="count" aria-live="polite"></p></div><label class="search">Buscar <input id="search" type="search" placeholder="Título o letra"></label></div>
 <div id="filters" role="group" aria-label="Filtrar libros por letra o colección" hidden></div>

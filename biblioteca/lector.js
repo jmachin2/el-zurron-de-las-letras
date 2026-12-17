@@ -87,7 +87,7 @@ function renderShelf() {
     const themes = element("div", "filters");
     themes.setAttribute("role","group");
     themes.setAttribute("aria-label","Colecciones de Exploradores");
-    for (const [value,name] of [["","Todas"],["Nuestra gente","Nuestra gente · Canarias tiene nombre"]]) {
+    for (const [value,name] of [["","Todas"],["Así vivimos","Así vivimos"],["Descubrimos nuestra tierra","Descubrimos nuestra tierra"],["Nuestras costumbres","Nuestras costumbres"],["Canarias investiga","Canarias investiga"],["Nuestra gente","Nuestra gente"],["De isla en isla","De isla en isla"]]) {
       const button = element("button","",name); button.type="button";
       button.setAttribute("aria-pressed",String(explorerTheme===value));
       button.onclick=()=>{explorerTheme=value;renderShelf();};
@@ -101,7 +101,8 @@ function renderShelf() {
       section.append(element("h2", "", level), element("p", "", "Lecturas en preparación."));
       return section;
     }).filter(Boolean);
-    shelf.replaceChildren(intro, themes, ...levels); return;
+    const note=explorerTheme==="Nuestra gente"?element("h2","","Canarias tiene nombre"):null;
+    shelf.replaceChildren(intro, themes, ...(note?[note]:[]), ...levels); return;
   }
   const groups = [];
   const letterGroups = rendered.filter(section => section.getAttribute("aria-labelledby") !== "tematicos");

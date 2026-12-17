@@ -1,0 +1,650 @@
+[
+  {
+    "linea": "Así vivimos",
+    "nivel": 1,
+    "orden": 1,
+    "titulo": "La nota de Mila",
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Decodificable hasta R/RR."
+  },
+  {
+    "linea": "Así vivimos",
+    "nivel": 1,
+    "orden": 2,
+    "titulo": "Nira va en guagua",
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Hasta R/RR con apoyo en GUA, LL, C y B/J."
+  },
+  {
+    "linea": "Así vivimos",
+    "nivel": 1,
+    "orden": 3,
+    "titulo": "El pan de la merienda",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Así vivimos",
+    "nivel": 2,
+    "orden": 1,
+    "titulo": "Un recreo diferente",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Así vivimos",
+    "nivel": 2,
+    "orden": 2,
+    "titulo": "La lista de la compra",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Así vivimos",
+    "nivel": 2,
+    "orden": 3,
+    "titulo": "Mi amigo tiene miedo",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Así vivimos",
+    "nivel": 3,
+    "orden": 1,
+    "titulo": "El camino al cole",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Así vivimos",
+    "nivel": 3,
+    "orden": 2,
+    "titulo": "Un patio para todos",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Así vivimos",
+    "nivel": 3,
+    "orden": 3,
+    "titulo": "El día que faltó el agua",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Así vivimos",
+    "nivel": 4,
+    "orden": 1,
+    "titulo": "Un barrio que se cuida",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Así vivimos",
+    "nivel": 4,
+    "orden": 2,
+    "titulo": "La carta de la nueva vecina",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Así vivimos",
+    "nivel": 4,
+    "orden": 3,
+    "titulo": "La asamblea de clase",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 1,
+    "orden": 1,
+    "titulo": "Dani y el mar",
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Hasta R/RR con apoyo en CE, QU, CA, J."
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 1,
+    "orden": 2,
+    "titulo": "La palmera de Ana",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 1,
+    "orden": 3,
+    "titulo": "El sol en la ladera",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 2,
+    "orden": 1,
+    "titulo": "¿De quién es esta huella?",
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: H, LL, CE, B/V, QU y J."
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 2,
+    "orden": 2,
+    "titulo": "Un lagarto al sol",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 2,
+    "orden": 3,
+    "titulo": "La playa de las conchas",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 3,
+    "orden": 1,
+    "titulo": "De oruga a mariposa",
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Grafemas y grupos consonánticos avanzados."
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 3,
+    "orden": 2,
+    "titulo": "Un bosque que bebe niebla",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 3,
+    "orden": 3,
+    "titulo": "El viaje de una tortuga",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 4,
+    "orden": 1,
+    "titulo": "Cuando despierta un volcán",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 4,
+    "orden": 2,
+    "titulo": "La vida bajo el mar canario",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Descubrimos nuestra tierra",
+    "nivel": 4,
+    "orden": 3,
+    "titulo": "Una isla sin residuos",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 1,
+    "orden": 1,
+    "titulo": "Lina y el tambor",
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: B, Y, Ñ y grupos consonánticos."
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 1,
+    "orden": 2,
+    "titulo": "La papa y el plato",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 1,
+    "orden": 3,
+    "titulo": "El timple de papá",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 2,
+    "orden": 1,
+    "titulo": "Gofio para merendar",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 2,
+    "orden": 2,
+    "titulo": "Un juego de la abuela",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 2,
+    "orden": 3,
+    "titulo": "El día de la romería",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 3,
+    "orden": 1,
+    "titulo": "Las manos del alfarero",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 3,
+    "orden": 2,
+    "titulo": "Una lucha con respeto",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 3,
+    "orden": 3,
+    "titulo": "La fiesta de los farolillos",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 4,
+    "orden": 1,
+    "titulo": "El silbo que cruza barrancos",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 4,
+    "orden": 2,
+    "titulo": "La historia del gofio",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestras costumbres",
+    "nivel": 4,
+    "orden": 3,
+    "titulo": "Los caminos de la trashumancia",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 1,
+    "orden": 1,
+    "titulo": "El sol y la sombra",
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Apoyo en BR, Z, V y Y; lectura compartida."
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 1,
+    "orden": 2,
+    "titulo": "Una semilla en una maceta",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 1,
+    "orden": 3,
+    "titulo": "El agua en el vaso",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 2,
+    "orden": 1,
+    "titulo": "El imán de Amina",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 2,
+    "orden": 2,
+    "titulo": "¿Flota o se hunde?",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 2,
+    "orden": 3,
+    "titulo": "El viento mueve las aspas",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 3,
+    "orden": 1,
+    "titulo": "Una noche de estrellas",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 3,
+    "orden": 2,
+    "titulo": "La energía del sol",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 3,
+    "orden": 3,
+    "titulo": "Del agua salada al agua dulce",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 4,
+    "orden": 1,
+    "titulo": "La misión del pequeño robot",
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura global de la secuencia completa."
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 4,
+    "orden": 2,
+    "titulo": "El observatorio de La Palma",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Canarias investiga",
+    "nivel": 4,
+    "orden": 3,
+    "titulo": "El laboratorio del océano",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 1,
+    "orden": 1,
+    "titulo": "César pinta su isla",
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Hasta R/RR con apoyo en nombres propios (CE, Z)."
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 1,
+    "orden": 2,
+    "titulo": "La sonrisa de Josefina",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 1,
+    "orden": 3,
+    "titulo": "El timple de Totoyo",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 2,
+    "orden": 1,
+    "titulo": "La voz de Valentina",
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Apoyo en H, B/V, CE/CI, CH, Ñ, QUE y DR."
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 2,
+    "orden": 2,
+    "titulo": "Blas y los imanes",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 2,
+    "orden": 3,
+    "titulo": "La biblioteca de María Rosa",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 3,
+    "orden": 1,
+    "titulo": "Mercedes y las palabras que viajan",
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Incluye grafemas y grupos consonánticos avanzados: CR, TR, BR, entre otros."
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 3,
+    "orden": 2,
+    "titulo": "Agustín y las máquinas",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 3,
+    "orden": 3,
+    "titulo": "La cámara de una cineasta",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 4,
+    "orden": 1,
+    "titulo": "Pedro y el Parlamento de Canarias",
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura global de la secuencia completa; vocabulario institucional."
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 4,
+    "orden": 2,
+    "titulo": "Una mujer en la ciencia canaria",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "Nuestra gente",
+    "nivel": 4,
+    "orden": 3,
+    "titulo": "La voz de la ciudadanía",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 1,
+    "orden": 1,
+    "titulo": "Un día en La Graciosa",
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Hasta R/RR con apoyo en LL, B, CA y nombres propios."
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 1,
+    "orden": 2,
+    "titulo": "El faro de El Hierro",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 1,
+    "orden": 3,
+    "titulo": "Un paseo por La Palma",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 2,
+    "orden": 1,
+    "titulo": "Una guagua en Gran Canaria",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 2,
+    "orden": 2,
+    "titulo": "Un día en Corralejo",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 2,
+    "orden": 3,
+    "titulo": "La plaza de La Laguna",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 3,
+    "orden": 1,
+    "titulo": "Entre lava y viñas",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 3,
+    "orden": 2,
+    "titulo": "De barranco en barranco",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 3,
+    "orden": 3,
+    "titulo": "Un paseo por Las Palmas",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 4,
+    "orden": 1,
+    "titulo": "Ocho islas, un océano",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 4,
+    "orden": 2,
+    "titulo": "La Palma mira al cielo",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  },
+  {
+    "linea": "De isla en isla",
+    "nivel": 4,
+    "orden": 3,
+    "titulo": "Un viaje de Tenerife a El Hierro",
+    "estado": "planificado",
+    "paginas": null,
+    "grafemas": "Pendiente de guion y auditoría"
+  }
+]

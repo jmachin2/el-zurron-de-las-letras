@@ -31,9 +31,9 @@
     "nivel": 2,
     "orden": 1,
     "titulo": "Un recreo diferente",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: CA/CO, QU, J, Z, B y grupos consonánticos."
   },
   {
     "linea": "Así vivimos",
@@ -175,9 +175,9 @@
     "nivel": 3,
     "orden": 2,
     "titulo": "Un bosque que bebe niebla",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: H, LL, CH, J, Ñ, GUE, BR y otras grafías."
   },
   {
     "linea": "Descubrimos nuestra tierra",
@@ -193,9 +193,9 @@
     "nivel": 4,
     "orden": 1,
     "titulo": "Cuando despierta un volcán",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura autónoma avanzada; vocabulario científico y grupos consonánticos."
   },
   {
     "linea": "Descubrimos nuestra tierra",
@@ -247,9 +247,9 @@
     "nivel": 2,
     "orden": 1,
     "titulo": "Gofio para merendar",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: GO, FI, CH, CU, CE y PL."
   },
   {
     "linea": "Nuestras costumbres",
@@ -274,9 +274,9 @@
     "nivel": 3,
     "orden": 1,
     "titulo": "Las manos del alfarero",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: RR, CH, Z, J, BL, TR, GR y otras grafías."
   },
   {
     "linea": "Nuestras costumbres",
@@ -418,9 +418,9 @@
     "nivel": 4,
     "orden": 2,
     "titulo": "El observatorio de La Palma",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura autónoma avanzada: grafemas y grupos consonánticos de la secuencia completa."
   },
   {
     "linea": "Canarias investiga",
@@ -580,9 +580,9 @@
     "nivel": 2,
     "orden": 2,
     "titulo": "Un día en Corralejo",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: RR, J, FU, B, BL, Ñ y nombres propios."
   },
   {
     "linea": "De isla en isla",

@@ -9,7 +9,7 @@
 | 1 | La nota de Mila | publicado |
 | 1 | Nira va en guagua | publicado |
 | 1 | El pan de la merienda | planificado |
-| 2 | Un recreo diferente | planificado |
+| 2 | Un recreo diferente | publicado |
 | 2 | La lista de la compra | planificado |
 | 2 | Mi amigo tiene miedo | planificado |
 | 3 | El camino al cole | planificado |
@@ -30,9 +30,9 @@
 | 2 | Un lagarto al sol | planificado |
 | 2 | La playa de las conchas | planificado |
 | 3 | De oruga a mariposa | publicado |
-| 3 | Un bosque que bebe niebla | planificado |
+| 3 | Un bosque que bebe niebla | publicado |
 | 3 | El viaje de una tortuga | planificado |
-| 4 | Cuando despierta un volcán | planificado |
+| 4 | Cuando despierta un volcán | publicado |
 | 4 | La vida bajo el mar canario | planificado |
 | 4 | Una isla sin residuos | planificado |
 
@@ -43,10 +43,10 @@
 | 1 | Lina y el tambor | publicado |
 | 1 | La papa y el plato | planificado |
 | 1 | El timple de papá | planificado |
-| 2 | Gofio para merendar | planificado |
+| 2 | Gofio para merendar | publicado |
 | 2 | Un juego de la abuela | planificado |
 | 2 | El día de la romería | planificado |
-| 3 | Las manos del alfarero | planificado |
+| 3 | Las manos del alfarero | publicado |
 | 3 | Una lucha con respeto | planificado |
 | 3 | La fiesta de los farolillos | planificado |
 | 4 | El silbo que cruza barrancos | planificado |
@@ -67,7 +67,7 @@
 | 3 | La energía del sol | planificado |
 | 3 | Del agua salada al agua dulce | planificado |
 | 4 | La misión del pequeño robot | publicado |
-| 4 | El observatorio de La Palma | planificado |
+| 4 | El observatorio de La Palma | publicado |
 | 4 | El laboratorio del océano | planificado |
 
 ## Nuestra gente
@@ -95,7 +95,7 @@
 | 1 | El faro de El Hierro | planificado |
 | 1 | Un paseo por La Palma | planificado |
 | 2 | Una guagua en Gran Canaria | planificado |
-| 2 | Un día en Corralejo | planificado |
+| 2 | Un día en Corralejo | publicado |
 | 2 | La plaza de La Laguna | planificado |
 | 3 | Entre lava y viñas | planificado |
 | 3 | De barranco en barranco | planificado |

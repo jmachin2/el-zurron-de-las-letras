@@ -14,6 +14,7 @@ const availableLetters = [...new Set([...BOOKS.filter(item => item.type === "Car
 availableLetters.push(thematicCollection);
 let selectedLetter = "";
 let selectedCategory = "";
+let explorerTheme = "";
 const booksById = new Map(readableBooks.map(book => [book.id, book]));
 let book, index = 0, touchX, touchY;
 let progress = {};
@@ -53,8 +54,8 @@ function updateChecks(item){
 function renderShelf() {
   if (!selectedCategory) return;
   const query = normalize(get("search").value.trim());
-  const matches = readableBooks.filter(item => categoryFor(item.letter) === selectedCategory && (!selectedLetter || item.letter === selectedLetter) &&
-    (selectedCategory === "letters" && (/^[a-z]$/u.test(query) || query === "rr") ? normalize(item.letter) === query : normalize(item.title + " " + item.letter + (item.letter === thematicCollection ? " " + thematicLabel : "")).includes(query)));
+  const matches = readableBooks.filter(item => categoryFor(item.letter) === selectedCategory && (!selectedLetter || item.letter === selectedLetter) && (!explorerTheme || selectedCategory !== "exploradores" || item.theme === explorerTheme) &&
+    (selectedCategory === "letters" && (/^[a-z]$/u.test(query) || query === "rr") ? normalize(item.letter) === query : normalize(item.title + " " + item.letter + " " + (item.theme || "") + " " + (item.subcollection || "") + " " + (item.subject || "") + (item.letter === thematicCollection ? " " + thematicLabel : "")).includes(query)));
   get("count").textContent = matches.length ? matches.length + (matches.length === 1 ? " lectura" : " lecturas") : "No hay lecturas con esa búsqueda.";
   const sections = new Map();
   for (const item of matches) {
@@ -82,7 +83,16 @@ function renderShelf() {
   });
   if (selectedCategory === "navidad") { shelf.replaceChildren(...rendered); return; }
   if (selectedCategory === "exploradores") {
-    const intro = element("p", "", "Colección de lecturas originales · Cuadernillos A5. La primera lectura está disponible como prueba.");
+    const intro = element("p", "", "Colección de lecturas originales · Cuadernillos A5.");
+    const themes = element("div", "filters");
+    themes.setAttribute("role","group");
+    themes.setAttribute("aria-label","Colecciones de Exploradores");
+    for (const [value,name] of [["","Todas"],["Nuestra gente","Nuestra gente · Canarias tiene nombre"]]) {
+      const button = element("button","",name); button.type="button";
+      button.setAttribute("aria-pressed",String(explorerTheme===value));
+      button.onclick=()=>{explorerTheme=value;renderShelf();};
+      themes.append(button);
+    }
     const levels = EXPLORER_LEVELS.map((level, i) => {
       const match = rendered.find(section => sections.has(level) && section.querySelector("h2")?.textContent === level);
       if (match) return match;
@@ -91,7 +101,7 @@ function renderShelf() {
       section.append(element("h2", "", level), element("p", "", "Lecturas en preparación."));
       return section;
     }).filter(Boolean);
-    shelf.replaceChildren(intro, ...levels); return;
+    shelf.replaceChildren(intro, themes, ...levels); return;
   }
   const groups = [];
   const letterGroups = rendered.filter(section => section.getAttribute("aria-labelledby") !== "tematicos");
@@ -118,6 +128,7 @@ function renderCard(item) {
   const info = element("div", "info");
   info.append(element("h4", "", item.title),
     element("small", "", (saved?.checks && activitySteps.every(k=>saved.checks[k])) ? "6 de 6 actividades" : saved?.checks && Object.values(saved.checks).some(Boolean) ? activitySteps.filter(k=>saved.checks[k]).length+" de 6 actividades" : saved?.finished ? "Lectura terminada · nuevas actividades" : saved?.index >= item.pages.length ? "Continuar el juego" : saved?.index ? "Continuar · pág. " + (saved.index + 1) : (item.pilot ? "Prueba · " : "") + item.pages.length + (item.pages.length === 1 ? " página" : " páginas")));
+  if(item.theme){const levelNote=element("small", "", item.theme + " · " + item.readingSupport);levelNote.title=item.graphemes || "";info.append(levelNote); }
   card.append(cover, info);
   return card;
 }

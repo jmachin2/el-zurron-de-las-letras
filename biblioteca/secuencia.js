@@ -37,8 +37,8 @@ function showSequence(item, focusHeading = true) {
     button.type = "button";
     const badge = document.createElement("span");
     badge.textContent = String.fromCharCode(65 + cardIndex);
-    const [pageIndex, text, ratio, crop] = entries[scene];
-    const original = item.pages[pageIndex];
+    const [pageIndex, text, ratio, crop, artwork] = entries[scene];
+    const original = artwork || item.pages[pageIndex];
     const caption = document.createElement("strong");
     caption.className = "sequence-caption";
     caption.textContent = text;
@@ -202,3 +202,4 @@ function newSequence() {
   if (order.every((scene, i) => scene === i)) order.push(order.shift());
   return {order, matches: sequenceMoments.map(() => null), selected:null, checked:false};
 }
+

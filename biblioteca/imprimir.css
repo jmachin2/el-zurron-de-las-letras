@@ -1,27 +1,13 @@
-#print-minilibro { display:none; }
-.reader-actions { flex-wrap:wrap; }
-@media print {
-  @page { size:A4 landscape; margin:6mm; }
-  body.printing-minilibro > :not(#print-minilibro) { display:none !important; }
-  body.printing-minilibro { margin:0; background:white; }
-  body.printing-minilibro #print-minilibro {
-    position:relative;
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    grid-template-rows:repeat(2,minmax(0,1fr));
-    width:100%;
-    height:197mm;
-    box-sizing:border-box;
-    break-inside:avoid;
-  }
-  #print-minilibro img { display:block; width:100%; height:100%; object-fit:contain; }
-  #print-minilibro .print-turned { transform:rotate(180deg); }
-  #print-minilibro::after {
-    content:"";
-    position:absolute;
-    top:50%;
-    left:25%;
-    width:50%;
-    border-top:1px dashed #666;
-  }
+#print-minilibro {display:none;}
+.reader-actions {flex-wrap:wrap;}
+.reader-actions [hidden]{display:none!important;}
+@media print{
+ @page {size:A4 landscape;margin:0;}
+ body.printing-minilibro > :not(#print-minilibro){display:none!important;}
+ body.printing-minilibro{margin:0!important;padding:0!important;background:white!important;}
+ body.printing-minilibro #print-minilibro{display:block;width:297mm;margin:0;}
+ #print-minilibro .booklet-side{display:grid;grid-template-columns:repeat(2,148.5mm);width:297mm;height:210mm;break-after:page;break-inside:avoid;}
+ #print-minilibro .booklet-side:last-child{break-after:auto;}
+ #print-minilibro .booklet-panel{display:flex;align-items:center;justify-content:center;padding:6mm;box-sizing:border-box;overflow:hidden;}
+ #print-minilibro img{display:block;width:100%;height:100%;object-fit:contain;}
 }

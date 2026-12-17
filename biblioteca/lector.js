@@ -2,8 +2,8 @@
 const get = id => document.getElementById(id);
 const shelf = get("shelf"), page = get("page"), stage = get("stage");
 const christmasCollection = "El Zurrón en Navidad";
-const readableBooks = BOOKS.filter(book => book.type === "Decodificables" || book.letter === christmasCollection);
-const categoryFor = label => label === christmasCollection ? "navidad" : label === thematicCollection ? "topics" : "letters";
+const readableBooks = BOOKS.filter(book => book.type === "Decodificables" || book.letter === christmasCollection || book.type === "Exploradores");
+const categoryFor = label => label === christmasCollection ? "navidad" : label === thematicCollection ? "topics" : EXPLORER_LEVELS.includes(label) ? "exploradores" : "letters";
 const reader = get("reader"), fullscreen = get("fullscreen");
 const filters = get("filters");
 const thematicCollection = "Leo lo que me interesa";
@@ -64,7 +64,7 @@ function renderShelf() {
   const letters = availableLetters.filter(letter => sections.has(letter));
   const rendered = letters.map(letter => {
     const section = element("section", "shelf-letter");
-    const heading = element(categoryFor(letter) === "letters" ? "h3" : "h2", "", letter === christmasCollection ? christmasCollection : letter === thematicCollection ? thematicLabel : "Letra " + letter);
+    const heading = element(categoryFor(letter) === "letters" ? "h3" : "h2", "", letter === christmasCollection ? christmasCollection : letter === thematicCollection ? thematicLabel : EXPLORER_LEVELS.includes(letter) ? letter : "Letra " + letter);
     heading.id = letter === christmasCollection ? "navidad-titulo" : letter === thematicCollection ? "tematicos" : "letra-" + letter.toLowerCase();
     section.setAttribute("aria-labelledby", heading.id);
     const row = element("div", "shelf-books");
@@ -81,6 +81,18 @@ function renderShelf() {
     return section;
   });
   if (selectedCategory === "navidad") { shelf.replaceChildren(...rendered); return; }
+  if (selectedCategory === "exploradores") {
+    const intro = element("p", "", "Colección de lecturas originales · Cuadernillos A5. La primera lectura está disponible como prueba.");
+    const levels = EXPLORER_LEVELS.map((level, i) => {
+      const match = rendered.find(section => sections.has(level) && section.querySelector("h2")?.textContent === level);
+      if (match) return match;
+      if (query) return null;
+      const section = element("section", "shelf-letter");
+      section.append(element("h2", "", level), element("p", "", "Lecturas en preparación."));
+      return section;
+    }).filter(Boolean);
+    shelf.replaceChildren(intro, ...levels); return;
+  }
   const groups = [];
   const letterGroups = rendered.filter(section => section.getAttribute("aria-labelledby") !== "tematicos");
   if (letterGroups.length) {
@@ -105,7 +117,7 @@ function renderCard(item) {
   if (item.letter && categoryFor(item.letter) === "letters") cover.append(element("b", "", item.letter));
   const info = element("div", "info");
   info.append(element("h4", "", item.title),
-    element("small", "", (saved?.checks && activitySteps.every(k=>saved.checks[k])) ? "6 de 6 actividades" : saved?.checks && Object.values(saved.checks).some(Boolean) ? activitySteps.filter(k=>saved.checks[k]).length+" de 6 actividades" : saved?.finished ? "Lectura terminada · nuevas actividades" : saved?.index >= item.pages.length ? "Continuar el juego" : saved?.index ? "Continuar · pág. " + (saved.index + 1) : item.pages.length + (item.pages.length === 1 ? " página" : " páginas")));
+    element("small", "", (saved?.checks && activitySteps.every(k=>saved.checks[k])) ? "6 de 6 actividades" : saved?.checks && Object.values(saved.checks).some(Boolean) ? activitySteps.filter(k=>saved.checks[k]).length+" de 6 actividades" : saved?.finished ? "Lectura terminada · nuevas actividades" : saved?.index >= item.pages.length ? "Continuar el juego" : saved?.index ? "Continuar · pág. " + (saved.index + 1) : (item.pilot ? "Prueba · " : "") + item.pages.length + (item.pages.length === 1 ? " página" : " páginas")));
   card.append(cover, info);
   return card;
 }
@@ -139,16 +151,19 @@ function showPage() {
 function route() {
   const [id, position] = location.hash.slice(1).split("/");
   const nextBook = booksById.get(id);
-  const target = nextBook ? categoryFor(nextBook.letter) : id === "navidad" ? "navidad" : "";
+  const target = nextBook ? categoryFor(nextBook.letter) : id === "navidad" ? "navidad" : id === "exploradores" ? "exploradores" : "";
   if (target && selectedCategory !== target) selectCategory(target);
-  for (const link of reader.querySelectorAll('.reader-top > a, #end a')) link.href = target === "navidad" ? "#navidad" : "#";
+  for (const link of reader.querySelectorAll('.reader-top > a, #end a')) link.href = target === "navidad" || target === "exploradores" ? "#" + target : "#";
   const changed = book !== nextBook;
   book = nextBook;
   get("library").hidden = !!book;
   reader.hidden = !book;
   get("find-clue").hidden = !book;
   if (changed && get("clue-dialog").open) get("clue-dialog").close();
-  get("print-book").hidden = book?.pages.length !== 8;
+  get("print-book").hidden = !book || book.pages.length > 24;
+  for (const [id, key] of [["pdf-a5","pdfA5"],["pdf-duplex","pdfDuplex"]]) {
+    const link=get(id); link.hidden=!book?.[key]; if(book?.[key])link.href=book[key]; else link.removeAttribute("href");
+  }
   if (!book) {
     stopActivityAudio();get("extra-activity").hidden=true;get("activity-checks").hidden=true;
     updateAudio();
@@ -162,7 +177,7 @@ function route() {
       get("shelf-title").focus({preventScroll: true});
       window.scrollTo(0, 0);
     }
-    if (id === "navidad") get("category-navidad").scrollIntoView({block:"start"});
+    if (id === "navidad" || id === "exploradores") get("category-"+id).scrollIntoView({block:"start"});
     return;
   }
   index = Math.max(0, Math.min((Number.parseInt(position, 10) || 1) - 1, lengthOf(book) - 1));
@@ -209,6 +224,7 @@ function selectCategory(category) {
   get("category-letters").setAttribute("aria-pressed", String(category === "letters"));
   get("category-topics").setAttribute("aria-pressed", String(category === "topics"));
   get("category-navidad").setAttribute("aria-pressed", String(category === "navidad"));
+  get("category-exploradores").setAttribute("aria-pressed", String(category === "exploradores"));
   get("category-books").hidden = false;
   filters.hidden = category !== "letters";
   selectLetter("");
@@ -217,8 +233,9 @@ get("category-navidad").onclick = () => {
   selectCategory("navidad");
   if (location.hash !== "#navidad") history.replaceState(null, "", "#navidad");
 };
+get("category-exploradores").onclick = () => { selectCategory("exploradores"); history.replaceState(null, "", "#exploradores"); };
 for (const id of ["letters","topics"]) get("category-"+id).addEventListener("click", () => {
-  if (location.hash === "#navidad") history.replaceState(null, "", location.pathname + location.search);
+  if (["#navidad","#exploradores"].includes(location.hash)) history.replaceState(null, "", location.pathname + location.search);
 });
 get("category-letters").onclick = () => selectCategory("letters");
 get("category-topics").onclick = () => selectCategory("topics");
@@ -400,31 +417,30 @@ route();
 
 get("print-book").onclick = async () => {
   const selected = book;
-  if (selected?.pages.length !== 8) return;
-  const button = get("print-book");
-  const sheet = get("print-minilibro");
+  if (!selected || selected.pages.length > 24) return;
+  if (selected.pdfDuplex) { window.open(selected.pdfDuplex, "_blank", "noopener"); return; }
+  const button = get("print-book"), sheet = get("print-minilibro");
   button.disabled = true;
   try {
-    // The top row is upside down. Cut along the middle two panels.
-    const pages = await Promise.all([0, 7, 6, 5, 1, 2, 3, 4].map(async (i, panel) => {
-      const image = new Image();
-      image.alt = "";
-      image.src = selected.pages[i];
-      await image.decode();
-      if (panel < 4) image.classList.add("print-turned");
-      return image;
+    const total = Math.max(8, Math.ceil(selected.pages.length / 4) * 4);
+    const order = [];
+    for(let i=0;i<total/4;i++) order.push([total-1-2*i,2*i],[2*i+1,total-2-2*i]);
+    const sides = await Promise.all(order.map(async pair => {
+      const side = element("div","booklet-side");
+      const cells = await Promise.all(pair.map(async i => {
+        const panel = element("div","booklet-panel");
+        if(i<selected.pages.length){const img=new Image();img.alt="";img.src=selected.pages[i];await img.decode();panel.append(img);}
+        return panel;
+      }));
+      side.append(...cells);return side;
     }));
-    if (book !== selected) return;
-    sheet.replaceChildren(...pages);
-    document.body.classList.add("printing-minilibro");
-    window.print();
-  } catch {
-    window.alert("No se pudo preparar el minilibro. Vuelve a intentarlo.");
-  } finally {
-    button.disabled = false;
-  }
+    if(book!==selected)return;
+    sheet.replaceChildren(...sides);
+    if(!window.confirm("Imprime en A4 horizontal, a doble cara por el borde corto, al 100 %. Después anida las hojas y pliégalas por la mitad. Desactiva los encabezados y pies de página."))return;
+    document.body.classList.add("printing-minilibro");window.print();
+  } catch { window.alert("No se pudo preparar el cuadernillo. Vuelve a intentarlo."); }
+  finally {button.disabled=false;}
 };
 window.addEventListener("afterprint", () => {
-  document.body.classList.remove("printing-minilibro");
-  get("print-minilibro").replaceChildren();
+  document.body.classList.remove("printing-minilibro");get("print-minilibro").replaceChildren();
 });

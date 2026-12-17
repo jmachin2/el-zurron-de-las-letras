@@ -14,7 +14,8 @@ const SUPERRETOS = {
     "Nace en un anillo y se vuelve arena.",
     "Se fabrica con papel en un museo."
    ],
-   "key": "CIE-111"
+   "key": "CIE-111",
+   "word": "leer"
   },
   {
    "id": "ciencia-2",
@@ -30,7 +31,8 @@ const SUPERRETOS = {
     "Es de hielo y nunca cambia.",
     "Las placas son nubes que flotan."
    ],
-   "key": "CIE-122"
+   "key": "CIE-122",
+   "word": "investigar"
   },
   {
    "id": "ciencia-3",
@@ -46,7 +48,8 @@ const SUPERRETOS = {
     "Solo hay minas en África y todas están en casas.",
     "Todas están bajo el mar y nadie usa casco."
    ],
-   "key": "CIE-133"
+   "key": "CIE-133",
+   "word": "descubrir"
   },
   {
    "id": "ciencia-4",
@@ -62,7 +65,8 @@ const SUPERRETOS = {
     "Pon el tejado antes que la base y no pruebes nada.",
     "Usa solo papel para cualquier construcción."
    ],
-   "key": "CIE-144"
+   "key": "CIE-144",
+   "word": "aprender"
   },
   {
    "id": "ciencia-5",
@@ -78,7 +82,8 @@ const SUPERRETOS = {
     "Los relojes y las bicis funcionan sin moverse.",
     "La carroza tiene alas y el reloj funciona con arena."
    ],
-   "key": "CIE-155"
+   "key": "CIE-155",
+   "word": "imaginar"
   },
   {
    "id": "ciencia-6",
@@ -94,7 +99,8 @@ const SUPERRETOS = {
     "Vidrio para el lápiz, agua para el puesto y lana para la ventana.",
     "Papel en todas las partes de una casa y nada más."
    ],
-   "key": "CIE-166"
+   "key": "CIE-166",
+   "word": "explorar"
   },
   {
    "id": "ciencia-7",
@@ -110,7 +116,8 @@ const SUPERRETOS = {
     "El papel y los charcos siempre fabrican su propia luz.",
     "Hay un sol verdadero dentro de cada ventana."
    ],
-   "key": "CIE-177"
+   "key": "CIE-177",
+   "word": "observar"
   },
   {
    "id": "ciencia-8",
@@ -126,7 +133,8 @@ const SUPERRETOS = {
     "La Luna es una roca de la playa y los agujeros negros son túneles.",
     "La Tierra nació de papel y el Sol es una lámpara."
    ],
-   "key": "CIE-188"
+   "key": "CIE-188",
+   "word": "preguntar"
   },
   {
    "id": "ciencia-9",
@@ -142,7 +150,8 @@ const SUPERRETOS = {
     "La lava es agua dulce y las joyas se sacan de plantas.",
     "Todas las rocas son diamantes listos para llevar."
    ],
-   "key": "CIE-199"
+   "key": "CIE-199",
+   "word": "pensar"
   },
   {
    "id": "ciencia-10",
@@ -158,7 +167,8 @@ const SUPERRETOS = {
     "Un reloj parado, once uvas y llegar antes de tiempo.",
     "Un mapa del mar y una sola uva."
    ],
-   "key": "CIE-210"
+   "key": "CIE-210",
+   "word": "comprender"
   },
   {
    "id": "ciencia-11",
@@ -174,7 +184,8 @@ const SUPERRETOS = {
     "Con una lapa sola, papel y una lámpara.",
     "Solo haciendo girar ruedas."
    ],
-   "key": "CIE-221"
+   "key": "CIE-221",
+   "word": "escuchar"
   },
   {
    "id": "ciencia-12",
@@ -190,7 +201,8 @@ const SUPERRETOS = {
     "Quitar todos los apoyos y dejar las piezas sueltas.",
     "Hacer todo con agua."
    ],
-   "key": "CIE-232"
+   "key": "CIE-232",
+   "word": "curiosear"
   },
   {
    "id": "ciencia-13",
@@ -206,7 +218,8 @@ const SUPERRETOS = {
     "Medir con manos diferentes siempre da el mismo número.",
     "Construir sin medir y empezar por las puertas."
    ],
-   "key": "CIE-243"
+   "key": "CIE-243",
+   "word": "razonar"
   },
   {
    "id": "ciencia-14",
@@ -222,7 +235,8 @@ const SUPERRETOS = {
     "Todas las joyas son de madera y del mismo color.",
     "Los diamantes crecen en las vitrinas."
    ],
-   "key": "CIE-254"
+   "key": "CIE-254",
+   "word": "experimentar"
   },
   {
    "id": "ciencia-15",
@@ -238,7 +252,8 @@ const SUPERRETOS = {
     "Todos los charcos son de algodón y las olas son paredes.",
     "La nieve de escaparate se convierte en una torre real."
    ],
-   "key": "CIE-265"
+   "key": "CIE-265",
+   "word": "soñar"
   }
  ],
  "naturaleza": [
@@ -256,7 +271,8 @@ const SUPERRETOS = {
     "Todos los animales tienen seis patas y vuelan.",
     "Las palomas viven bajo tierra y los leones son peces."
    ],
-   "key": "NAT-276"
+   "key": "NAT-276",
+   "word": "abre"
   },
   {
    "id": "naturaleza-2",
@@ -272,7 +288,8 @@ const SUPERRETOS = {
     "Dejar papel en la arena y molestar a los animales.",
     "Llevar todos los animales marinos a casa."
    ],
-   "key": "NAT-287"
+   "key": "NAT-287",
+   "word": "descubre"
   },
   {
    "id": "naturaleza-3",
@@ -288,7 +305,8 @@ const SUPERRETOS = {
     "Solo túneles y diamantes.",
     "Un bosque dentro de un reloj."
    ],
-   "key": "NAT-298"
+   "key": "NAT-298",
+   "word": "ilumina"
   },
   {
    "id": "naturaleza-4",
@@ -304,7 +322,8 @@ const SUPERRETOS = {
     "Solo un balón y nada de agua.",
     "Una caja de joyas para subir al mirador."
    ],
-   "key": "NAT-309"
+   "key": "NAT-309",
+   "word": "revela"
   },
   {
    "id": "naturaleza-5",
@@ -320,7 +339,8 @@ const SUPERRETOS = {
     "Separar siempre a los cachorros de sus madres.",
     "Asustar a las palomas y perseguir a los animales."
    ],
-   "key": "NAT-320"
+   "key": "NAT-320",
+   "word": "dibuja"
   },
   {
    "id": "naturaleza-6",
@@ -336,7 +356,8 @@ const SUPERRETOS = {
     "Solo coches y edificios.",
     "Arrancar todas las plantas para buscar mariposas."
    ],
-   "key": "NAT-331"
+   "key": "NAT-331",
+   "word": "crea"
   },
   {
    "id": "naturaleza-7",
@@ -352,7 +373,8 @@ const SUPERRETOS = {
     "Es un pez que vive en una mina.",
     "Es un pájaro que nunca sale al sol."
    ],
-   "key": "NAT-342"
+   "key": "NAT-342",
+   "word": "despierta"
   },
   {
    "id": "naturaleza-8",
@@ -368,7 +390,8 @@ const SUPERRETOS = {
     "Las islas son montañas sin mar fuera de la Tierra.",
     "Gran Canaria está dentro de un reloj."
    ],
-   "key": "NAT-353"
+   "key": "NAT-353",
+   "word": "transforma"
   },
   {
    "id": "naturaleza-9",
@@ -384,7 +407,8 @@ const SUPERRETOS = {
     "Todos necesitan estar siempre en el hielo.",
     "Todos viven dentro de casas de metal."
    ],
-   "key": "NAT-364"
+   "key": "NAT-364",
+   "word": "encuentra"
   },
   {
    "id": "naturaleza-10",
@@ -400,7 +424,8 @@ const SUPERRETOS = {
     "Dejar basura, llevar arena a la carretera y bañarte sin ayuda.",
     "Hacer un muñeco de piedras preciosas en el mar."
    ],
-   "key": "NAT-375"
+   "key": "NAT-375",
+   "word": "inspira"
   },
   {
    "id": "naturaleza-11",
@@ -416,7 +441,8 @@ const SUPERRETOS = {
     "Toda nube es lava y cualquier cima es un volcán activo.",
     "La lava es nieve y el mar está en todas las cimas."
    ],
-   "key": "NAT-386"
+   "key": "NAT-386",
+   "word": "anuncia"
   },
   {
    "id": "naturaleza-12",
@@ -432,7 +458,8 @@ const SUPERRETOS = {
     "Todo lo mueve una lámpara.",
     "El palo y el pañuelo vuelan solos sin viento ni ayuda."
    ],
-   "key": "NAT-397"
+   "key": "NAT-397",
+   "word": "regala"
   },
   {
    "id": "naturaleza-13",
@@ -448,7 +475,8 @@ const SUPERRETOS = {
     "Salir sin avisar y dejar la mochila en casa.",
     "Ir por el mar en vez del sendero."
    ],
-   "key": "NAT-408"
+   "key": "NAT-408",
+   "word": "muestra"
   },
   {
    "id": "naturaleza-14",
@@ -464,7 +492,8 @@ const SUPERRETOS = {
     "El sol enfría la piedra y apaga la isla.",
     "El sol aparece únicamente dentro de las casas."
    ],
-   "key": "NAT-419"
+   "key": "NAT-419",
+   "word": "esconde"
   },
   {
    "id": "naturaleza-15",
@@ -480,7 +509,8 @@ const SUPERRETOS = {
     "Todos tienen plumas y viven en el mar.",
     "Las plantas son juguetes de plástico."
    ],
-   "key": "NAT-430"
+   "key": "NAT-430",
+   "word": "inventa"
   }
  ],
  "deportes": [
@@ -498,7 +528,8 @@ const SUPERRETOS = {
     "Solo mirar un reloj.",
     "Cocinar papas, hacer un puente y tallar joyas."
    ],
-   "key": "DEP-441"
+   "key": "DEP-441",
+   "word": "nuevos"
   },
   {
    "id": "deportes-2",
@@ -514,7 +545,8 @@ const SUPERRETOS = {
     "Ir sin protección y correr sin mirar.",
     "No usar ruedas ni practicar."
    ],
-   "key": "DEP-452"
+   "key": "DEP-452",
+   "word": "grandes"
   },
   {
    "id": "deportes-3",
@@ -530,7 +562,8 @@ const SUPERRETOS = {
     "Atar la cinta, rodar en piedras y salir sin ensayar.",
     "Hacer una carrera con una bicicleta dentro del escenario."
    ],
-   "key": "DEP-463"
+   "key": "DEP-463",
+   "word": "pequeños"
   },
   {
    "id": "deportes-4",
@@ -546,7 +579,8 @@ const SUPERRETOS = {
     "Burlarse de quien pierde y jugar solo.",
     "No saludar a nadie y esconder el balón."
    ],
-   "key": "DEP-474"
+   "key": "DEP-474",
+   "word": "infinitos"
   },
   {
    "id": "deportes-5",
@@ -562,7 +596,8 @@ const SUPERRETOS = {
     "Nadar en el mar, tallar una joya y hacer un reloj.",
     "Quedarse sentado y no moverse."
    ],
-   "key": "DEP-485"
+   "key": "DEP-485",
+   "word": "increíbles"
   },
   {
    "id": "deportes-6",
@@ -578,7 +613,8 @@ const SUPERRETOS = {
     "Empujar al rival y no seguir normas.",
     "Ganar sin importar cómo."
    ],
-   "key": "DEP-496"
+   "key": "DEP-496",
+   "word": "distintos"
   },
   {
    "id": "deportes-7",
@@ -594,7 +630,8 @@ const SUPERRETOS = {
     "Elegir solo el que juega tu amigo sin probar nada.",
     "No probar ningún deporte."
    ],
-   "key": "DEP-507"
+   "key": "DEP-507",
+   "word": "curiosos"
   },
   {
    "id": "deportes-8",
@@ -610,7 +647,8 @@ const SUPERRETOS = {
     "Un casco de minero, un reloj y un diamante.",
     "Tirar la cinta y no practicar."
    ],
-   "key": "DEP-518"
+   "key": "DEP-518",
+   "word": "maravillosos"
   },
   {
    "id": "deportes-9",
@@ -626,7 +664,8 @@ const SUPERRETOS = {
     "Correr sin mirar y olvidar el agua.",
     "Salir de la ruta para perderse."
    ],
-   "key": "DEP-529"
+   "key": "DEP-529",
+   "word": "lejanos"
   },
   {
    "id": "deportes-10",
@@ -642,7 +681,8 @@ const SUPERRETOS = {
     "Practicar sobre piedras y empujar al compañero.",
     "No escuchar ninguna norma."
    ],
-   "key": "DEP-540"
+   "key": "DEP-540",
+   "word": "insólitos"
   },
   {
    "id": "deportes-11",
@@ -658,7 +698,8 @@ const SUPERRETOS = {
     "Reírse de quien se equivoca.",
     "Dejar de intentarlo al primer fallo."
    ],
-   "key": "DEP-551"
+   "key": "DEP-551",
+   "word": "preciosos"
   },
   {
    "id": "deportes-12",
@@ -674,7 +715,8 @@ const SUPERRETOS = {
     "Solo la bicicleta en todas las historias.",
     "Ningún deporte utiliza movimiento."
    ],
-   "key": "DEP-562"
+   "key": "DEP-562",
+   "word": "inesperados"
   },
   {
    "id": "deportes-13",
@@ -690,7 +732,8 @@ const SUPERRETOS = {
     "Destruir los apoyos y perder el camino.",
     "No construir nada y esconder la gema."
    ],
-   "key": "DEP-573"
+   "key": "DEP-573",
+   "word": "fascinantes"
   },
   {
    "id": "deportes-14",
@@ -706,7 +749,8 @@ const SUPERRETOS = {
     "Todos atraviesan paredes sin moverse.",
     "Los tres solo vuelan."
    ],
-   "key": "DEP-584"
+   "key": "DEP-584",
+   "word": "hermosos"
   },
   {
    "id": "deportes-15",
@@ -722,7 +766,8 @@ const SUPERRETOS = {
     "Un concurso de empujones sin normas.",
     "Solo un examen en silencio."
    ],
-   "key": "DEP-595"
+   "key": "DEP-595",
+   "word": "misteriosos"
   }
  ],
  "emociones": [
@@ -740,7 +785,8 @@ const SUPERRETOS = {
     "Romper cosas y no hablar con nadie.",
     "Gritar y dejar todo sin hacer."
    ],
-   "key": "EMO-606"
+   "key": "EMO-606",
+   "word": "mundos"
   },
   {
    "id": "emociones-2",
@@ -756,7 +802,8 @@ const SUPERRETOS = {
     "Decirle que no puede estar triste.",
     "No escuchar a nadie."
    ],
-   "key": "EMO-617"
+   "key": "EMO-617",
+   "word": "caminos"
   },
   {
    "id": "emociones-3",
@@ -772,7 +819,8 @@ const SUPERRETOS = {
     "Esconder tus sentimientos y no pedir ayuda.",
     "Obligar a todos a hacer lo mismo."
    ],
-   "key": "EMO-628"
+   "key": "EMO-628",
+   "word": "cuentos"
   },
   {
    "id": "emociones-4",
@@ -788,7 +836,8 @@ const SUPERRETOS = {
     "Tiras las piezas y abandonas siempre.",
     "Culpas a otro compañero."
    ],
-   "key": "EMO-639"
+   "key": "EMO-639",
+   "word": "sueños"
   },
   {
    "id": "emociones-5",
@@ -804,7 +853,8 @@ const SUPERRETOS = {
     "Solo mirando con los pies.",
     "Sin usar el cuerpo."
    ],
-   "key": "EMO-650"
+   "key": "EMO-650",
+   "word": "paisajes"
   },
   {
    "id": "emociones-6",
@@ -820,7 +870,8 @@ const SUPERRETOS = {
     "Dormir muy poco y no lavarse las manos.",
     "Comer siempre lo mismo y no descansar."
    ],
-   "key": "EMO-661"
+   "key": "EMO-661",
+   "word": "secretos"
   },
   {
    "id": "emociones-7",
@@ -836,7 +887,8 @@ const SUPERRETOS = {
     "Ignoras siempre el dolor y sigues jugando.",
     "Ocultas lo que te pasa."
    ],
-   "key": "EMO-672"
+   "key": "EMO-672",
+   "word": "tesoros"
   },
   {
    "id": "emociones-8",
@@ -852,7 +904,8 @@ const SUPERRETOS = {
     "Solo cuentan las personas que se parecen.",
     "Respetamos únicamente a nuestros amigos."
    ],
-   "key": "EMO-683"
+   "key": "EMO-683",
+   "word": "viajes"
   },
   {
    "id": "emociones-9",
@@ -868,7 +921,8 @@ const SUPERRETOS = {
     "Interrumpe y deja las tareas a los demás.",
     "Habla siempre el primero y recoge nunca."
    ],
-   "key": "EMO-694"
+   "key": "EMO-694",
+   "word": "horizontes"
   },
   {
    "id": "emociones-10",
@@ -884,7 +938,8 @@ const SUPERRETOS = {
     "Escondes cada alegría y no hablas con nadie.",
     "Te enfadas si otro se sorprende."
    ],
-   "key": "EMO-705"
+   "key": "EMO-705",
+   "word": "relatos"
   },
   {
    "id": "emociones-11",
@@ -900,7 +955,8 @@ const SUPERRETOS = {
     "Comerlo para comprobar qué pasa.",
     "Ignorar siempre olores y sensaciones."
    ],
-   "key": "EMO-716"
+   "key": "EMO-716",
+   "word": "universos"
   },
   {
    "id": "emociones-12",
@@ -916,7 +972,8 @@ const SUPERRETOS = {
     "Te vas sin escuchar y no colaboras.",
     "Te ríes si a alguien le pasa algo."
    ],
-   "key": "EMO-727"
+   "key": "EMO-727",
+   "word": "misterios"
   },
   {
    "id": "emociones-13",
@@ -932,7 +989,8 @@ const SUPERRETOS = {
     "Interrumpir siempre y no escuchar.",
     "Dejar a nadie terminar."
    ],
-   "key": "EMO-738"
+   "key": "EMO-738",
+   "word": "lugares"
   },
   {
    "id": "emociones-14",
@@ -948,7 +1006,8 @@ const SUPERRETOS = {
     "La competición y los enfados.",
     "El silencio sin compañía."
    ],
-   "key": "EMO-749"
+   "key": "EMO-749",
+   "word": "descubrimientos"
   },
   {
    "id": "emociones-15",
@@ -964,7 +1023,8 @@ const SUPERRETOS = {
     "Todos sentimos siempre lo mismo.",
     "No importa cómo se siente nadie."
    ],
-   "key": "EMO-760"
+   "key": "EMO-760",
+   "word": "recuerdos"
   }
  ],
  "canarias": [
@@ -982,7 +1042,8 @@ const SUPERRETOS = {
     "Una bicicleta de hierro para el mar.",
     "Una joya enterrada en la arena."
    ],
-   "key": "CAN-771"
+   "key": "CAN-771",
+   "word": "mágicos"
   },
   {
    "id": "canarias-2",
@@ -998,7 +1059,8 @@ const SUPERRETOS = {
     "Pulpos, arena y una lámpara.",
     "Solo agua y papel."
    ],
-   "key": "CAN-782"
+   "key": "CAN-782",
+   "word": "luminosos"
   },
   {
    "id": "canarias-3",
@@ -1014,7 +1076,8 @@ const SUPERRETOS = {
     "Poner un silbato en la olla.",
     "Confundir todas las bolsas y no mirar qué contienen."
    ],
-   "key": "CAN-793"
+   "key": "CAN-793",
+   "word": "sorprendentes"
   },
   {
    "id": "canarias-4",
@@ -1030,7 +1093,8 @@ const SUPERRETOS = {
     "Un reloj de metal para nadar.",
     "Una pandorga sin papel."
    ],
-   "key": "CAN-804"
+   "key": "CAN-804",
+   "word": "especiales"
   },
   {
    "id": "canarias-5",
@@ -1046,7 +1110,8 @@ const SUPERRETOS = {
     "Una mina en Canadá y una joya.",
     "Un plato de arena para volar."
    ],
-   "key": "CAN-815"
+   "key": "CAN-815",
+   "word": "fantásticos"
   },
   {
    "id": "canarias-6",
@@ -1062,7 +1127,8 @@ const SUPERRETOS = {
     "Solo botones de plástico.",
     "Únicamente piedras que ya estaban hechas."
    ],
-   "key": "CAN-826"
+   "key": "CAN-826",
+   "word": "brillantes"
   },
   {
    "id": "canarias-7",
@@ -1078,7 +1144,8 @@ const SUPERRETOS = {
     "Buscar un agujero negro en una mina.",
     "Nadar en una piscina de la plaza."
    ],
-   "key": "CAN-837"
+   "key": "CAN-837",
+   "word": "inolvidables"
   },
   {
    "id": "canarias-8",
@@ -1094,7 +1161,8 @@ const SUPERRETOS = {
     "Una carrera de leones y un volcán.",
     "Un aeropuerto de juguetes sin puestos."
    ],
-   "key": "CAN-848"
+   "key": "CAN-848",
+   "word": "únicos"
   },
   {
    "id": "canarias-9",
@@ -1110,7 +1178,8 @@ const SUPERRETOS = {
     "Solo nieve de Madrid.",
     "Una roca de la Luna y un reloj parado."
    ],
-   "key": "CAN-859"
+   "key": "CAN-859",
+   "word": "valiosos"
   },
   {
    "id": "canarias-10",
@@ -1126,7 +1195,8 @@ const SUPERRETOS = {
     "Trece uvas, comerlas durante los cuartos y no esperar.",
     "Una uva y salir antes de las once."
    ],
-   "key": "CAN-870"
+   "key": "CAN-870",
+   "word": "divertidos"
   },
   {
    "id": "canarias-11",
@@ -1142,7 +1212,8 @@ const SUPERRETOS = {
     "Las carrozas flotan y todos los camellos tienen cuatro jorobas de verdad.",
     "La cabalgata se celebra dentro de una mina."
    ],
-   "key": "CAN-881"
+   "key": "CAN-881",
+   "word": "extraordinarios"
   },
   {
    "id": "canarias-12",
@@ -1158,7 +1229,8 @@ const SUPERRETOS = {
     "Tierra, papel y algodón.",
     "Solo patatas crudas y sal."
    ],
-   "key": "CAN-892"
+   "key": "CAN-892",
+   "word": "asombrosos"
   },
   {
    "id": "canarias-13",
@@ -1174,7 +1246,8 @@ const SUPERRETOS = {
     "Dejar la cesta tirada y no preparar nada.",
     "Bailar solo y esconder el timple."
    ],
-   "key": "CAN-903"
+   "key": "CAN-903",
+   "word": "encantados"
   },
   {
    "id": "canarias-14",
@@ -1190,7 +1263,8 @@ const SUPERRETOS = {
     "Un reloj apagado, un charco y una joya.",
     "Solo el ruido de un coche."
    ],
-   "key": "CAN-914"
+   "key": "CAN-914",
+   "word": "legendarios"
   },
   {
    "id": "canarias-15",
@@ -1206,7 +1280,8 @@ const SUPERRETOS = {
     "Un desierto sin mar ni islas.",
     "Un país que está dentro de una mina."
    ],
-   "key": "CAN-925"
+   "key": "CAN-925",
+   "word": "dorados"
   }
  ]
 };

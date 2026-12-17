@@ -60,13 +60,13 @@ $("profile-form").onsubmit=e=>{
  $("profile-name").value="";activeWorld=null;view="overview";save();render();
 };
 function render(){
- profileUI();renderPassport();renderQuest();renderDiploma();
+ profileUI();renderPassport();renderQuest();renderPhrase();renderDiploma();
 }
 function renderPassport(){
  const root=$("passport"),p=current();root.replaceChildren();
  if(!p){root.append(el("p","quest-placeholder","Crea tu pasaporte para descubrir tus cinco aventuras sorpresa."));return;}
  const done=worlds.filter(w=>p.missions[p.assigned[w.id]]?.finished).length;
- const head=el("div","pass-head");head.append(el("h2","","Pasaporte de "+p.alias),el("span","pass-meter",done+" de 5 claves"));root.append(head);
+ const head=el("div","pass-head");head.append(el("h2","","Pasaporte de "+p.alias),el("span","pass-meter",done+" de 5 palabras"));root.append(head);
  const grid=el("div","world-grid");
  for(const w of worlds){
   const r=challengeMap.get(p.assigned[w.id]),m=p.missions[r.id];const card=el("article","world-card");card.style.setProperty("--world",w.color);
@@ -74,7 +74,7 @@ function renderPassport(){
   const progress=el("div","world-progress");progress.setAttribute("aria-label",(m?.completed.length||0)+" de 3 libros");
   for(let i=0;i<3;i++){progress.append(el("span",m?.completed.length>i?"filled":""));}
   card.append(progress,el("p","",(m?.completed.length||0)+" de 3 libros"));
-  if(m?.finished){card.append(el("strong","",w.badge),el("div","key",r.key),btn("Ver aventura",()=>openWorld(w.id),"secondary"));}
+  if(m?.finished){card.append(el("strong","",w.badge),el("div","key",r.word),btn("Ver aventura",()=>openWorld(w.id),"secondary"));}
   else if(m){card.append(el("p","",r.title),btn("Continuar",()=>openWorld(w.id)));}
   else{card.append(el("p","","Aventura secreta"),btn("Descubrir reto",()=>openWorld(w.id)));}
   grid.append(card);
@@ -170,16 +170,115 @@ function finalChallenge(root,r,m){
   if(i===0){m.finalSolved=true;save();go("final");}
   else{answer.classList.add("chosen-error");message.classList.add("error");message.textContent="Revisa las tres pistas y vuelve a intentarlo.";}
  });choices.append(answer);}panel.append(choices,message,btn("Revisar los tres libros",()=>go("overview"),"secondary"));
- function oral(){const box=el("div","clue-reveal");box.append(el("strong","","¡Has resuelto el misterio!"),el("p","","Ahora cuenta en voz alta qué aprendiste de los tres libros. Usa: primero, luego, después y al final."),btn("Ya lo he explicado. ¡Descubrir mi clave!",()=>{m.finished=true;save();render();}));panel.append(box);}
+ function oral(){const box=el("div","clue-reveal");box.append(el("strong","","¡Has resuelto el misterio!"),el("p","","Ahora cuenta en voz alta qué aprendiste de los tres libros. Usa: primero, luego, después y al final."),btn("Ya lo he explicado. ¡Descubrir mi palabra!",()=>{m.finished=true;save();render();}));panel.append(box);}
 }
 function renderSuccess(root,w,r){
- const box=el("div","clue-reveal");box.append(el("h3","","¡Aventura superada! "+w.icon),el("p","","Has conseguido esta clave secreta."),el("strong","secret-key",r.key),el("p","",w.badge),btn("Volver al pasaporte",()=>{activeWorld=null;render();$("passport").scrollIntoView({behavior:"smooth"});}));
+ const box=el("div","clue-reveal");box.append(el("h3","","¡Aventura superada! "+w.icon),el("p","","Has conseguido una palabra de la frase secreta."),el("strong","secret-key",r.word),el("p","",w.badge),btn("Volver al pasaporte",()=>{activeWorld=null;render();$("passport").scrollIntoView({behavior:"smooth"});}));
+ if(allWorldsDone(current()))box.append(btn("Ordenar mis cinco palabras",()=>{$("master-phrase").scrollIntoView({behavior:"smooth",block:"start"});},"secondary"));
  root.append(box);
 }
+function phraseWords(p){return worlds.map(w=>challengeMap.get(p.assigned[w.id]).word);}
+function phraseText(p){const words=phraseWords(p);return words[0].charAt(0).toUpperCase()+words[0].slice(1)+" "+words.slice(1).join(" ")+".";}
+function allWorldsDone(p){return Boolean(p&&worlds.every(w=>p.missions[p.assigned[w.id]]?.finished));}
+function renderPhrase(){
+ const root=$("master-phrase"),p=current();root.replaceChildren();root.hidden=!allWorldsDone(p);if(root.hidden)return;
+ root.className="quest-panel phrase-panel";
+ root.append(el("h2","","La frase secreta de Zurronín"));
+ if(p.phraseSolved){
+  root.append(el("p","","¡Has reunido y ordenado las cinco palabras!"),el("p","literary-phrase",phraseText(p)));
+  root.append(btn(p.diplomaGenerated?"Ver mi diploma":"Generar mi diploma",()=>{p.diplomaGenerated=true;save();renderDiploma();$("super-diploma").scrollIntoView({behavior:"smooth",block:"start"});}));
+  return;
+ }
+ const words=phraseWords(p);
+ if(!Array.isArray(p.phraseOrder)||p.phraseOrder.length!==5){p.phraseOrder=shuffle([0,1,2,3,4]);if(p.phraseOrder.every((v,i)=>v===i))p.phraseOrder.reverse();p.phraseSelected=[];save();}
+ if(!Array.isArray(p.phraseSelected))p.phraseSelected=[];
+ root.append(el("p","","Toca las palabras en el orden de los cinco mundos para descubrir la frase. Si te equivocas, toca de nuevo una palabra para devolverla."));
+ const slots=el("div","phrase-slots"),bank=el("div","phrase-bank"),feedback=el("p","quest-feedback","");
+ feedback.setAttribute("role","status");
+ const redraw=()=>{
+  slots.replaceChildren();bank.replaceChildren();
+  for(let i=0;i<5;i++){
+   const ix=p.phraseSelected[i];const slot=el("div","phrase-slot");slot.append(el("span","",worlds[i].icon+" "+(i+1)));
+   if(ix===undefined)slot.append(el("strong","","…"));
+   else{const b=btn(i===0?words[ix].charAt(0).toUpperCase()+words[ix].slice(1):words[ix],()=>{p.phraseSelected.splice(i,1);save();feedback.textContent="";redraw();},"secondary");slot.append(b);}
+   slots.append(slot);
+  }
+  for(const ix of p.phraseOrder)if(!p.phraseSelected.includes(ix))bank.append(btn(words[ix],()=>{p.phraseSelected.push(ix);save();feedback.textContent="";redraw();},"secondary"));
+  check.disabled=p.phraseSelected.length!==5;
+ };
+ const check=btn("Comprobar frase",()=>{
+  if(p.phraseSelected.every((v,i)=>v===i)&&p.phraseSelected.length===5){p.phraseSolved=true;save();renderPhrase();}
+  else{feedback.classList.add("error");feedback.textContent="Casi. Recuerda el orden de los cinco mundos de tu pasaporte.";}
+ });
+ root.append(slots,bank,el("div","quest-actions"),feedback);root.querySelector(".quest-actions").append(btn("Volver a empezar",()=>{p.phraseSelected=[];save();feedback.textContent="";redraw();},"secondary"),check);redraw();
+}
 function renderDiploma(){
- const d=$("super-diploma"),p=current();d.replaceChildren();d.hidden=!p||!worlds.every(w=>p.missions[p.assigned[w.id]]?.finished);if(d.hidden)return;
- d.append(el("p","","CEIP Camino Largo · El Zurrón de las Letras"),el("h2","","🏆 Gran Superlector del Zurrón"),el("p","diploma-name",p.alias),el("p","","Has superado cinco aventuras, leído quince libros y conseguido las cinco claves secretas."));
- const ul=el("ul");for(const w of worlds){const r=challengeMap.get(p.assigned[w.id]);ul.append(el("li","",w.icon+" "+r.title+" · "+r.key));}d.append(ul,btn("Imprimir diploma",()=>window.print()));
+ const d=$("super-diploma"),p=current();d.replaceChildren();d.hidden=!allWorldsDone(p)||!p.phraseSolved||!p.diplomaGenerated;if(d.hidden)return;
+ d.append(el("h2","","Tu diploma de Superlector"));
+ const canvas=el("canvas","diploma-art");canvas.width=1800;canvas.height=1273;
+ canvas.setAttribute("role","img");canvas.setAttribute("aria-label","Diploma de Gran Superlector del Zurrón para "+p.alias+". "+phraseText(p)+ " Cinco aventuras superadas y quince libros leídos.");d.append(canvas);drawDiploma(canvas,p);
+ const status=el("p","quest-feedback","");status.setAttribute("role","status");
+ const emailForm=el("form","diploma-email");const label=el("label","","Correo del maestro o maestra");label.htmlFor="teacher-email";
+ const select=el("select");select.id="teacher-email";select.required=true;
+ for(const [v,t] of [["","Selecciona el correo del maestro"],["zmelber@gobiernodecanarias.org","zmelber@gobiernodecanarias.org"],["bramchi@gobiernodecanarias.org","bramchi@gobiernodecanarias.org"],["jmacherb@gobiernodecanarias.org","jmacherb@gobiernodecanarias.org"],["other","Otro correo"]]){const o=el("option","",t);o.value=v;select.append(o);}
+ const other=el("input");other.type="email";other.placeholder="Otro correo del maestro";other.setAttribute("aria-label","Otro correo del maestro");other.hidden=true;
+ if(p.teacherEmail){if([...select.options].some(o=>o.value===p.teacherEmail)){select.value=p.teacherEmail;}else{select.value="other";other.value=p.teacherEmail;other.hidden=false;other.required=true;}}
+ select.onchange=()=>{other.hidden=select.value!=="other";other.required=!other.hidden;};
+ const actions=el("div","diploma-actions");
+ actions.append(btn("Imprimir diploma",()=>window.print(),"secondary"),btn("Descargar diploma PDF",()=>{try{downloadDiploma(canvas,p);status.textContent="Diploma descargado. Puedes adjuntarlo al correo.";}catch{status.textContent="No se ha podido generar el PDF. Usa Imprimir diploma y selecciona Guardar como PDF.";}}));
+ const send=el("button","","Preparar correo al maestro");send.type="submit";
+ emailForm.append(label,select,other,send,el("p","email-help","Descarga el PDF y adjúntalo al mensaje que se abrirá. El correo no se envía automáticamente."));
+ emailForm.onsubmit=e=>{
+  e.preventDefault();const recipient=select.value==="other"?other.value.trim():select.value;if(!recipient)return;
+  p.teacherEmail=recipient;save();
+  const subject="Diploma de Superlector del Zurrón — "+p.alias;
+  const body="Hola,\n\nHe completado los cinco superretos del Zurrón y he leído quince libros. Mi frase secreta es: "+phraseText(p)+"\n\nAdjunto mi diploma.\n\n"+p.alias;
+  location.href="mailto:"+encodeURIComponent(recipient).replace(/%40/g,"@")+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  status.textContent="Adjunta el diploma PDF al mensaje y revisa el correo antes de enviarlo.";
+ };
+ d.append(actions,emailForm,status);
+}
+function drawDiploma(canvas,p){
+ const c=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+ c.fillStyle="#fffaf0";c.fillRect(0,0,W,H);
+ c.strokeStyle="#c59a42";c.lineWidth=7;c.strokeRect(40,40,W-80,H-80);c.lineWidth=2;c.strokeRect(57,57,W-114,H-114);
+ c.fillStyle="#17443a";c.fillRect(74,74,W-148,160);
+ c.fillStyle="#eac66b";c.fillRect(74,226,W-148,8);
+ c.textAlign="center";c.textBaseline="middle";
+ function line(text,y,size,color="#17443a",weight="700",family="Arial"){c.fillStyle=color;c.font=weight+" "+size+"px "+family;let s=size;while(c.measureText(text).width>W-210&&s>22){s-=2;c.font=weight+" "+s+"px "+family;}c.fillText(text,W/2,y);}
+ line("EL ZURRÓN DE LAS LETRAS  ·  CEIP CAMINO LARGO",126,31,"#f7dfa1");
+ line("DIPLOMA DE SUPERLECTURA",185,48,"#ffffff");
+ line("Gran Superlector del Zurrón",299,65,"#17443a","700","Georgia");
+ line("Se concede este reconocimiento a",378,32,"#47625a","400");
+ line(p.alias,451,72,"#17443a","700","Georgia");
+ c.strokeStyle="#d6b66e";c.lineWidth=3;c.beginPath();c.moveTo(420,510);c.lineTo(W-420,510);c.stroke();
+ line("Por leer quince libros, superar cinco aventuras y descubrir la frase secreta:",552,32,"#48675b","400");
+ c.fillStyle="#f5e7bc";c.fillRect(155,594,W-310,104);line("«"+phraseText(p)+"»",646,48,"#17443a","700","Georgia");
+ line("LAS CINCO AVENTURAS",755,27,"#806025");
+ const colors=["#d9e8ff","#e2efde","#f9ead3","#f5dce5","#f9ecc4"];
+ worlds.forEach((w,i)=>{
+  let y=802+i*60;const r=challengeMap.get(p.assigned[w.id]);c.fillStyle=colors[i];c.beginPath();c.arc(255,y,23,0,Math.PI*2);c.fill();c.fillStyle="#17443a";c.font="700 23px Arial";c.fillText(String(i+1),255,y);
+  c.textAlign="left";c.font="400 29px Arial";c.fillText(r.title,302,y);c.textAlign="right";c.font="700 28px Georgia";c.fillText(r.word,W-240,y);c.textAlign="center";
+ });
+ c.strokeStyle="#d6b66e";c.beginPath();c.moveTo(220,1090);c.lineTo(W-220,1090);c.stroke();
+ line("Leer es una aventura que continúa.",1140,35,"#17443a","700","Georgia");
+ line("El Zurrón de las Letras   ·   1.º de Primaria",1192,25,"#557168","400");
+}
+function diplomaPDF(canvas){
+ const encoded=canvas.toDataURL("image/jpeg",.96).split(",")[1],jpeg=Uint8Array.from(atob(encoded),x=>x.charCodeAt(0));
+ const encoder=new TextEncoder(),chunks=[],offsets=[0];let length=0;
+ const add=x=>{const bytes=typeof x==="string"?encoder.encode(x):x;chunks.push(bytes);length+=bytes.length;};
+ add("%PDF-1.4\n%âãÏÓ\n");
+ const obj=(n,body)=>{offsets[n]=length;add(n+" 0 obj\n"+body+"\nendobj\n");};
+ obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+ obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+ obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>");
+ offsets[4]=length;add("4 0 obj\n<< /Type /XObject /Subtype /Image /Width "+canvas.width+" /Height "+canvas.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpeg.length+" >>\nstream\n");add(jpeg);add("\nendstream\nendobj\n");
+ const stream="q\n841.89 0 0 595.28 0 0 cm\n/Im0 Do\nQ\n";obj(5,"<< /Length "+encoder.encode(stream).length+" >>\nstream\n"+stream+"endstream");
+ const xref=length;add("xref\n0 6\n0000000000 65535 f \n");for(let i=1;i<=5;i++)add(String(offsets[i]).padStart(10,"0")+" 00000 n \n");add("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");return new Blob(chunks,{type:"application/pdf"});
+}
+function downloadDiploma(canvas,p){
+ const url=URL.createObjectURL(diplomaPDF(canvas)),a=el("a");a.href=url;a.download="Diploma-Superlector-"+p.alias.replace(/[^\p{L}\p{N}-]+/gu,"-")+".pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
 }
 window.addEventListener("pagehide",closeAudio);
 render();

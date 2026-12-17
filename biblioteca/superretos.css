@@ -26,3 +26,9 @@
 @media(max-width:600px){.phrase-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @page{size:A4 landscape;margin:0}
 @media print{body{background:white!important}body #super-main{max-width:none;padding:0!important;margin:0!important}#super-diploma:not([hidden]){padding:0!important;border:0!important;max-width:none!important;margin:0!important;background:white!important}#super-diploma>*:not(.diploma-art){display:none!important}.diploma-art{width:297mm!important;height:210mm!important;margin:0!important;border-radius:0!important;box-shadow:none!important}}
+.reading-wait{font-size:.92rem;font-weight:700;color:#577468;min-height:1.3em;margin:8px 0}
+.review-guide{max-width:680px;margin:12px auto;padding:12px;background:#fff2d6;border:1px solid #e8c66b;border-radius:12px;color:#664719;font-weight:700;line-height:1.5}
+.review-hint{max-width:680px;margin:8px auto;padding:10px;border-radius:12px;background:#e8f3e7;color:#19543c;font-weight:700}
+.quest-actions button:disabled,.quest-answers button:disabled{opacity:.55;cursor:not-allowed}
+.reading-report{border:1px solid #c8d9ce;border-radius:14px;padding:12px 16px;margin:12px 0 20px;background:#fff;font-size:.95rem;color:#355449}
+.reading-report summary{cursor:pointer;font-weight:800;color:#17443a}.reading-report p{line-height:1.4;margin:8px 0 12px}.report-scroll{overflow:auto;max-width:100%;margin:12px 0}.reading-report table{border-collapse:collapse;min-width:560px;width:100%;font-size:.88rem}.reading-report th,.reading-report td{padding:9px;border-bottom:1px solid #d5e0d6;text-align:center}.reading-report th:first-child,.reading-report td:first-child{text-align:left}.reading-report th{background:#e8f0e9}.reading-report button{font-size:.95rem}

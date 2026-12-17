@@ -12,7 +12,7 @@ const storageKey="zurron-superretos-v1";
 const fresh=()=>({version:1,active:null,profiles:[]});
 let store=fresh(),storageError=false;
 try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved?.version===1&&Array.isArray(saved.profiles))store=saved;}catch{storageError=true;}
-let activeWorld=null,view="overview",utterance=null;
+let activeWorld=null,view="overview",utterance=null,gateTimer=null;
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(store));}catch{storageError=true;}if(storageError){$("storage-warning").hidden=false;$("storage-warning").textContent="Este navegador no permite guardar el pasaporte. No cierres la página o se perderá el progreso.";}}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 function btn(text,fn,cls=""){const b=el("button",cls,text);b.type="button";b.onclick=fn;return b;}
@@ -34,7 +34,7 @@ function getMission(p,r){
  if(!p.missions[r.id])p.missions[r.id]={completed:[],books:{},finalSolved:false,finished:false};
  return p.missions[r.id];
 }
-function bookState(m,bid){if(!m.books[bid])m.books[bid]={page:0,seen:[0],quiz:0,order:null,stage:"read",selected:[]};return m.books[bid];}
+function bookState(m,bid){if(!m.books[bid])m.books[bid]={page:0,seen:[0],readPages:[],quiz:0,order:null,stage:"read",selected:[],records:{}};return m.books[bid];}
 function closeAudio(){if(utterance){utterance=null;window.speechSynthesis?.cancel();}}
 function speak(text,status){
  closeAudio();
@@ -79,15 +79,16 @@ function renderPassport(){
   else{card.append(el("p","","Aventura secreta"),btn("Descubrir reto",()=>openWorld(w.id)));}
   grid.append(card);
  }
- root.append(grid);
+ root.append(grid,progressReport(p));
 }
 function openWorld(id){activeWorld=id;view="overview";closeAudio();const p=current(),r=challengeMap.get(p.assigned[id]);getMission(p,r);save();render();$("quest-panel").focus({preventScroll:true});$("quest-panel").scrollIntoView({block:"start",behavior:"smooth"});}
 function go(v){closeAudio();view=v;renderQuest();$("quest-panel").scrollIntoView({block:"start",behavior:"smooth"});}
 function renderQuest(){
+ stopGate();
  const root=$("quest-panel"),p=current();root.hidden=!p||!activeWorld;root.replaceChildren();if(root.hidden)return;
  root.className="quest-panel";const w=worlds.find(x=>x.id===activeWorld),r=challengeMap.get(p.assigned[w.id]),m=getMission(p,r);
  const top=el("div","quest-top"),h=el("div");h.append(el("p","",w.icon+" "+w.name),el("h2","",r.title));
- top.append(h,btn("Volver al pasaporte",()=>{closeAudio();activeWorld=null;root.hidden=true;$("passport").scrollIntoView({block:"start",behavior:"smooth"});},"secondary"));root.append(top);
+ top.append(h,btn("Volver al pasaporte",()=>{closeAudio();stopGate();activeWorld=null;root.hidden=true;$("passport").scrollIntoView({block:"start",behavior:"smooth"});},"secondary"));root.append(top);
  if(m.finished){renderSuccess(root,w,r);return;}
  if(view==="overview"){overview(root,r,m);return;}
  if(m.completed.length===3){finalChallenge(root,r,m);return;}
@@ -110,55 +111,136 @@ function overview(root,r,m){
  if(m.completed.length===3)root.append(btn("🔑 Resolver el superreto final",()=>go("final")));
  else root.append(el("p","","Consigue las tres pistas para abrir el reto final."));
 }
+// A short reading pause is counted only while the page is visible in the active tab.
+function readingSeconds(text){return Math.max(3,Math.min(15,Math.ceil(words(text).length/2.5)));}
+function stopGate(){if(gateTimer!==null){clearInterval(gateTimer);gateTimer=null;}}
+function readingGate(img,button,status,text,alreadyRead,onComplete){
+ stopGate();if(alreadyRead){button.disabled=false;status.textContent="";return;}
+ button.disabled=true;const required=readingSeconds(text)*1000;let elapsed=0,last=performance.now();
+ function tick(){
+  const now=performance.now(),delta=Math.min(500,Math.max(0,now-last));last=now;
+  const rect=img.getBoundingClientRect();
+  const intersects=rect.bottom>0&&rect.top<window.innerHeight;
+  if(document.visibilityState!=="hidden"&&img.complete&&intersects)elapsed+=delta;
+  if(elapsed>=required){stopGate();button.disabled=false;status.textContent="Puedes continuar cuando hayas terminado de leer.";onComplete?.();return;}
+  const msg="Lee con calma · "+Math.ceil((required-elapsed)/1000)+" s";
+  if(status.textContent!==msg)status.textContent=msg;
+ }
+ status.textContent="Lee con calma · "+readingSeconds(text)+" s";gateTimer=setInterval(tick,250);
+}
+function record(holder,key){
+ if(!holder.records)holder.records={};if(!holder.records[key])holder.records[key]={attempts:0,solved:false,reviews:0,guided:0,review:false};
+ return holder.records[key];
+}
+function attempt(rec,correct){rec.attempts++;if(correct)rec.solved=true;save();}
+function progressReport(p){
+ const d=el("details","reading-report"),summary=el("summary","","Registro lector · para familias y docentes");d.append(summary);
+ const table=el("table"),head=el("thead"),tr=el("tr");
+ for(const title of ["Mundo","A la primera","Intentos","Relecturas","Ayudas guiadas"]){tr.append(el("th","",title));}head.append(tr);table.append(head);
+ const body=el("tbody"),rows=[];
+ for(const w of worlds){
+  const m=p.missions[p.assigned[w.id]],records=[...Object.values(m?.records||{}),...Object.values(m?.books||{}).flatMap(b=>Object.values(b.records||{}))].filter(r=>r.attempts>0);
+  const completed=records.filter(r=>r.solved),first=completed.filter(r=>r.attempts===1).length;
+  const vals=[w.name,first+" / "+completed.length,records.reduce((a,r)=>a+r.attempts,0),records.reduce((a,r)=>a+r.reviews,0),records.reduce((a,r)=>a+r.guided,0)];
+  rows.push(vals);const row=el("tr");for(const v of vals)row.append(el("td","",String(v)));body.append(row);
+ }
+ table.append(body);const scroller=el("div","report-scroll");scroller.append(table);d.append(scroller,el("p","","Solo recoge intentos desde esta actualización. No es una calificación; muestra cómo el lector usa las ayudas y las relecturas."));
+ d.append(btn("Descargar registro CSV",()=>{
+  const csv=[["Lector",p.alias],["Mundo","A la primera","Intentos","Relecturas","Ayudas guiadas"],...rows].map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,m=>"'"+m).replace(/"/g,'""')+'"').join(";")).join("\n");
+  const url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"})),a=el("a");a.href=url;a.download="Registro-Superretos.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+ },"secondary"));return d;
+}
 function reading(root,r,m,b,s){
  const panel=el("div","quest-reading"),heading=el("h3","",b.title),page=el("img","book-image");page.src=b.pages[s.page];page.alt=b.alts?.[s.page]||b.title;
  panel.append(heading,el("p","","Libro "+(m.completed.length+1)+" de 3 · Página "+(s.page+1)+" de "+b.pages.length),page);
+ if(!Array.isArray(s.readPages))s.readPages=(s.seen||[]).filter(i=>i!==s.page); // preserve already visited pages from older passports
  if(!s.seen.includes(s.page)){s.seen.push(s.page);save();}
- const audioStatus=el("p","quest-feedback","");audioStatus.setAttribute("role","status");
+ const audioStatus=el("p","quest-feedback","");audioStatus.setAttribute("role","status");const timeStatus=el("p","reading-wait","");
  const actions=el("div","quest-actions"),back=btn("Anterior",()=>{s.page--;save();go("book");},"secondary");back.disabled=s.page===0;
  const next=btn(s.page===b.pages.length-1?"Preguntas de comprensión":"Siguiente página",()=>{
-   if(s.page===b.pages.length-1){if(s.seen.length!==b.pages.length){audioStatus.textContent="Lee todas las páginas antes de continuar.";return;}s.stage="quiz";}
+   if(!s.readPages.includes(s.page))return;
+   if(s.page===b.pages.length-1){const missing=b.pages.findIndex((_,i)=>!s.readPages.includes(i));if(missing!==-1){s.page=missing;save();go("book");return;}s.stage="quiz";}
    else{s.page++;}save();go("book");
  });
- actions.append(back,btn("🔊 Escuchar página",()=>speak(page.alt,audioStatus),"secondary"),next);panel.append(actions,audioStatus,btn("Ver los tres libros",()=>go("overview"),"secondary"));root.append(panel);
+ actions.append(back,btn("🔊 Escuchar página",()=>speak(page.alt,audioStatus),"secondary"),next);panel.append(timeStatus,actions,audioStatus,btn("Ver los tres libros",()=>go("overview"),"secondary"));root.append(panel);
+ readingGate(page,next,timeStatus,page.alt,s.readPages.includes(s.page),()=>{if(!s.readPages.includes(s.page))s.readPages.push(s.page);save();});
 }
 function questionPanel(root,question,caption){
  const panel=el("div","quest-question");panel.append(el("p","",caption),el("h3","",question));root.append(panel);return panel;
 }
+function reviewPage(b,prompt,answer){
+ const target=words(answer).join(" "),fallback=ACTIVIDADES[b.id].clue[0];let best=fallback,score=0;
+ const terms=new Set(words(prompt).filter(w=>w.length>3)),answerTerms=new Set(words(answer).filter(w=>w.length>2));
+ for(let i=1;i<b.pages.length;i++){const pageWords=words(b.alts[i]);const norm=" "+pageWords.join(" ")+" ";
+  const n=pageWords.filter(w=>terms.has(w)).length+2*pageWords.filter(w=>answerTerms.has(w)).length+(target&&norm.includes(" "+target+" ")?10:0);
+  if(n>score){best=i;score=n;}
+ }return best;
+}
+function reviewScreen(root,b,pageIndex,question,rec,done,hint=""){
+ const panel=questionPanel(root,question,"📖 Volvamos al texto");
+ panel.append(el("p","review-guide",rec.attempts>=2?"Zurronín te ayuda. Lee esta página y busca la parte que responde a la pregunta.":"No pasa nada. Vuelve a leer antes de intentarlo otra vez."));
+ if(hint&&rec.attempts>=3)panel.append(el("p","review-hint",hint));
+ const img=el("img","book-image");img.src=b.pages[pageIndex];img.alt=b.alts[pageIndex];panel.append(img);
+ const timeStatus=el("p","reading-wait",""),audioStatus=el("p","quest-feedback",""),next=btn("He leído. Volver a intentarlo",()=>{rec.reviews++;if(rec.attempts>=2)rec.guided++;done();save();go("book");});
+ const actions=el("div","quest-actions");actions.append(btn("🔊 Escuchar página",()=>speak(img.alt,audioStatus),"secondary"),next);
+ panel.append(timeStatus,actions,audioStatus,readHelp(b),btn("Ver los tres libros",()=>go("overview"),"secondary"));readingGate(img,next,timeStatus,img.alt,false);
+}
 function quiz(root,r,m,b,s){
  const questions=ACTIVIDADES[b.id].questions;
  if(s.quiz>=questions.length){s.stage="clue";save();clue(root,r,m,b,s);return;}
- const [prompt,...options]=questions[s.quiz],panel=questionPanel(root,prompt,"Comprensión · Pregunta "+(s.quiz+1)+" de "+questions.length),feedback=el("p","quest-feedback","");feedback.setAttribute("role","status");
+ const [prompt,...options]=questions[s.quiz],rec=record(s,"q"+s.quiz);
+ if(rec.review){const idx=reviewPage(b,prompt,options[0]);const pageWords=words(b.alts[idx]),key=words(options[0]).find(w=>w.length>=4&&pageWords.includes(w));const hint=key?"Fíjate en esta palabra del texto: "+key.toLocaleUpperCase("es")+".":"Fíjate en lo que dice sobre la pregunta. Puedes consultar el libro completo.";
+  reviewScreen(root,b,idx,prompt,rec,()=>{rec.review=false;s.order=shuffle(options.map((_,i)=>i));},hint);return;}
+ const panel=questionPanel(root,prompt,"Comprensión · Pregunta "+(s.quiz+1)+" de "+questions.length),feedback=el("p","quest-feedback","");feedback.setAttribute("role","status");
  if(!s.order){s.order=shuffle(options.map((_,i)=>i));save();}
  const choices=el("div","quest-answers");
+ const advance=()=>{s.quiz++;s.order=null;if(s.quiz===questions.length)s.stage="clue";save();go("book");};
  for(const i of s.order){const btt=btn(options[i],()=>{
-  if(i===0){btt.classList.add("chosen-correct");choices.querySelectorAll("button").forEach(x=>x.disabled=true);feedback.textContent="¡Correcto!";feedback.classList.remove("error");
-   const next=btn(s.quiz===questions.length-1?"Buscar la pista":"Siguiente pregunta",()=>{s.quiz++;s.order=null;if(s.quiz===questions.length)s.stage="clue";save();go("book");});panel.append(next);
-  }else{btt.classList.add("chosen-error");feedback.textContent="Vuelve a leer y prueba otra vez.";feedback.classList.add("error");}
- });choices.append(btt);}
+  if(rec.solved||rec.review)return;attempt(rec,i===0);
+  if(i===0){btt.classList.add("chosen-correct");choices.querySelectorAll("button").forEach(x=>x.disabled=true);feedback.textContent="¡Correcto!";feedback.classList.remove("error");panel.append(btn(s.quiz===questions.length-1?"Buscar la pista":"Siguiente pregunta",advance));renderPassport();}
+  else{rec.review=true;save();go("book");renderPassport();}
+ });if(rec.solved){btt.disabled=true;if(i===0)btt.classList.add("chosen-correct");}choices.append(btt);}
  panel.append(btn("🔊 Escuchar pregunta",()=>speak(prompt,feedback),"secondary"),choices,feedback,readHelp(b,s),btn("Ver los tres libros",()=>go("overview"),"secondary"));
+ if(rec.solved){feedback.textContent="¡Correcto!";panel.append(btn(s.quiz===questions.length-1?"Buscar la pista":"Siguiente pregunta",advance));}
 }
 function readHelp(b,s){const d=el("details"),sm=el("summary","","Consultar el libro"),img=el("img"),controls=el("div","quest-actions"),position=el("span");let i=0;const back=btn("Anterior",()=>{i--;refresh();},"secondary"),next=btn("Siguiente",()=>{i++;refresh();},"secondary");
  function refresh(){img.src=b.pages[i];img.alt=b.alts[i];position.textContent=(i+1)+" de "+b.pages.length;back.disabled=i===0;next.disabled=i===b.pages.length-1;}refresh();controls.append(back,position,next);d.append(sm,img,controls);return d;}
 const words=t=>String(t||"").toLocaleLowerCase("es").match(/[\p{L}\p{N}]+/gu)||[];
 function clue(root,r,m,b,s){
- const [pageIndex,q,answer]=ACTIVIDADES[b.id].clue,panel=questionPanel(root,q,"🔎 Busca la pista · Libro "+(m.completed.length+1)+" de 3");
+ const [pageIndex,q,answer]=ACTIVIDADES[b.id].clue,rec=record(s,"clue");
+ if(rec.review){reviewScreen(root,b,pageIndex,q,rec,()=>{s.selected=[];rec.review=false;},"La pista empieza por «"+(words(answer)[0]||"")+"».");return;}
+ const panel=questionPanel(root,q,"🔎 Busca la pista · Libro "+(m.completed.length+1)+" de 3");
  panel.append(el("p","","Señala las palabras de la frase que demuestran tu respuesta."));
  const img=el("img","book-image");img.src=b.pages[pageIndex];img.alt=b.alts[pageIndex];panel.append(img);
  const feedback=el("p","quest-feedback","");feedback.setAttribute("role","status");
  const parts=b.alts[pageIndex].match(/\S+/gu)||[],tokens=el("div","clue-tokens");
- parts.forEach((word,i)=>{const t=btn(word,()=>{s.selected=s.selected.includes(i)?s.selected.filter(x=>x!==i):[...s.selected,i];t.setAttribute("aria-pressed",String(s.selected.includes(i)));save();feedback.textContent="";},"secondary");t.setAttribute("aria-pressed",String(s.selected.includes(i)));tokens.append(t);});
- const check=btn("Comprobar pista",()=>{
+ let check;
+ parts.forEach((word,i)=>{const t=btn(word,()=>{s.selected=s.selected.includes(i)?s.selected.filter(x=>x!==i):[...s.selected,i];t.setAttribute("aria-pressed",String(s.selected.includes(i)));check.disabled=s.selected.length===0;save();feedback.textContent="";},"secondary");t.setAttribute("aria-pressed",String(s.selected.includes(i)));tokens.append(t);});
+ check=btn("Comprobar pista",()=>{
+   if(rec.review||rec.solved||!s.selected.length)return;
    const selected=[...s.selected].sort((a,b)=>a-b),contiguous=selected.length>0&&selected.every((v,i)=>!i||v===selected[i-1]+1);
-   if(contiguous&&words(selected.map(i=>parts[i]).join(" ")).join(" ")===words(answer).join(" ")){
+   const correct=contiguous&&words(selected.map(i=>parts[i]).join(" ")).join(" ")===words(answer).join(" ");attempt(rec,correct);
+   if(correct){
      if(!m.completed.includes(b.id))m.completed.push(b.id);s.stage="done";save();renderPassport();
      const reveal=el("div","clue-reveal");reveal.append(el("strong","","¡Pista conseguida!"),el("p","",answer),btn(m.completed.length===3?"Resolver la misión final":"Ver el siguiente libro",()=>go(m.completed.length===3?"final":"overview")));
      tokens.querySelectorAll("button").forEach(x=>x.disabled=true);panel.querySelectorAll(".quest-actions button").forEach(x=>x.disabled=true);feedback.textContent="¡Muy bien!";panel.append(reveal);
-   }else{feedback.textContent="Marca solo las palabras exactas que demuestran tu respuesta.";feedback.classList.add("error");}
- });
+   }else{rec.review=true;s.selected=[];save();go("book");renderPassport();}
+ });check.disabled=!s.selected.length;
  panel.append(tokens,el("div","quest-actions"),feedback);panel.querySelector(".quest-actions").append(btn("🔊 Escuchar pregunta",()=>speak(q,feedback),"secondary"),check,btn("Borrar selección",()=>{s.selected=[];save();go("book");},"secondary"),btn("Ver los tres libros",()=>go("overview"),"secondary"));
 }
 function finalChallenge(root,r,m){
+ const rec=record(m,"final");
+ if(rec.review){
+  const idx=rec.reviewIndex||0,id=r.books[idx],b=bookMap.get(id),[page,q,answer]=ACTIVIDADES[id].clue;
+  const panel=questionPanel(root,r.question,"📖 Relee tus pistas · "+(idx+1)+" de 3");
+  panel.append(el("p","review-guide","Vuelve a leer la pista de «"+b.title+"» antes de resolver el misterio."));
+  if(rec.attempts>=2)panel.append(el("p","review-hint",q));
+  const img=el("img","book-image");img.src=b.pages[page];img.alt=b.alts[page];panel.append(img);
+  const timeStatus=el("p","reading-wait",""),sound=el("p","quest-feedback",""),next=btn(idx===2?"Volver a la misión final":"Releer la siguiente pista",()=>{
+   rec.reviews++;if(rec.attempts>=2)rec.guided++;rec.reviewIndex=idx+1;
+   if(rec.reviewIndex>=3){rec.review=false;rec.reviewIndex=0;m.finalOrder=shuffle([0,1,2]);}save();go("final");renderPassport();
+  });const actions=el("div","quest-actions");actions.append(btn("🔊 Escuchar página",()=>speak(img.alt,sound),"secondary"),next);panel.append(timeStatus,actions,sound,btn("Ver los tres libros",()=>go("overview"),"secondary"));readingGate(img,next,timeStatus,img.alt,false);return;
+ }
  const panel=questionPanel(root,r.question,"🔑 La misión final");
  const evidence=el("div","book-grid");for(const id of r.books){const b=bookMap.get(id),card=el("div","quest-book");let img=el("img");img.src=b.cover||b.pages[0];img.alt=b.title;card.append(img,el("strong","",b.title),el("p","clue-chip",ACTIVIDADES[id].clue[2]),readHelp(b));evidence.append(card);}panel.append(evidence);
  const message=el("p","quest-feedback","");message.setAttribute("role","status");
@@ -167,8 +249,9 @@ function finalChallenge(root,r,m){
  if(!m.finalOrder){m.finalOrder=shuffle([0,1,2]);save();}
  const choices=el("div","quest-answers");
  for(const i of m.finalOrder){const answer=btn(r.answers[i],()=>{
-  if(i===0){m.finalSolved=true;save();go("final");}
-  else{answer.classList.add("chosen-error");message.classList.add("error");message.textContent="Revisa las tres pistas y vuelve a intentarlo.";}
+  if(rec.review||m.finalSolved)return;attempt(rec,i===0);
+  if(i===0){m.finalSolved=true;save();go("final");renderPassport();}
+  else{rec.review=true;rec.reviewIndex=0;save();go("final");renderPassport();}
  });choices.append(answer);}panel.append(choices,message,btn("Revisar los tres libros",()=>go("overview"),"secondary"));
  function oral(){const box=el("div","clue-reveal");box.append(el("strong","","¡Has resuelto el misterio!"),el("p","","Ahora cuenta en voz alta qué aprendiste de los tres libros. Usa: primero, luego, después y al final."),btn("Ya lo he explicado. ¡Descubrir mi palabra!",()=>{m.finished=true;save();render();}));panel.append(box);}
 }
@@ -280,5 +363,5 @@ function diplomaPDF(canvas){
 function downloadDiploma(canvas,p){
  const url=URL.createObjectURL(diplomaPDF(canvas)),a=el("a");a.href=url;a.download="Diploma-Superlector-"+p.alias.replace(/[^\p{L}\p{N}-]+/gu,"-")+".pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
 }
-window.addEventListener("pagehide",closeAudio);
+window.addEventListener("pagehide",()=>{stopGate();closeAudio();});
 render();

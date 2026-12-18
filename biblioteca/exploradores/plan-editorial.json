@@ -76,18 +76,18 @@
     "nivel": 3,
     "orden": 3,
     "titulo": "El día que faltó el agua",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: GR, FR, LL, QU, J, TR y palabras con hiato."
   },
   {
     "linea": "Así vivimos",
     "nivel": 4,
     "orden": 1,
     "titulo": "Un barrio que se cuida",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura autónoma avanzada: grafías completas, diálogo, conectores y vocabulario cívico."
   },
   {
     "linea": "Así vivimos",
@@ -301,9 +301,9 @@
     "nivel": 4,
     "orden": 1,
     "titulo": "El silbo que cruza barrancos",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura autónoma avanzada: grafías completas y vocabulario cultural."
   },
   {
     "linea": "Nuestras costumbres",
@@ -373,9 +373,9 @@
     "nivel": 2,
     "orden": 3,
     "titulo": "El viento mueve las aspas",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: V, LL, C, QU, G y palabra científica con apoyo oral."
   },
   {
     "linea": "Canarias investiga",
@@ -400,9 +400,9 @@
     "nivel": 3,
     "orden": 3,
     "titulo": "Del agua salada al agua dulce",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada con apoyo oral: GR, QU, TR, hiatos y vocabulario científico."
   },
   {
     "linea": "Canarias investiga",
@@ -598,9 +598,9 @@
     "nivel": 3,
     "orden": 1,
     "titulo": "Entre lava y viñas",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: Ñ, LL, CH, GR, TR, H y nombres propios."
   },
   {
     "linea": "De isla en isla",
@@ -625,9 +625,9 @@
     "nivel": 4,
     "orden": 1,
     "titulo": "Ocho islas, un océano",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura autónoma avanzada: grafías completas, nombres geográficos y descripciones."
   },
   {
     "linea": "De isla en isla",

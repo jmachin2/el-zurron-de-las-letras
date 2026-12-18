@@ -14,8 +14,8 @@
 | 2 | Mi amigo tiene miedo | planificado |
 | 3 | El camino al cole | planificado |
 | 3 | Un patio para todos | planificado |
-| 3 | El día que faltó el agua | planificado |
-| 4 | Un barrio que se cuida | planificado |
+| 3 | El día que faltó el agua | publicado |
+| 4 | Un barrio que se cuida | publicado |
 | 4 | La carta de la nueva vecina | planificado |
 | 4 | La asamblea de clase | planificado |
 
@@ -49,7 +49,7 @@
 | 3 | Las manos del alfarero | publicado |
 | 3 | Una lucha con respeto | planificado |
 | 3 | La fiesta de los farolillos | planificado |
-| 4 | El silbo que cruza barrancos | planificado |
+| 4 | El silbo que cruza barrancos | publicado |
 | 4 | La historia del gofio | planificado |
 | 4 | Los caminos de la trashumancia | planificado |
 
@@ -62,10 +62,10 @@
 | 1 | El agua en el vaso | planificado |
 | 2 | El imán de Amina | planificado |
 | 2 | ¿Flota o se hunde? | planificado |
-| 2 | El viento mueve las aspas | planificado |
+| 2 | El viento mueve las aspas | publicado |
 | 3 | Una noche de estrellas | planificado |
 | 3 | La energía del sol | planificado |
-| 3 | Del agua salada al agua dulce | planificado |
+| 3 | Del agua salada al agua dulce | publicado |
 | 4 | La misión del pequeño robot | publicado |
 | 4 | El observatorio de La Palma | publicado |
 | 4 | El laboratorio del océano | planificado |
@@ -97,10 +97,10 @@
 | 2 | Una guagua en Gran Canaria | planificado |
 | 2 | Un día en Corralejo | publicado |
 | 2 | La plaza de La Laguna | planificado |
-| 3 | Entre lava y viñas | planificado |
+| 3 | Entre lava y viñas | publicado |
 | 3 | De barranco en barranco | planificado |
 | 3 | Un paseo por Las Palmas | planificado |
-| 4 | Ocho islas, un océano | planificado |
+| 4 | Ocho islas, un océano | publicado |
 | 4 | La Palma mira al cielo | planificado |
 | 4 | Un viaje de Tenerife a El Hierro | planificado |
 

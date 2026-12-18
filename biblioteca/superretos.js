@@ -40,7 +40,7 @@ function speak(text,status){
  closeAudio();
  try{
   if(!window.speechSynthesis||typeof SpeechSynthesisUtterance!=="function")throw Error();
-  let u=new SpeechSynthesisUtterance(text.replace(/\n+/g," "));u.lang="es-ES";const voice=speechSynthesis.getVoices().find(v=>v.localService&&/^es[-_]/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^es(?:[-_]|$)/i.test(v.lang));if(voice)u.voice=voice;u.rate=.75;utterance=u;
+  const voice=ZurronVoice.choose();if(!voice)throw Error();let u=ZurronVoice.utterance(text.replace(/\n+/g," "),.85,voice);utterance=u;
   if(status)status.textContent="Escuchando…";u.onend=()=>{if(utterance===u){utterance=null;if(status)status.textContent="";}};u.onerror=()=>{if(utterance===u){utterance=null;if(status)status.textContent="No hay audio disponible. Puedes leer el texto.";}};speechSynthesis.speak(u);
  }catch{if(status)status.textContent="No hay audio disponible. Puedes leer el texto.";}
 }

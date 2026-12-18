@@ -365,12 +365,14 @@ function updateAudio() {
 function readAudioPage() {
   const pagePath = currentAudioPage();
   if (!pagePath || pagePath !== location.hash) return;
+  stopActivityAudio();
   cancelAudio();
-  const voice = speech?.getVoices().find(item => item.localService && /^es(?:-|$)/i.test(item.lang));
+  ZurronVoice.refresh();
+  const voice = ZurronVoice.choose();
   const status = get("audio-status");
   const toggle = get("audio-toggle");
   if (!voice || typeof SpeechSynthesisUtterance !== "function") {
-    status.textContent = "No hay una voz local en español disponible.";
+    status.textContent = "No hay una voz en español disponible en este dispositivo. Prueba otro navegador o activa una voz en español.";
     toggle.textContent = "Escuchar el libro";
     return;
   }
@@ -404,13 +406,21 @@ function readAudioPage() {
     finishPage();
     return;
   }
-  const message = new SpeechSynthesisUtterance(text);
-  message.voice = voice;
-  message.lang = voice.lang;
-  message.rate = rate;
-  message.onend = finishPage;
-  message.onerror = audioError;
-  try { speech.speak(message); } catch { audioError(); }
+  function speakPage(selectedVoice, retried = false) {
+    const message = ZurronVoice.utterance(text, rate, selectedVoice);
+    message.onend = finishPage;
+    const onError = () => {
+      if (version !== audioVersion || location.hash !== pagePath) return;
+      const fallback = !retried && ZurronVoice.choose([ZurronVoice.id(selectedVoice)], true);
+      if (fallback) {
+        status.textContent = "La voz elegida no está disponible. Usando una voz de este dispositivo.";
+        speakPage(fallback, true);
+      } else audioError();
+    };
+    message.onerror = onError;
+    try { speech.speak(message); } catch { onError(); }
+  }
+  speakPage(voice);
 }
 get("audio-toggle").onclick = () => {
   if (!audioPlaying) {
@@ -424,6 +434,7 @@ get("audio-toggle").onclick = () => {
 };
 get("audio-repeat").onclick = readAudioPage;
 get("audio-rate").onchange = () => { if (audioPlaying && !audioPaused) readAudioPage(); };
+get("audio-voice").onchange = () => { ZurronVoice.pick(get("audio-voice").value); if (audioPlaying && !audioPaused) readAudioPage(); };
 window.addEventListener("pagehide", cancelAudio);
 route();
 

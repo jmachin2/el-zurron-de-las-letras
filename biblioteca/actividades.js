@@ -1,5 +1,5 @@
 "use strict";
-// Shared, local voice and activity state for each available reading.
+// Shared voice preference and activity state for each available reading.
 const activityStates = new Map();
 const activityNames={read:"Leer",quiz:"Preguntas",clue:"Busca la pista",order:"Ordenar",phonology:"Sonidos",dictation:"Dictado",vocabulary:"Vocabulario"};
 const activitySteps=["quiz","clue","order","phonology","dictation","vocabulary"];
@@ -14,12 +14,16 @@ function pronounce(value,status,onComplete){
  if(!synth||typeof SpeechSynthesisUtterance!=="function"){if(status)status.textContent="No hay audio disponible. Pide ayuda a un adulto.";return false;}
  try{
   stopActivityAudio();if(typeof cancelAudio==="function")cancelAudio();
-  const voice=synth.getVoices().find(v=>v.localService&&/^es[-_]/i.test(v.lang))||synth.getVoices().find(v=>/^es(?:[-_]|$)/i.test(v.lang));
-  const utterance=new SpeechSynthesisUtterance(value);utterance.lang=voice?.lang||"es-ES";if(voice)utterance.voice=voice;utterance.rate=.75;
-  activityUtterance=utterance;
-  utterance.onend=()=>{if(activityUtterance===utterance){activityUtterance=null;if(status)status.textContent="";if(onComplete)onComplete();}};
-  utterance.onerror=()=>{if(activityUtterance===utterance){activityUtterance=null;if(status)status.textContent="No se pudo reproducir. Prueba otra vez o pide ayuda a un adulto.";}};
-  if(status) status.textContent="Escuchando…";synth.speak(utterance);return true;
+  const voice=ZurronVoice.choose();
+  if(!voice){if(status)status.textContent="No hay una voz en español disponible en este dispositivo.";return false;}
+  function speak(selected,retried=false){
+   const utterance=ZurronVoice.utterance(value,.85,selected);
+   activityUtterance=utterance;
+   utterance.onend=()=>{if(activityUtterance===utterance){activityUtterance=null;if(status)status.textContent="";if(onComplete)onComplete();}};
+   utterance.onerror=()=>{if(activityUtterance!==utterance)return;const fallback=!retried&&ZurronVoice.choose([ZurronVoice.id(selected)],true);if(fallback){speak(fallback,true);return;}activityUtterance=null;if(status)status.textContent="No se pudo reproducir. Prueba otra vez o pide ayuda a un adulto.";};
+   if(status)status.textContent="Escuchando…";synth.speak(utterance);
+  }
+  speak(voice);return true;
  }catch{if(status)status.textContent="No se pudo reproducir. Pide ayuda a un adulto.";return false;}
 }
 function activityButton(label,action,style="secondary"){

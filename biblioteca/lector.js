@@ -115,10 +115,15 @@ function renderShelf() {
   if (themes) groups.push(themes);
   shelf.replaceChildren(...groups);
 }
+function resumeReadingIndex(item) {
+  const saved=progress[item.id]||{};
+  if(saved.readFinished||saved.finished)return 0;
+  return Math.max(0,Math.min(saved.lastReadIndex ?? (saved.index >= item.pages.length ? Math.max(0,...(saved.visitedPages||[])) : saved.index) ?? 0,item.pages.length-1));
+}
 function renderCard(item) {
   const saved = progress[item.id];
   const card = element("a", "card");
-  card.href = path(item.id, saved?.finished ? 0 : saved?.index || 0);
+  card.href = path(item.id, resumeReadingIndex(item));
   const cover = element("div", "cover");
   const img = element("img");
   img.src = item.cover || item.pages[0];
@@ -128,7 +133,7 @@ function renderCard(item) {
   if (item.letter && categoryFor(item.letter) === "letters") cover.append(element("b", "", item.letter));
   const info = element("div", "info");
   info.append(element("h4", "", item.title),
-    element("small", "", (saved?.checks && activitySteps.every(k=>saved.checks[k])) ? "6 de 6 actividades" : saved?.checks && Object.values(saved.checks).some(Boolean) ? activitySteps.filter(k=>saved.checks[k]).length+" de 6 actividades" : saved?.finished ? "Lectura terminada · nuevas actividades" : saved?.index >= item.pages.length ? "Continuar el juego" : saved?.index ? "Continuar · pág. " + (saved.index + 1) : (item.pilot ? "Prueba · " : "") + item.pages.length + (item.pages.length === 1 ? " página" : " páginas")));
+    element("small", "", (saved?.checks && activitySteps.every(k=>saved.checks[k])) ? "6 de 6 actividades" : saved?.checks && Object.values(saved.checks).some(Boolean) ? activitySteps.filter(k=>saved.checks[k]).length+" de 6 actividades" : saved?.finished ? "Lectura terminada · nuevas actividades" : saved?.index >= item.pages.length ? "Volver al libro" : saved?.index ? "Continuar · pág. " + (resumeReadingIndex(item) + 1) : (item.pilot ? "Prueba · " : "") + item.pages.length + (item.pages.length === 1 ? " página" : " páginas")));
   if(item.theme){const levelNote=element("small", "", item.theme + " · " + item.readingSupport);levelNote.title=item.graphemes || "";info.append(levelNote); }
   card.append(cover, info);
   return card;
@@ -139,7 +144,10 @@ function showPage() {
   stopActivityAudio();
   stage.hidden=!reading;get("page-controls").hidden=!reading;get("zoom").hidden=!reading;get("progress").hidden=!reading;
   get("activity-title").hidden=true;get("jump-activity").hidden=true;get("jump-sequence").hidden=true;
-  const sections=get("r-sections");sections.hidden=false;get("find-clue").hidden=false;
+  const sections=get("r-sections");sections.hidden=reading;get("find-clue").hidden=reading;
+  if(reading) setFullscreen(true); else exitFullscreen();
+  fullscreen.hidden=!reading;
+  get("number").hidden=!reading;
   for(const button of sections.querySelectorAll("button")) {
    if(button.dataset.section===current)button.setAttribute("aria-current","step");
    else button.removeAttribute("aria-current");
@@ -152,12 +160,12 @@ function showPage() {
   get("number").value=String(index);
   get("prev").disabled=index===0;get("next").disabled=false;
   get("end").hidden=true;
-  get("next").textContent=index===book.pages.length-1?"Preguntas de comprensión":"Siguiente";
+  get("next").textContent=index===book.pages.length-1?"Ir a actividades":"Siguiente";
   get("progress").max=book.pages.length;get("progress").value=Math.min(index+1,book.pages.length);
   const old=progress[book.id]||{},visited=new Set(old.visitedPages||[]);
   if(reading)visited.add(index);
-  progress[book.id]={...old,index,time:Date.now(),visitedPages:[...visited],readFinished:Boolean(old.readFinished||old.finished||visited.size>=book.pages.length)};
-  updateChecks(book);saveProgress();
+  progress[book.id]={...old,index,...(reading?{lastReadIndex:index}:{}),time:Date.now(),visitedPages:[...visited],readFinished:Boolean(old.readFinished||old.finished||visited.size>=book.pages.length)};
+  updateChecks(book);get("activity-checks").hidden=reading;saveProgress();
   if(book.pages[index+1])new Image().src=book.pages[index+1];
 }
 function route() {
@@ -179,7 +187,7 @@ function route() {
   if (!book) {
     stopActivityAudio();get("extra-activity").hidden=true;get("activity-checks").hidden=true;
     updateAudio();
-    if (reader.classList.contains("fullscreen-reader")) exitFullscreen();
+    exitFullscreen();
     sequencePanel.hidden = true;
     quiz.hidden = true;
     const preview = get("sequence-preview");
@@ -195,9 +203,8 @@ function route() {
   index = Math.max(0, Math.min((Number.parseInt(position, 10) || 1) - 1, lengthOf(book) - 1));
   if (changed) {
     get("book-title").textContent = book.title;
-    get("number").replaceChildren(...Array.from({length: lengthOf(book)}, (_, i) => {
-      const option = element("option", "", i >= book.pages.length ?
-        activityNames[sectionAt(book,i)] : (i + 1) + " de " + book.pages.length);
+    get("number").replaceChildren(...Array.from({length: book.pages.length}, (_, i) => {
+      const option = element("option", "", (i + 1) + " de " + book.pages.length);
       option.value = i;
       return option;
     }));
@@ -258,7 +265,7 @@ shelf.addEventListener("click", event => {
   event.preventDefault();
   location.hash = card.hash;
   route();
-  if (book && !reader.classList.contains("fullscreen-reader")) fullscreen.click();
+  if (book && index < book.pages.length) requestReadingFullscreen();
 });
 
 
@@ -267,44 +274,44 @@ get("r-sections").addEventListener("click", event => {
   if (!book || !event.target.matches("button[data-section]")) return;
   const section = event.target.dataset.section;
   if(section==="clue")return;
-  if(section==="read"&&index<book.pages.length)return;
+  if(section==="read"){
+    if(index<book.pages.length)return;
+    const target=resumeReadingIndex(book);
+    move(target);route();requestReadingFullscreen();return;
+  }
   move(sectionIndex(book,section));
 });
 get("jump-sequence").onclick = () => move(sequenceIndex(book));
 get("jump-activity").onclick = event => move(Number(event.target.dataset.target));
 get("prev").onclick = () => move(index - 1);
-get("next").onclick = () => move(index + 1);
+get("next").onclick = () => index === book.pages.length-1 ? closeReading() : move(index + 1);
 get("number").onchange = event => move(Number(event.target.value));
 function setFullscreen(active) {
   reader.classList.toggle("fullscreen-reader", active);
-  fullscreen.setAttribute("aria-pressed", String(active));
-  fullscreen.textContent = active ? "Salir de pantalla completa" : "Pantalla completa";
+  fullscreen.setAttribute("aria-label", "Cerrar modo lectura y mostrar actividades");
 }
-
 function exitFullscreen() {
   setFullscreen(false);
   if (document.fullscreenElement === reader) document.exitFullscreen().catch(() => {});
 }
-
-fullscreen.onclick = async () => {
-  if (reader.classList.contains("fullscreen-reader")) {
-    exitFullscreen();
-    return;
+function closeReading() {
+  if(!book || index>=book.pages.length)return;
+  // The reading position is kept separately from the activity route.
+  move(sectionIndex(book,"quiz"));
+  route();
+  window.scrollTo(0,0);
+}
+function requestReadingFullscreen() {
+  if (document.fullscreenEnabled && reader.requestFullscreen && !document.fullscreenElement) {
+    reader.requestFullscreen().then(() => {
+      if(!book || index>=book.pages.length)exitFullscreen();
+    }).catch(() => {}); // The fixed viewport reader works without browser fullscreen.
   }
-  setFullscreen(true);
-  if (document.fullscreenEnabled && reader.requestFullscreen) {
-    try { await reader.requestFullscreen(); }
-    catch { /* Keep the viewport-sized reader in embedded browsers. */ }
-    if (!reader.classList.contains("fullscreen-reader") && document.fullscreenElement === reader) {
-      exitFullscreen();
-    }
-  }
-};
-
+}
+fullscreen.onclick = closeReading;
 document.addEventListener("fullscreenchange", () => {
   if (document.fullscreenElement === reader) return;
-  setFullscreen(false);
-  if (!reader.hidden) fullscreen.focus({preventScroll:true});
+  if (reader.classList.contains("fullscreen-reader") && book && index<book.pages.length) closeReading();
 });
 
 get("zoom").onclick = event => {
@@ -318,21 +325,20 @@ window.addEventListener("hashchange", route);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && reader.classList.contains("fullscreen-reader") &&
       !document.fullscreenElement && !get("sequence-preview").open && !get("clue-dialog").open) {
-    exitFullscreen();
-    fullscreen.focus({preventScroll:true});
+    closeReading();
     return;
   }
   if (!book || index >= book.pages.length || event.altKey || event.ctrlKey || event.metaKey || event.target.matches("select,input,textarea")) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
-    move(index + (event.key === "ArrowRight" ? 1 : -1));
+    const target=index+(event.key==="ArrowRight"?1:-1);if(target>=0&&target<book.pages.length)move(target);
   }
 });
 stage.addEventListener("touchstart", event => { touchX = event.changedTouches[0].clientX; touchY = event.changedTouches[0].clientY; }, {passive:true});
 stage.addEventListener("touchend", event => {
   const dx = event.changedTouches[0].clientX - touchX;
   const dy = event.changedTouches[0].clientY - touchY;
-  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) move(index + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5 && book && index<book.pages.length) {const target=index+(dx<0?1:-1);if(target>=0&&target<book.pages.length)move(target);}
 }, {passive:true});
 const speech = window.speechSynthesis;
 let audioPlaying = false;

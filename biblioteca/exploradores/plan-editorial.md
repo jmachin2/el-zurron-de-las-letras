@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | La nota de Mila | publicado |
 | 1 | Nira va en guagua | publicado |
-| 1 | El pan de la merienda | planificado |
+| 1 | El pan de la merienda | publicado |
 | 2 | Un recreo diferente | publicado |
 | 2 | La lista de la compra | planificado |
 | 2 | Mi amigo tiene miedo | planificado |
@@ -24,7 +24,7 @@
 | Nivel | Título | Estado |
 |---|---|---|
 | 1 | Dani y el mar | publicado |
-| 1 | La palmera de Ana | planificado |
+| 1 | La palmera de Ana | publicado |
 | 1 | El sol en la ladera | planificado |
 | 2 | ¿De quién es esta huella? | publicado |
 | 2 | Un lagarto al sol | planificado |
@@ -41,7 +41,7 @@
 | Nivel | Título | Estado |
 |---|---|---|
 | 1 | Lina y el tambor | publicado |
-| 1 | La papa y el plato | planificado |
+| 1 | La papa y el plato | publicado |
 | 1 | El timple de papá | planificado |
 | 2 | Gofio para merendar | publicado |
 | 2 | Un juego de la abuela | planificado |
@@ -79,9 +79,9 @@
 | 1 | El timple de Totoyo | planificado |
 | 2 | La voz de Valentina | publicado |
 | 2 | Blas y los imanes | planificado |
-| 2 | La biblioteca de María Rosa | planificado |
+| 2 | La biblioteca de María Rosa | publicado |
 | 3 | Mercedes y las palabras que viajan | publicado |
-| 3 | Agustín y las máquinas | planificado |
+| 3 | Agustín y las máquinas | publicado |
 | 3 | La cámara de una cineasta | planificado |
 | 4 | Pedro y el Parlamento de Canarias | publicado |
 | 4 | Una mujer en la ciencia canaria | planificado |

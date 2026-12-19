@@ -22,9 +22,9 @@
     "nivel": 1,
     "orden": 3,
     "titulo": "El pan de la merienda",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Decodificable hasta R/RR: vocales, M, P, L, S, T, D, N, R."
   },
   {
     "linea": "Así vivimos",
@@ -121,9 +121,9 @@
     "nivel": 1,
     "orden": 2,
     "titulo": "La palmera de Ana",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Decodificable hasta R/RR: vocales, M, P, L, N, S, T, D, R."
   },
   {
     "linea": "Descubrimos nuestra tierra",
@@ -229,9 +229,9 @@
     "nivel": 1,
     "orden": 2,
     "titulo": "La papa y el plato",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: apoyo en B, V, C, PL, PR y diptongos; palabra canaria «papa»."
   },
   {
     "linea": "Nuestras costumbres",
@@ -338,8 +338,8 @@
     "orden": 2,
     "titulo": "Una semilla en una maceta",
     "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "paginas": 8,
+    "grafemas": "Lectura acompañada inicial: apoyo en LL, G/R, CE, BR y PL."
   },
   {
     "linea": "Canarias investiga",
@@ -446,8 +446,8 @@
     "orden": 2,
     "titulo": "La sonrisa de Josefina",
     "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: apoyo en J, F, C, B, CR, TR y palabras con hiato."
   },
   {
     "linea": "Nuestra gente",
@@ -455,8 +455,8 @@
     "orden": 3,
     "titulo": "El timple de Totoyo",
     "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: apoyo en Y, CA, PL, Ñ, TR y diptongos."
   },
   {
     "linea": "Nuestra gente",
@@ -481,9 +481,9 @@
     "nivel": 2,
     "orden": 3,
     "titulo": "La biblioteca de María Rosa",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: B, C, H, J, GU, TR, CL, BR y nombres propios."
   },
   {
     "linea": "Nuestra gente",
@@ -499,9 +499,9 @@
     "nivel": 3,
     "orden": 2,
     "titulo": "Agustín y las máquinas",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: QU, GU, J, H, GR, TR, BR, diptongos y vocabulario histórico y científico."
   },
   {
     "linea": "Nuestra gente",

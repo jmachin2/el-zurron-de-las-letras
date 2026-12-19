@@ -50,7 +50,7 @@
 | 3 | Una lucha con respeto | publicado |
 | 3 | La fiesta de los farolillos | planificado |
 | 4 | El silbo que cruza barrancos | publicado |
-| 4 | La historia del gofio | planificado |
+| 4 | La historia del gofio | publicado |
 | 4 | Los caminos de la trashumancia | planificado |
 
 ## Canarias investiga

@@ -49,9 +49,9 @@
     "nivel": 2,
     "orden": 3,
     "titulo": "Mi amigo tiene miedo",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: C/QU, D, G, H, J; diptongos y vocabulario de emociones."
   },
   {
     "linea": "Así vivimos",
@@ -184,9 +184,9 @@
     "nivel": 3,
     "orden": 3,
     "titulo": "El viaje de una tortuga",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: vocabulario de ciencias, C/QU, G/GU, Z, TR, PL y palabras polisílabas."
   },
   {
     "linea": "Descubrimos nuestra tierra",
@@ -211,9 +211,9 @@
     "nivel": 4,
     "orden": 3,
     "titulo": "Una isla sin residuos",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: textos explicativos, vocabulario ambiental, grupos consonánticos, diptongos y palabras polisílabas."
   },
   {
     "linea": "Nuestras costumbres",
@@ -346,9 +346,9 @@
     "nivel": 1,
     "orden": 3,
     "titulo": "El agua en el vaso",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: V, GU, R, T y diptongos; oraciones breves y vocabulario cotidiano."
   },
   {
     "linea": "Canarias investiga",

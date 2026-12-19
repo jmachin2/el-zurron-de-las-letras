@@ -11,7 +11,7 @@
 | 1 | El pan de la merienda | publicado |
 | 2 | Un recreo diferente | publicado |
 | 2 | La lista de la compra | publicado |
-| 2 | Mi amigo tiene miedo | planificado |
+| 2 | Mi amigo tiene miedo | publicado |
 | 3 | El camino al cole | planificado |
 | 3 | Un patio para todos | planificado |
 | 3 | El día que faltó el agua | publicado |
@@ -31,10 +31,10 @@
 | 2 | La playa de las conchas | planificado |
 | 3 | De oruga a mariposa | publicado |
 | 3 | Un bosque que bebe niebla | publicado |
-| 3 | El viaje de una tortuga | planificado |
+| 3 | El viaje de una tortuga | publicado |
 | 4 | Cuando despierta un volcán | publicado |
 | 4 | La vida bajo el mar canario | publicado |
-| 4 | Una isla sin residuos | planificado |
+| 4 | Una isla sin residuos | publicado |
 
 ## Nuestras costumbres
 
@@ -59,7 +59,7 @@
 |---|---|---|
 | 1 | El sol y la sombra | publicado |
 | 1 | Una semilla en una maceta | publicado |
-| 1 | El agua en el vaso | planificado |
+| 1 | El agua en el vaso | publicado |
 | 2 | El imán de Amina | planificado |
 | 2 | ¿Flota o se hunde? | planificado |
 | 2 | El viento mueve las aspas | publicado |

@@ -607,9 +607,9 @@
     "nivel": 3,
     "orden": 2,
     "titulo": "De barranco en barranco",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: RR, QU, GU, CH, GR, TR, diptongos y vocabulario geográfico."
   },
   {
     "linea": "De isla en isla",
@@ -643,8 +643,8 @@
     "nivel": 4,
     "orden": 3,
     "titulo": "Un viaje de Tenerife a El Hierro",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: CH, LL, QU, GU, GR, TR, FR, nombres propios y vocabulario de viajes."
   }
 ]

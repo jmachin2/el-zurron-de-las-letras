@@ -98,8 +98,8 @@
 | 2 | Un día en Corralejo | publicado |
 | 2 | La plaza de La Laguna | publicado |
 | 3 | Entre lava y viñas | publicado |
-| 3 | De barranco en barranco | planificado |
+| 3 | De barranco en barranco | publicado |
 | 3 | Un paseo por Las Palmas | planificado |
 | 4 | Ocho islas, un océano | publicado |
 | 4 | La Palma mira al cielo | planificado |
-| 4 | Un viaje de Tenerife a El Hierro | planificado |
+| 4 | Un viaje de Tenerife a El Hierro | publicado |

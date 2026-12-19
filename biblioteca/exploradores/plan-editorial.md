@@ -78,7 +78,7 @@
 | 1 | La sonrisa de Josefina | publicado |
 | 1 | El timple de Totoyo | publicado |
 | 2 | La voz de Valentina | publicado |
-| 2 | Blas y los imanes | planificado |
+| 2 | Blas y los imanes | publicado |
 | 2 | La biblioteca de María Rosa | publicado |
 | 3 | Mercedes y las palabras que viajan | publicado |
 | 3 | Agustín y las máquinas | publicado |

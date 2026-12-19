@@ -337,7 +337,7 @@
     "nivel": 1,
     "orden": 2,
     "titulo": "Una semilla en una maceta",
-    "estado": "planificado",
+    "estado": "publicado",
     "paginas": 8,
     "grafemas": "Lectura acompañada inicial: apoyo en LL, G/R, CE, BR y PL."
   },
@@ -445,7 +445,7 @@
     "nivel": 1,
     "orden": 2,
     "titulo": "La sonrisa de Josefina",
-    "estado": "planificado",
+    "estado": "publicado",
     "paginas": 8,
     "grafemas": "Lectura acompañada: apoyo en J, F, C, B, CR, TR y palabras con hiato."
   },
@@ -454,7 +454,7 @@
     "nivel": 1,
     "orden": 3,
     "titulo": "El timple de Totoyo",
-    "estado": "planificado",
+    "estado": "publicado",
     "paginas": 8,
     "grafemas": "Lectura acompañada: apoyo en Y, CA, PL, Ñ, TR y diptongos."
   },

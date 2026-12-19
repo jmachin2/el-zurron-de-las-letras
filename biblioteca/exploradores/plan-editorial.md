@@ -58,7 +58,7 @@
 | Nivel | Título | Estado |
 |---|---|---|
 | 1 | El sol y la sombra | publicado |
-| 1 | Una semilla en una maceta | planificado |
+| 1 | Una semilla en una maceta | publicado |
 | 1 | El agua en el vaso | planificado |
 | 2 | El imán de Amina | planificado |
 | 2 | ¿Flota o se hunde? | planificado |
@@ -75,8 +75,8 @@
 | Nivel | Título | Estado |
 |---|---|---|
 | 1 | César pinta su isla | publicado |
-| 1 | La sonrisa de Josefina | planificado |
-| 1 | El timple de Totoyo | planificado |
+| 1 | La sonrisa de Josefina | publicado |
+| 1 | El timple de Totoyo | publicado |
 | 2 | La voz de Valentina | publicado |
 | 2 | Blas y los imanes | planificado |
 | 2 | La biblioteca de María Rosa | publicado |

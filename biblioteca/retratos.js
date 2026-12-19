@@ -1,0 +1,2 @@
+// Published documentary sources are visible only on the biographical back page.
+(()=>{const row=document.getElementById('portrait-source'),link=document.getElementById('portrait-link');if(!row||!link)return;const update=()=>{const [id,n]=location.hash.slice(1).split('/');const b=BOOKS.find(b=>b.id===id);const show=Boolean(b?.portraitSource&&Number(n)===b.pages.length);row.hidden=!show;if(show){link.href=b.portraitSource;link.textContent=b.portraitSourceLabel;}else link.removeAttribute('href');};window.addEventListener('hashchange',update);update();})();

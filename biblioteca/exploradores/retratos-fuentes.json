@@ -1,0 +1,109 @@
+{
+  "cesar": {
+    "nombre": "César Manrique",
+    "isla": "Lanzarote · 1919–1992",
+    "bio": "César pinta. César ama su isla y su mar.",
+    "foto": "cesar.png",
+    "tipo": "Retrato ilustrado de CanariWiki",
+    "credito": "Gobierno de Canarias · CanariWiki · CC BY-NC-SA 4.0",
+    "url": "https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=C%C3%A9sar_Manrique",
+    "licencia": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "extra": "https://memoriadelanzarote.com/item/12100-cesar-manrique"
+  },
+  "josefina": {
+    "nombre": "Josefina de la Torre",
+    "isla": "Gran Canaria · 1907–2002",
+    "bio": "Josefina escribe, canta y actúa. Es una gran artista de nuestras islas.",
+    "foto": "josefina.jpg",
+    "tipo": "Fotografía de 1930",
+    "credito": "Autor desconocido · BVPB / Hispana · CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Josefina_de_la_Torre_Millares.jpg",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "totoyo": {
+    "nombre": "Totoyo Millares",
+    "isla": "Gran Canaria · 1935–2022",
+    "bio": "Totoyo toca el timple. Enseña música a mucha gente.",
+    "tipo": "Consulta una fotografía real",
+    "credito": "RTVC · Fotografía del músico",
+    "url": "https://rtvc.es/homenaje-a-totoyo-millares-este-viernes/"
+  },
+  "valentina": {
+    "nombre": "Valentina la de Sabinosa",
+    "isla": "El Hierro · cantante y folclorista",
+    "bio": "Valentina cantaba y tocaba el tambor. Gracias a ella conocemos canciones de El Hierro.",
+    "tipo": "Consulta una fotografía de archivo",
+    "credito": "Revista Binter · Retrato de Valentina",
+    "url": "https://revistabinter.com/revista/NT235.pdf#page=42"
+  },
+  "blas": {
+    "nombre": "Blas Cabrera Felipe",
+    "isla": "Lanzarote · 1878–1945",
+    "bio": "Blas investigó los imanes y el magnetismo. Fue un gran científico canario.",
+    "foto": "blas.jpg",
+    "tipo": "Fotografía de 1927",
+    "credito": "Autor desconocido · AIP / Emilio Segrè Visual Archives · Dominio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Blas_Cabrera_-_1927.jpg",
+    "licencia": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "mariarosa": {
+    "nombre": "María Rosa Alonso",
+    "isla": "Tenerife · 1909–2011",
+    "bio": "María Rosa fue escritora y profesora. Estudió los libros y la historia de Canarias.",
+    "foto": "mariarosa.png",
+    "tipo": "Retrato ilustrado de CanariWiki",
+    "credito": "Gobierno de Canarias · CanariWiki · CC BY-NC-SA 4.0",
+    "url": "https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Mar%C3%ADa_Rosa_Alonso",
+    "licencia": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "extra": "https://www.museosdetenerife.org/cedocam-centro-de-documentacion-de-canarias-y-america/wp-content/uploads/sites/5/2021/06/Monografico_Maria_Rosa_Alonso.pdf"
+  },
+  "mercedes": {
+    "nombre": "Mercedes Pinto",
+    "isla": "Tenerife · fallecida en 1976",
+    "bio": "Mercedes escribió libros y obras de teatro. Viajó a otros países y defendió la igualdad con sus palabras.",
+    "foto": "mercedes.jpg",
+    "tipo": "Mural homenaje en Las Palmas de Gran Canaria",
+    "credito": "Fotografía de Beta15 · Wikimedia Commons · CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mercedes_Pinto.jpg",
+    "licencia": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "extra": "https://museosdetenerife.b-cdn.net/muna-museo-de-naturaleza-y-arqueologia/wp-content/uploads/sites/2/2025/10/Monografico_Mercedes_Pinto.pdf"
+  },
+  "agustin": {
+    "nombre": "Agustín de Betancourt",
+    "isla": "Tenerife · 1758–1824",
+    "bio": "Agustín fue ingeniero. Ideó máquinas y buscó soluciones para hacer más fácil el trabajo de las personas. Trabajó también fuera de España.",
+    "foto": "agustin.jpg",
+    "tipo": "Retrato de principios del siglo XIX",
+    "credito": "Autor desconocido · Museo de San Isaac, San Petersburgo · Dominio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Augustin_de_Betancourt_in_Russian_attire,_1810s.jpg",
+    "licencia": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "cineasta": {
+    "nombre": "Mercedes Afonso",
+    "isla": "La Palma · 1971",
+    "bio": "Mercedes es directora, guionista y productora de cine. Con sus películas cuenta historias y muestra distintas formas de mirar el mundo.",
+    "tipo": "Consulta su fotografía real",
+    "credito": "Escuela de Cine Séptima Ars · Ficha de la directora",
+    "url": "https://www.septima-ars.com/alumno/mercedes-afonso/"
+  },
+  "pedro": {
+    "nombre": "Pedro Guerra Cabrera",
+    "isla": "Tenerife · 1937–1991",
+    "bio": "Pedro fue el primer presidente del Parlamento de Canarias. El 30 de mayo de 1983 presidió su primera sesión. Por eso celebramos el Día de Canarias en esa fecha.",
+    "foto": "pedro.jpg",
+    "tipo": "Retrato al óleo de 1987",
+    "credito": "Teodoro Ríos · Parlamento de Canarias · Reproducción con cita de fuente",
+    "url": "https://www.parcan.es/galeria/detalle_foto.py?ID_FOTO=1251",
+    "licencia": "https://www.parcan.es/aviso/"
+  },
+  "julia": {
+    "nombre": "Julia de León Cruz",
+    "isla": "Tenerife · Astrofísica",
+    "bio": "Julia estudia los asteroides desde Canarias. Participa en proyectos científicos internacionales que ayudan a conocer de qué están hechos estos cuerpos del sistema solar.",
+    "foto": "julia.jpg",
+    "tipo": "Fotografía de una conferencia en 2019",
+    "credito": "Alejandra Rueda / IAC · Uso ilustrativo sin ánimo de lucro",
+    "url": "https://www.iac.es/es/divulgacion/galeria-multimedia/elemento-multimedia/julia-de-leon-investigadora-del-iac",
+    "licencia": "https://www.iac.es/es/aviso-legal"
+  }
+}

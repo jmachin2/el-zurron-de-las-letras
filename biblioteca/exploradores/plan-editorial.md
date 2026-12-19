@@ -10,7 +10,7 @@
 | 1 | Nira va en guagua | publicado |
 | 1 | El pan de la merienda | publicado |
 | 2 | Un recreo diferente | publicado |
-| 2 | La lista de la compra | planificado |
+| 2 | La lista de la compra | publicado |
 | 2 | Mi amigo tiene miedo | planificado |
 | 3 | El camino al cole | planificado |
 | 3 | Un patio para todos | planificado |
@@ -33,7 +33,7 @@
 | 3 | Un bosque que bebe niebla | publicado |
 | 3 | El viaje de una tortuga | planificado |
 | 4 | Cuando despierta un volcán | publicado |
-| 4 | La vida bajo el mar canario | planificado |
+| 4 | La vida bajo el mar canario | publicado |
 | 4 | Una isla sin residuos | planificado |
 
 ## Nuestras costumbres
@@ -47,7 +47,7 @@
 | 2 | Un juego de la abuela | planificado |
 | 2 | El día de la romería | planificado |
 | 3 | Las manos del alfarero | publicado |
-| 3 | Una lucha con respeto | planificado |
+| 3 | Una lucha con respeto | publicado |
 | 3 | La fiesta de los farolillos | planificado |
 | 4 | El silbo que cruza barrancos | publicado |
 | 4 | La historia del gofio | planificado |
@@ -96,11 +96,10 @@
 | 1 | Un paseo por La Palma | planificado |
 | 2 | Una guagua en Gran Canaria | planificado |
 | 2 | Un día en Corralejo | publicado |
-| 2 | La plaza de La Laguna | planificado |
+| 2 | La plaza de La Laguna | publicado |
 | 3 | Entre lava y viñas | publicado |
 | 3 | De barranco en barranco | planificado |
 | 3 | Un paseo por Las Palmas | planificado |
 | 4 | Ocho islas, un océano | publicado |
 | 4 | La Palma mira al cielo | planificado |
 | 4 | Un viaje de Tenerife a El Hierro | planificado |
-

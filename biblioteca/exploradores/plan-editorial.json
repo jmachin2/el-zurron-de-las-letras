@@ -40,9 +40,9 @@
     "nivel": 2,
     "orden": 2,
     "titulo": "La lista de la compra",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: CA/CO, CE, Z, J, PL, PR, diptongos; término canario papa."
   },
   {
     "linea": "Así vivimos",
@@ -202,9 +202,9 @@
     "nivel": 4,
     "orden": 2,
     "titulo": "La vida bajo el mar canario",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: grupos consonánticos, vocabulario científico y lectura de textos explicativos."
   },
   {
     "linea": "Descubrimos nuestra tierra",
@@ -283,9 +283,9 @@
     "nivel": 3,
     "orden": 2,
     "titulo": "Una lucha con respeto",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: CH, QU, GU, G/J, CL, TR, BR, grupos consonánticos y vocabulario cultural."
   },
   {
     "linea": "Nuestras costumbres",
@@ -589,9 +589,9 @@
     "nivel": 2,
     "orden": 3,
     "titulo": "La plaza de La Laguna",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: PL, CR, Z, GU, CE/CI, QU, B, V y nombres propios."
   },
   {
     "linea": "De isla en isla",

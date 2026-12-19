@@ -44,7 +44,7 @@
 | 1 | La papa y el plato | publicado |
 | 1 | El timple de papá | planificado |
 | 2 | Gofio para merendar | publicado |
-| 2 | Un juego de la abuela | planificado |
+| 2 | Un juego de la abuela | publicado |
 | 2 | El día de la romería | planificado |
 | 3 | Las manos del alfarero | publicado |
 | 3 | Una lucha con respeto | publicado |

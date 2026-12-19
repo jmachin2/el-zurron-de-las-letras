@@ -64,7 +64,7 @@
 | 2 | ¿Flota o se hunde? | planificado |
 | 2 | El viento mueve las aspas | publicado |
 | 3 | Una noche de estrellas | planificado |
-| 3 | La energía del sol | planificado |
+| 3 | La energía del sol | publicado |
 | 3 | Del agua salada al agua dulce | publicado |
 | 4 | La misión del pequeño robot | publicado |
 | 4 | El observatorio de La Palma | publicado |

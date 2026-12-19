@@ -84,7 +84,7 @@
 | 3 | Agustín y las máquinas | publicado |
 | 3 | La cámara de una cineasta | planificado |
 | 4 | Pedro y el Parlamento de Canarias | publicado |
-| 4 | Una mujer en la ciencia canaria | planificado |
+| 4 | Julia y los asteroides | publicado |
 | 4 | La voz de la ciudadanía | planificado |
 
 ## De isla en isla

@@ -58,9 +58,9 @@
     "nivel": 3,
     "orden": 1,
     "titulo": "El camino al cole",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: secuencias temporales, frases subordinadas, léxico de movilidad y convivencia."
   },
   {
     "linea": "Así vivimos",
@@ -103,9 +103,9 @@
     "nivel": 4,
     "orden": 3,
     "titulo": "La asamblea de clase",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: argumentos, causas, acuerdos y lenguaje democrático."
   },
   {
     "linea": "Descubrimos nuestra tierra",
@@ -130,9 +130,9 @@
     "nivel": 1,
     "orden": 3,
     "titulo": "El sol en la ladera",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: repaso de M, P, L, S, N, T y R; apoyo en SOM, BR, G y C."
   },
   {
     "linea": "Descubrimos nuestra tierra",
@@ -157,9 +157,9 @@
     "nivel": 2,
     "orden": 3,
     "titulo": "La playa de las conchas",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: CH, QU, C/G, grupos consonánticos y vocabulario marino."
   },
   {
     "linea": "Descubrimos nuestra tierra",
@@ -265,9 +265,9 @@
     "nivel": 2,
     "orden": 3,
     "titulo": "El día de la romería",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: RR, TR, GR, CH; léxico de las tradiciones canarias."
   },
   {
     "linea": "Nuestras costumbres",
@@ -292,9 +292,9 @@
     "nivel": 3,
     "orden": 3,
     "titulo": "La fiesta de los farolillos",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: descripciones, conectores temporales, léxico cultural y grupos consonánticos."
   },
   {
     "linea": "Nuestras costumbres",
@@ -355,9 +355,9 @@
     "nivel": 2,
     "orden": 1,
     "titulo": "El imán de Amina",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: C, CL, PR, Z; vocabulario científico y contraste."
   },
   {
     "linea": "Canarias investiga",
@@ -535,9 +535,9 @@
     "nivel": 4,
     "orden": 3,
     "titulo": "La voz de la ciudadanía",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: biografía, instituciones, explicación de conceptos y vocabulario cívico."
   },
   {
     "linea": "De isla en isla",
@@ -634,9 +634,9 @@
     "nivel": 4,
     "orden": 2,
     "titulo": "La Palma mira al cielo",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: explicación de fenómenos, conectores de contraste y causa, cuidado ambiental."
   },
   {
     "linea": "De isla en isla",

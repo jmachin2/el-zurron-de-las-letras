@@ -1,6 +1,6 @@
 # Exploradores de la lectura · Plan editorial
 
-72 títulos previstos, tres por nivel en cada una de las seis líneas temáticas. Los títulos planificados son de trabajo: quedan pendientes de documentación, escritura, ilustración y auditoría antes de mostrarlos al alumnado.
+Colección inicial completa: 72 títulos publicados, tres por nivel en cada una de las seis líneas temáticas.
 
 ## Así vivimos
 
@@ -12,12 +12,12 @@
 | 2 | Un recreo diferente | publicado |
 | 2 | La lista de la compra | publicado |
 | 2 | Mi amigo tiene miedo | publicado |
-| 3 | El camino al cole | planificado |
+| 3 | El camino al cole | publicado |
 | 3 | Un patio para todos | publicado |
 | 3 | El día que faltó el agua | publicado |
 | 4 | Un barrio que se cuida | publicado |
 | 4 | La carta de la nueva vecina | publicado |
-| 4 | La asamblea de clase | planificado |
+| 4 | La asamblea de clase | publicado |
 
 ## Descubrimos nuestra tierra
 
@@ -25,10 +25,10 @@
 |---|---|---|
 | 1 | Dani y el mar | publicado |
 | 1 | La palmera de Ana | publicado |
-| 1 | El sol en la ladera | planificado |
+| 1 | El sol en la ladera | publicado |
 | 2 | ¿De quién es esta huella? | publicado |
 | 2 | Un lagarto al sol | publicado |
-| 2 | La playa de las conchas | planificado |
+| 2 | La playa de las conchas | publicado |
 | 3 | De oruga a mariposa | publicado |
 | 3 | Un bosque que bebe niebla | publicado |
 | 3 | El viaje de una tortuga | publicado |
@@ -45,10 +45,10 @@
 | 1 | El timple de papá | publicado |
 | 2 | Gofio para merendar | publicado |
 | 2 | Un juego de la abuela | publicado |
-| 2 | El día de la romería | planificado |
+| 2 | El día de la romería | publicado |
 | 3 | Las manos del alfarero | publicado |
 | 3 | Una lucha con respeto | publicado |
-| 3 | La fiesta de los farolillos | planificado |
+| 3 | La fiesta de los farolillos | publicado |
 | 4 | El silbo que cruza barrancos | publicado |
 | 4 | La historia del gofio | publicado |
 | 4 | Los caminos de la trashumancia | publicado |
@@ -60,7 +60,7 @@
 | 1 | El sol y la sombra | publicado |
 | 1 | Una semilla en una maceta | publicado |
 | 1 | El agua en el vaso | publicado |
-| 2 | El imán de Amina | planificado |
+| 2 | El imán de Amina | publicado |
 | 2 | ¿Flota o se hunde? | publicado |
 | 2 | El viento mueve las aspas | publicado |
 | 3 | Una noche de estrellas | publicado |
@@ -85,7 +85,7 @@
 | 3 | La cámara de una cineasta | publicado |
 | 4 | Pedro y el Parlamento de Canarias | publicado |
 | 4 | Julia y los asteroides | publicado |
-| 4 | La voz de la ciudadanía | planificado |
+| 4 | La voz de la ciudadanía | publicado |
 
 ## De isla en isla
 
@@ -101,5 +101,5 @@
 | 3 | De barranco en barranco | publicado |
 | 3 | Un paseo por Las Palmas | publicado |
 | 4 | Ocho islas, un océano | publicado |
-| 4 | La Palma mira al cielo | planificado |
+| 4 | La Palma mira al cielo | publicado |
 | 4 | Un viaje de Tenerife a El Hierro | publicado |

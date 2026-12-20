@@ -4,6 +4,7 @@ const shelf = get("shelf"), page = get("page"), stage = get("stage");
 const christmasCollection = "El Zurrón en Navidad";
 const readableBooks = BOOKS.filter(book => book.type === "Decodificables" || book.letter === christmasCollection || book.type === "Exploradores");
 const categoryFor = label => label === christmasCollection ? "navidad" : label === thematicCollection ? "topics" : EXPLORER_LEVELS.includes(label) ? "exploradores" : "letters";
+const printAsA4 = item => !!item && categoryFor(item.letter) === "letters";
 const reader = get("reader"), fullscreen = get("fullscreen");
 const filters = get("filters");
 const thematicCollection = "Leo lo que me interesa";
@@ -180,7 +181,9 @@ function route() {
   reader.hidden = !book;
   get("find-clue").hidden = !book;
   if (changed && get("clue-dialog").open) get("clue-dialog").close();
-  get("print-book").hidden = !book || book.pages.length > 24;
+  const printButton = get("print-book");
+  printButton.hidden = !book || (!printAsA4(book) && book.pages.length > 24);
+  printButton.textContent = printAsA4(book) ? "Imprimir texto A4" : "Imprimir cuadernillo A5";
   for (const [id, key] of [["pdf-a5","pdfA5"],["pdf-duplex","pdfDuplex"]]) {
     const link=get(id); link.hidden=!book?.[key]; if(book?.[key])link.href=book[key]; else link.removeAttribute("href");
   }
@@ -446,11 +449,35 @@ route();
 
 get("print-book").onclick = async () => {
   const selected = book;
-  if (!selected || selected.pages.length > 24) return;
-  if (selected.pdfDuplex) { window.open(selected.pdfDuplex, "_blank", "noopener"); return; }
+  if (!selected || (!printAsA4(selected) && selected.pages.length > 24)) return;
+  if (!printAsA4(selected) && selected.pdfDuplex) { window.open(selected.pdfDuplex, "_blank", "noopener"); return; }
   const button = get("print-book"), sheet = get("print-minilibro");
   button.disabled = true;
   try {
+    if (printAsA4(selected)) {
+      const pages = await Promise.all(selected.pages.map(async (src, i) => {
+        const panel = element("div", "a4-side");
+        const img = new Image();
+        img.alt = "Página " + (i + 1);
+        img.src = src;
+        await img.decode();
+        panel.append(img);
+        return panel;
+      }));
+      if (book !== selected) return;
+      sheet.replaceChildren(...pages);
+      if (!window.confirm("Imprime en A4 vertical, una página por hoja, al 100 %. Desactiva los encabezados y pies de página.")) {
+        sheet.replaceChildren();
+        return;
+      }
+      const pageStyle = document.createElement("style");
+      pageStyle.id = "print-a4-page-style";
+      pageStyle.textContent = "@media print { @page { size: A4 portrait; margin: 7mm; } }";
+      document.head.append(pageStyle);
+      document.body.classList.add("printing-a4");
+      window.print();
+      return;
+    }
     const total = Math.max(8, Math.ceil(selected.pages.length / 4) * 4);
     const order = [];
     for(let i=0;i<total/4;i++) order.push([total-1-2*i,2*i],[2*i+1,total-2-2*i]);
@@ -467,9 +494,10 @@ get("print-book").onclick = async () => {
     sheet.replaceChildren(...sides);
     if(!window.confirm("Imprime en A4 horizontal, a doble cara por el borde corto, al 100 %. Después anida las hojas y pliégalas por la mitad. Desactiva los encabezados y pies de página."))return;
     document.body.classList.add("printing-minilibro");window.print();
-  } catch { window.alert("No se pudo preparar el cuadernillo. Vuelve a intentarlo."); }
+  } catch { window.alert("No se pudo preparar la impresión. Vuelve a intentarlo."); }
   finally {button.disabled=false;}
 };
 window.addEventListener("afterprint", () => {
-  document.body.classList.remove("printing-minilibro");get("print-minilibro").replaceChildren();
+  document.body.classList.remove("printing-minilibro", "printing-a4");get("print-a4-page-style")?.remove();get("print-minilibro").replaceChildren();
 });
+

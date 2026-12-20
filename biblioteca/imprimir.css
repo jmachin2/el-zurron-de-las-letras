@@ -11,3 +11,14 @@
  #print-minilibro .booklet-panel{display:flex;align-items:center;justify-content:center;padding:6mm;box-sizing:border-box;overflow:hidden;}
  #print-minilibro img{display:block;width:100%;height:100%;object-fit:contain;}
 }
+
+
+/* Original readings: one image per DIN A4 portrait sheet. */
+@media print {
+ body.printing-a4 > :not(#print-minilibro){display:none!important;}
+ body.printing-a4{margin:0!important;padding:0!important;background:white!important;}
+ body.printing-a4 #print-minilibro{display:block;width:196mm;margin:0;}
+ #print-minilibro .a4-side{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:196mm;height:282mm;break-after:page;break-inside:avoid;overflow:hidden;}
+ #print-minilibro .a4-side:last-child{break-after:auto;}
+ #print-minilibro .a4-side img{display:block;width:100%;height:100%;object-fit:contain;}
+}

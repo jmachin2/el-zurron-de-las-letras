@@ -4,7 +4,9 @@ const shelf = get("shelf"), page = get("page"), stage = get("stage");
 const christmasCollection = "El Zurrón en Navidad";
 const readableBooks = BOOKS.filter(book => book.type === "Decodificables" || book.letter === christmasCollection || book.type === "Exploradores");
 const categoryFor = label => label === christmasCollection ? "navidad" : label === thematicCollection ? "topics" : EXPLORER_LEVELS.includes(label) ? "exploradores" : "letters";
-const printAsA4 = item => !!item && categoryFor(item.letter) === "letters";
+const printAsMini = item => !!item && item.pages.length === 8 &&
+  ["letters", "navidad"].includes(categoryFor(item.letter));
+const printAsA4 = item => !!item && categoryFor(item.letter) === "letters" && !printAsMini(item);
 const reader = get("reader"), fullscreen = get("fullscreen");
 const filters = get("filters");
 const thematicCollection = "Leo lo que me interesa";
@@ -183,7 +185,7 @@ function route() {
   if (changed && get("clue-dialog").open) get("clue-dialog").close();
   const printButton = get("print-book");
   printButton.hidden = !book || (!printAsA4(book) && book.pages.length > 24);
-  printButton.textContent = printAsA4(book) ? "Imprimir texto A4" : "Imprimir cuadernillo A5";
+  printButton.textContent = printAsMini(book) ? "Imprimir minilibro (1 hoja A4)" : printAsA4(book) ? "Imprimir texto A4" : "Imprimir cuadernillo A5";
   for (const [id, key] of [["pdf-a5","pdfA5"],["pdf-duplex","pdfDuplex"]]) {
     const link=get(id); link.hidden=!book?.[key]; if(book?.[key])link.href=book[key]; else link.removeAttribute("href");
   }
@@ -450,10 +452,34 @@ route();
 get("print-book").onclick = async () => {
   const selected = book;
   if (!selected || (!printAsA4(selected) && selected.pages.length > 24)) return;
-  if (!printAsA4(selected) && selected.pdfDuplex) { window.open(selected.pdfDuplex, "_blank", "noopener"); return; }
+  if (!printAsMini(selected) && !printAsA4(selected) && selected.pdfDuplex) { window.open(selected.pdfDuplex, "_blank", "noopener"); return; }
   const button = get("print-book"), sheet = get("print-minilibro");
   button.disabled = true;
   try {
+    if (printAsMini(selected)) {
+      // Original one-sheet eight-page folding model. Top row is rotated 180°.
+      const pages = await Promise.all([0, 7, 6, 5, 1, 2, 3, 4].map(async (i, panel) => {
+        const image = new Image();
+        image.alt = "Página " + (i + 1);
+        image.src = selected.pages[i];
+        await image.decode();
+        if (panel < 4) image.classList.add("print-turned");
+        return image;
+      }));
+      if (book !== selected) return;
+      sheet.replaceChildren(...pages);
+      if (!window.confirm("Imprime en una sola hoja A4 horizontal, a una cara, al 100 %. Desactiva los encabezados y pies de página. Dobla por las divisiones y corta por la línea discontinua central para montar el minilibro.")) {
+        sheet.replaceChildren();
+        return;
+      }
+      const pageStyle = document.createElement("style");
+      pageStyle.id = "print-a4-page-style";
+      pageStyle.textContent = "@media print { @page { size: A4 landscape; margin: 6mm; } }";
+      document.head.append(pageStyle);
+      document.body.classList.add("printing-original-mini");
+      window.print();
+      return;
+    }
     if (printAsA4(selected)) {
       const pages = await Promise.all(selected.pages.map(async (src, i) => {
         const panel = element("div", "a4-side");
@@ -498,6 +524,7 @@ get("print-book").onclick = async () => {
   finally {button.disabled=false;}
 };
 window.addEventListener("afterprint", () => {
-  document.body.classList.remove("printing-minilibro", "printing-a4");get("print-a4-page-style")?.remove();get("print-minilibro").replaceChildren();
+  document.body.classList.remove("printing-minilibro", "printing-a4", "printing-original-mini");get("print-a4-page-style")?.remove();get("print-minilibro").replaceChildren();
 });
+
 

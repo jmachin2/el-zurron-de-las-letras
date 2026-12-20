@@ -51,7 +51,7 @@
 | 3 | La fiesta de los farolillos | planificado |
 | 4 | El silbo que cruza barrancos | publicado |
 | 4 | La historia del gofio | publicado |
-| 4 | Los caminos de la trashumancia | planificado |
+| 4 | Los caminos de la trashumancia | publicado |
 
 ## Canarias investiga
 
@@ -61,7 +61,7 @@
 | 1 | Una semilla en una maceta | publicado |
 | 1 | El agua en el vaso | publicado |
 | 2 | El imán de Amina | planificado |
-| 2 | ¿Flota o se hunde? | planificado |
+| 2 | ¿Flota o se hunde? | publicado |
 | 2 | El viento mueve las aspas | publicado |
 | 3 | Una noche de estrellas | publicado |
 | 3 | La energía del sol | publicado |
@@ -93,13 +93,13 @@
 |---|---|---|
 | 1 | Un día en La Graciosa | publicado |
 | 1 | El faro de El Hierro | publicado |
-| 1 | Un paseo por La Palma | planificado |
+| 1 | Un paseo por La Palma | publicado |
 | 2 | Una guagua en Gran Canaria | publicado |
 | 2 | Un día en Corralejo | publicado |
 | 2 | La plaza de La Laguna | publicado |
 | 3 | Entre lava y viñas | publicado |
 | 3 | De barranco en barranco | publicado |
-| 3 | Un paseo por Las Palmas | planificado |
+| 3 | Un paseo por Las Palmas | publicado |
 | 4 | Ocho islas, un océano | publicado |
 | 4 | La Palma mira al cielo | planificado |
 | 4 | Un viaje de Tenerife a El Hierro | publicado |

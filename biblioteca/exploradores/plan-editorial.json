@@ -67,9 +67,9 @@
     "nivel": 3,
     "orden": 2,
     "titulo": "Un patio para todos",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: conectores temporales, frases compuestas, PL, PR, vocabulario de convivencia e inclusión."
   },
   {
     "linea": "Así vivimos",
@@ -148,9 +148,9 @@
     "nivel": 2,
     "orden": 2,
     "titulo": "Un lagarto al sol",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: GA, GO, C, QU, R/RR, grupos consonánticos y vocabulario animal."
   },
   {
     "linea": "Descubrimos nuestra tierra",
@@ -427,9 +427,9 @@
     "nivel": 4,
     "orden": 3,
     "titulo": "El laboratorio del océano",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: texto científico informativo, términos especializados, definiciones, relaciones causales y temporales."
   },
   {
     "linea": "Nuestra gente",
@@ -553,9 +553,9 @@
     "nivel": 1,
     "orden": 2,
     "titulo": "El faro de El Hierro",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: repaso de R/RR, L, M, T; apoyo en F, B, V y nombres propios."
   },
   {
     "linea": "De isla en isla",

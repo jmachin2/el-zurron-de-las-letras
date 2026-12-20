@@ -13,7 +13,7 @@
 | 2 | La lista de la compra | publicado |
 | 2 | Mi amigo tiene miedo | publicado |
 | 3 | El camino al cole | planificado |
-| 3 | Un patio para todos | planificado |
+| 3 | Un patio para todos | publicado |
 | 3 | El día que faltó el agua | publicado |
 | 4 | Un barrio que se cuida | publicado |
 | 4 | La carta de la nueva vecina | publicado |
@@ -27,7 +27,7 @@
 | 1 | La palmera de Ana | publicado |
 | 1 | El sol en la ladera | planificado |
 | 2 | ¿De quién es esta huella? | publicado |
-| 2 | Un lagarto al sol | planificado |
+| 2 | Un lagarto al sol | publicado |
 | 2 | La playa de las conchas | planificado |
 | 3 | De oruga a mariposa | publicado |
 | 3 | Un bosque que bebe niebla | publicado |
@@ -68,7 +68,7 @@
 | 3 | Del agua salada al agua dulce | publicado |
 | 4 | La misión del pequeño robot | publicado |
 | 4 | El observatorio de La Palma | publicado |
-| 4 | El laboratorio del océano | planificado |
+| 4 | El laboratorio del océano | publicado |
 
 ## Nuestra gente
 
@@ -92,7 +92,7 @@
 | Nivel | Título | Estado |
 |---|---|---|
 | 1 | Un día en La Graciosa | publicado |
-| 1 | El faro de El Hierro | planificado |
+| 1 | El faro de El Hierro | publicado |
 | 1 | Un paseo por La Palma | planificado |
 | 2 | Una guagua en Gran Canaria | publicado |
 | 2 | Un día en Corralejo | publicado |

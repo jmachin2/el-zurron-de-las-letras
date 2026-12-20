@@ -94,9 +94,9 @@
     "nivel": 4,
     "orden": 2,
     "titulo": "La carta de la nueva vecina",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: narración con conectores temporales, subordinadas, vocabulario de convivencia e inferencias sencillas."
   },
   {
     "linea": "Así vivimos",
@@ -238,9 +238,9 @@
     "nivel": 1,
     "orden": 3,
     "titulo": "El timple de papá",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: repaso de P, M, T, N, L; apoyo para el grupo consonántico PL y C/G."
   },
   {
     "linea": "Nuestras costumbres",
@@ -382,9 +382,9 @@
     "nivel": 3,
     "orden": 1,
     "titulo": "Una noche de estrellas",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 12,
+    "grafemas": "Lectura graduada: vocabulario científico, TR, PR, BR, consonantes agrupadas y oraciones causales."
   },
   {
     "linea": "Canarias investiga",
@@ -571,9 +571,9 @@
     "nivel": 2,
     "orden": 1,
     "titulo": "Una guagua en Gran Canaria",
-    "estado": "planificado",
-    "paginas": null,
-    "grafemas": "Pendiente de guion y auditoría"
+    "estado": "publicado",
+    "paginas": 8,
+    "grafemas": "Lectura acompañada: GU, LL, C, R; diptongos, nombres propios y frases encadenadas."
   },
   {
     "linea": "De isla en isla",

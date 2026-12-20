@@ -16,7 +16,7 @@
 | 3 | Un patio para todos | planificado |
 | 3 | El día que faltó el agua | publicado |
 | 4 | Un barrio que se cuida | publicado |
-| 4 | La carta de la nueva vecina | planificado |
+| 4 | La carta de la nueva vecina | publicado |
 | 4 | La asamblea de clase | planificado |
 
 ## Descubrimos nuestra tierra
@@ -42,7 +42,7 @@
 |---|---|---|
 | 1 | Lina y el tambor | publicado |
 | 1 | La papa y el plato | publicado |
-| 1 | El timple de papá | planificado |
+| 1 | El timple de papá | publicado |
 | 2 | Gofio para merendar | publicado |
 | 2 | Un juego de la abuela | publicado |
 | 2 | El día de la romería | planificado |
@@ -63,7 +63,7 @@
 | 2 | El imán de Amina | planificado |
 | 2 | ¿Flota o se hunde? | planificado |
 | 2 | El viento mueve las aspas | publicado |
-| 3 | Una noche de estrellas | planificado |
+| 3 | Una noche de estrellas | publicado |
 | 3 | La energía del sol | publicado |
 | 3 | Del agua salada al agua dulce | publicado |
 | 4 | La misión del pequeño robot | publicado |
@@ -94,7 +94,7 @@
 | 1 | Un día en La Graciosa | publicado |
 | 1 | El faro de El Hierro | planificado |
 | 1 | Un paseo por La Palma | planificado |
-| 2 | Una guagua en Gran Canaria | planificado |
+| 2 | Una guagua en Gran Canaria | publicado |
 | 2 | Un día en Corralejo | publicado |
 | 2 | La plaza de La Laguna | publicado |
 | 3 | Entre lava y viñas | publicado |

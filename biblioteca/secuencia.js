@@ -14,6 +14,8 @@ function hasSequence(item) {
 function showSequence(item, focusHeading = true) {
   document.getElementById("sequence-next")?.remove();
   const entries = SEQUENCE_CARDS[item.id];
+  const moments = item.sequenceLabels || sequenceMoments;
+  const genreMatch = Boolean(item.sequenceLabels);
   if (!sequenceGames.has(item.id)) sequenceGames.set(item.id, newSequence());
   const game = sequenceGames.get(item.id);
   const scenes = document.getElementById("sequence-scenes");
@@ -21,6 +23,7 @@ function showSequence(item, focusHeading = true) {
   const info = document.getElementById("sequence-feedback");
   const check = document.getElementById("sequence-check");
   const heading = document.getElementById("sequence-title");
+  heading.textContent = genreMatch ? "Relaciona cada parte con su texto" : "Une cada imagen con su momento";
   const preview = document.getElementById("sequence-preview");
   const previewImage = document.getElementById("sequence-preview-image");
   const enlarge = document.getElementById("sequence-enlarge");
@@ -64,7 +67,7 @@ function showSequence(item, focusHeading = true) {
 
     const place = () => {
       if (game.selected === null) {
-        info.textContent = "Elige primero una palabra de la izquierda.";
+        info.textContent = "Elige primero una etiqueta de la izquierda.";
         return;
       }
       const previous = game.matches.indexOf(scene);
@@ -106,7 +109,7 @@ function showSequence(item, focusHeading = true) {
     card.append(button, read);
     return {card, button};
   });
-  const spaces = sequenceMoments.map((label, position) => {
+  const spaces = moments.map((label, position) => {
     const button = document.createElement("button");
     button.type = "button";
     button.draggable = true;
@@ -130,7 +133,7 @@ function showSequence(item, focusHeading = true) {
     refresh();
     const correct = game.matches.every((scene, i) => scene === i);
     if(correct){markActivity(item,"order");const f=document.querySelector(".sequence-actions");if(!f.querySelector("#sequence-next")){const b=document.createElement("button");b.type="button";b.id="sequence-next";b.textContent="Siguiente: sonidos";b.onclick=()=>move(sectionIndex(item,"phonology"));f.append(b);}}
-    showReaction(correct, correct ? "¡Ordenaste la lectura!" : "Revisa el orden y prueba otra vez.");
+    showReaction(correct, correct ? (genreMatch ? "¡Relacionaste todas las partes!" : "¡Ordenaste la lectura!") : (genreMatch ? "Revisa las parejas y prueba otra vez." : "Revisa el orden y prueba otra vez."));
   };
   document.getElementById("sequence-reset").onclick = () => {
     const next = newSequence();
@@ -148,7 +151,7 @@ function showSequence(item, focusHeading = true) {
     for (const [i, scene] of game.order.entries()) {
       cards[i].button.classList.toggle("assigned", game.matches.includes(scene));
     }
-    for (const [i, moment] of sequenceMoments.entries()) {
+    for (const [i, moment] of moments.entries()) {
       const scene = game.matches[i];
       const cell = spaces[i];
       const ok = scene === i;
@@ -165,9 +168,9 @@ function showSequence(item, focusHeading = true) {
       }
     }
     drawLinks();
-    check.disabled = placed !== sequenceMoments.length;
+    check.disabled = placed !== moments.length;
     info.textContent = game.checked
-      ? (correct === sequenceMoments.length ? "¡Muy bien! Has ordenado la lectura." : correct + " de 4 correctas. Puedes cambiar las parejas.")
+      ? (correct === moments.length ? (genreMatch ? "¡Muy bien! Has relacionado las partes." : "¡Muy bien! Has ordenado la lectura.") : correct + " de 4 correctas. Puedes cambiar las parejas.")
       : placed + " de 4 parejas";
   }
   function drawLinks() {
